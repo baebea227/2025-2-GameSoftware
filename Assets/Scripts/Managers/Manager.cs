@@ -7,7 +7,11 @@ using System.Resources;
 public class Manager : MonoBehaviour
 {
     static Manager s_instance;
+
+    PoolManager _pool = new PoolManager();
     public static Manager Instance { get { init(); return s_instance; } }
+
+    public static PoolManager Pool { get { return Instance._pool; } }
 
     void Start()
     {
