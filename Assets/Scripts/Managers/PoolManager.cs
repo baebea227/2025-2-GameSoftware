@@ -3,20 +3,30 @@ using UnityEngine;
 
 public sealed class PoolManager
 {
-    const int MaxObjects = 200;
+    const int MaxObjects = 100;
 
-    // prefab -> 비활성 스택
-    readonly Dictionary<GameObject, Stack<GameObject>> _pools = new();
+    // ───────── 내부 자료구조 ─────────
+    // prefab별 풀: 비활성 리스트 + 인덱스 맵(swap-remove용)
+    sealed class Pool
+    {
+        public readonly List<GameObject> inactive = new(32);                 // 비활성 객체들
+        public readonly Dictionary<GameObject, int> index = new();           // instance -> inactive 내 인덱스
+    }
+
+    // prefab -> Pool
+    readonly Dictionary<GameObject, Pool> _pools = new();
+
     // instance -> prefab
     readonly Dictionary<GameObject, GameObject> _instanceToPrefab = new();
 
-    // LRU: 가장 오래전에 despawn된 오브젝트를 앞쪽에 둠
+    // 전역 LRU(비활성만 관리): 가장 오래전에 despawn 된 오브젝트를 앞쪽에 둔다.
     readonly LinkedList<GameObject> _lruInactive = new();
     readonly Dictionary<GameObject, LinkedListNode<GameObject>> _lruNodes = new();
 
     Transform _root;   // @pool
     int _totalCount;   // 총 관리 개수 (활성 + 비활성)
 
+    // ───────── 유틸 ─────────
     void EnsureRoot()
     {
         if (_root) return;
@@ -29,27 +39,14 @@ public sealed class PoolManager
         _root = go.transform;
     }
 
-    void EnsurePool(GameObject prefab)
+    Pool EnsurePool(GameObject prefab)
     {
-        if (!_pools.ContainsKey(prefab))
-            _pools[prefab] = new Stack<GameObject>(32);
-    }
-
-    // 스택에서 특정 인스턴스 제거
-    void RemoveFromStack(GameObject prefab, GameObject instance)
-    {
-        var src = _pools[prefab];
-        if (src.Count == 0) return;
-
-        var temp = new Stack<GameObject>(src.Count);
-        bool found = false;
-        while (src.Count > 0)
+        if (!_pools.TryGetValue(prefab, out var pool))
         {
-            var o = src.Pop();
-            if (!found && o == instance) { found = true; continue; }
-            temp.Push(o);
+            pool = new Pool();
+            _pools[prefab] = pool;
         }
-        while (temp.Count > 0) src.Push(temp.Pop());
+        return pool;
     }
 
     void LruRemove(GameObject obj)
@@ -61,7 +58,24 @@ public sealed class PoolManager
         }
     }
 
-    // 총량 제한 체크
+    // prefab 풀의 inactive에서 instance를 O(1)로 제거 (swap-remove)
+    static void RemoveFromPoolFast(Pool pool, GameObject instance)
+    {
+        if (!pool.index.TryGetValue(instance, out int idx)) return; // 이미 빠졌거나 활성 상태인 경우
+        int last = pool.inactive.Count - 1;
+        if (last < 0) return;
+
+        if (idx != last)
+        {
+            var lastObj = pool.inactive[last];
+            pool.inactive[idx] = lastObj;
+            pool.index[lastObj] = idx;
+        }
+        pool.inactive.RemoveAt(last);
+        pool.index.Remove(instance);
+    }
+
+    // 총량 제한 강제: 넘치는 동안 LRU에서 가장 오래된 비활성 객체를 파기 (모두 O(1))
     void EnforceCap()
     {
         EnsureRoot();
@@ -73,7 +87,8 @@ public sealed class PoolManager
 
             if (_instanceToPrefab.TryGetValue(oldest, out var prefab))
             {
-                RemoveFromStack(prefab, oldest);
+                var pool = _pools[prefab];
+                RemoveFromPoolFast(pool, oldest);        // ← O(1)
                 _instanceToPrefab.Remove(oldest);
             }
 
@@ -82,19 +97,22 @@ public sealed class PoolManager
         }
     }
 
-    // ===== 공개 API =====
-
+    // ───────── 공개 API ─────────
     public GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation, Transform parent = null)
     {
         EnsureRoot();
-        EnsurePool(prefab);
+        var pool = EnsurePool(prefab);
 
-        var stack = _pools[prefab];
         GameObject obj;
-
-        if (stack.Count > 0)
+        if (pool.inactive.Count > 0)
         {
-            obj = stack.Pop();
+            // 재사용: 리스트의 마지막에서 Pop (O(1))
+            int last = pool.inactive.Count - 1;
+            obj = pool.inactive[last];
+            pool.inactive.RemoveAt(last);
+            pool.index.Remove(obj);
+
+            // 전역 LRU에서 제거 (O(1))
             LruRemove(obj);
         }
         else
@@ -111,7 +129,7 @@ public sealed class PoolManager
 
         if (!obj.activeSelf) obj.SetActive(true);
 
-        EnforceCap();
+        EnforceCap(); // cap에 걸려도 O(1) 경로로 정리
         return obj;
     }
 
@@ -121,18 +139,23 @@ public sealed class PoolManager
 
         if (!_instanceToPrefab.TryGetValue(instance, out var prefab))
         {
-            Object.Destroy(instance); // 풀 외부 오브젝트
+            // 풀 외부 오브젝트는 그냥 파기
+            Object.Destroy(instance);
             return;
         }
 
         if (instance.activeSelf) instance.SetActive(false);
         instance.transform.SetParent(_root, false);
 
-        _pools[prefab].Push(instance);
+        // prefab 풀에 비활성으로 등록 (O(1))
+        var pool = _pools[prefab];
+        pool.index[instance] = pool.inactive.Count;
+        pool.inactive.Add(instance);
 
+        // 전역 LRU 뒤에 추가 (O(1))
         var node = _lruInactive.AddLast(instance);
         _lruNodes[instance] = node;
 
-        // _instanceToPrefab는 유지해야 풀 소속을 인식할 수 있음
+        // _instanceToPrefab는 유지 (풀 소속 인식용)
     }
 }
