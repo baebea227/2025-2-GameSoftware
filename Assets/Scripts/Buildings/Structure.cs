@@ -40,10 +40,6 @@ public abstract class Structure : MonoBehaviour
         }
     }
 
-    public virtual void Repair(float amount) {}
-
-    public virtual void Upgrade() {}
-
     protected virtual void DestroyStructure()
     {
         IsDestroyed = true;

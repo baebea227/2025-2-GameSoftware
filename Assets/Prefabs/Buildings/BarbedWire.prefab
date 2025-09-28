@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1460958195470043436}
   - component: {fileID: 7997938226954331373}
   - component: {fileID: 8010905111819058785}
+  - component: {fileID: -1058160244297530135}
   m_Layer: 0
   m_Name: BarbedWire
   m_TagString: Untagged
@@ -130,3 +131,17 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &-1058160244297530135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647616199942824736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebe0e69021674a7489cc0928a6d15513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  durability: 100
+  damageInterval: 1
