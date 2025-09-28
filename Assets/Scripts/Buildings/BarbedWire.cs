@@ -11,10 +11,11 @@ public class BarbedWire : MonoBehaviour
         if (other.CompareTag("Zombie"))
         {
             // 1) 좀비 속도 감소
-            ZombieMovement zombie = other.GetComponent<ZombieMovement>();
+            Zombie zombie = other.GetComponent<Zombie>();
             if (zombie != null)
             {
-                zombie.SetSlowed(true);  // 속도 감소 적용
+                Debug.Log("좀비 느려짐");
+                //zombie.SetSlowed(true);\
             }
 
             // 2) 일정 주기마다 내구도 감소
@@ -38,10 +39,11 @@ public class BarbedWire : MonoBehaviour
         if (other.CompareTag("Zombie"))
         {
             // 철조망에서 벗어나면 속도 정상화
-            ZombieMovement zombie = other.GetComponent<ZombieMovement>();
+            Zombie zombie = other.GetComponent<Zombie>();
             if (zombie != null)
             {
-                zombie.SetSlowed(false);
+                Debug.Log("좀비 느려짐 해제");
+                //zombie.SetSlowed(false);
             }
         }
     }
