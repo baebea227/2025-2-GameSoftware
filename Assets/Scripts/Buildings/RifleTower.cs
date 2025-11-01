@@ -26,7 +26,7 @@ public class RifleTower : Buildable
         if (fireCooldown > 0f)
             fireCooldown -= Time.deltaTime;
 
-        // 공격 가능하면 좀비 탐색 및 공격
+        // 가장 가까운 좀비 탐색 및 공격
         if (fireCooldown <= 0f && zombiesInRange.Count > 0)
         {
             TestZombie target = GetTarget();
@@ -79,6 +79,9 @@ public class RifleTower : Buildable
             {
                 zombiesInRange.Add(zombie);
                 Debug.Log($"[RifleTower] 좀비 {zombie.name} 범위 진입");
+
+                // 좀비 사망 처리 이벤트 구독
+                // zombie.OnZombieDied += HandleZombieDied;
             }
         }
     }
@@ -96,4 +99,13 @@ public class RifleTower : Buildable
             Debug.Log($"[RifleTower] 좀비 {zombie.name} 범위 이탈");
         }
     }
+
+    // private void HandleZombieDied(TestZombie zombie)
+    // {
+    //     if (zombiesInRange.Contains(zombie))
+    //     {
+    //         zombiesInRange.Remove(zombie);
+    //         Debug.Log($"[RifleTower] {zombie.name}가 {id}의 리스트에서 제거됨");
+    //     }
+    // }
 }

@@ -1,6 +1,7 @@
 using UnityEngine;
 
+[CreateAssetMenu(fileName = "BarbedWireData", menuName = "Tower/BarbedWireData")]
 public class BarbedWireData : BuildableData
 {
-    public float slowFactor = 0.5f;
+    public float slowFactor;
 }

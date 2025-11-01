@@ -9,11 +9,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b02b80deb7983764e9d5971460b9fe33, type: 3}
-  m_Name: NewBarbedWireData
+  m_Script: {fileID: 11500000, guid: d1b07e74e10aa0d4181b56e2a8b836e5, type: 3}
+  m_Name: FlameTowerData
   m_EditorClassIdentifier: 
-  id: 0
-  buildableName: BarbedWire
+  id: 2
+  buildableName: FlameTower
   maxHp: 100
   buildCost: 50
-  slowFactor: 0.5
+  damage: 1
+  fireRate: 0.33
+  range: 2
+  coneAngle: 60
