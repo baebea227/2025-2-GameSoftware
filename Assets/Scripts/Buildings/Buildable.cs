@@ -6,7 +6,6 @@ public abstract class Buildable : MonoBehaviour
 
     public int Id => data.id;
     public string Name => data.buildableName;
-    public int Level { get; protected set; } = 1;
 
     public int Hp { get; protected set; }
     public int MaxHp => data.maxHp;
@@ -14,18 +13,12 @@ public abstract class Buildable : MonoBehaviour
 
     protected virtual void Awake()
     {
-        if (data != null)
-        {
-            Hp = data.maxHp;
-        }
-        else
-        {
-            Debug.LogWarning($"{name}: BuildableData not assigned!");
-        }
+        Hp = data.maxHp;
     }
 
     public virtual void TakeDamage(int amount)
     {
+        Debug.Log($"[Buildable] {Name}의 Hp감소: {Hp} -> {Hp-amount}");
         Hp -= amount;
         if (Hp <= 0)
         {
@@ -36,7 +29,7 @@ public abstract class Buildable : MonoBehaviour
 
     protected virtual void DestroyStructure()
     {
-        Debug.Log($"{Name} destroyed!");
+        Debug.Log($"[Buildable] {Name} 파괴됨");
         Destroy(gameObject);
     }
 }

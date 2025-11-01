@@ -1,10 +1,9 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "NewRifleTowerData", menuName = "Game/Structures/RifleTower Data")]
+[CreateAssetMenu(fileName = "RifleTowerData", menuName = "Tower/RifleTowerData")]
 public class RifleTowerData : BuildableData
 {
-    [Header("공격 속성")]
-    public int damage = 20;
-    public float fireRate = 1.0f;
-    public float range = 3.0f;
+    public int damage;
+    public float fireRate;
+    public float range;
 }
