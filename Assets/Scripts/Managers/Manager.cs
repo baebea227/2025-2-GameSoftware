@@ -9,9 +9,11 @@ public class Manager : MonoBehaviour
     static Manager s_instance;
 
     PoolManager _pool = new PoolManager();
+    GridManager _grid = new GridManager();
     public static Manager Instance { get { init(); return s_instance; } }
 
     public static PoolManager Pool { get { return Instance._pool; } }
+    public static GridManager Grid { get { return Instance._grid; } }
 
     void Start()
     {
