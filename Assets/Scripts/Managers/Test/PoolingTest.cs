@@ -9,7 +9,7 @@ public class PoolingTest : MonoBehaviour
     private List<GameObject> lst = new List<GameObject>();
     public void create()
     {
-        if (go != null) lst.Add(Manager.Pool.Spawn(go, new Vector3(0, 0 ,0), Quaternion.Euler(0, 0, 0)));
+        if (go != null) lst.Add(Manager.Pool.Spawn(go, new Vector2(0, 0), Quaternion.Euler(0, 0, 0)));
     }
     public void kill()
     {
