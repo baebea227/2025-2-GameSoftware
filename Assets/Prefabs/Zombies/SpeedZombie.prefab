@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 216555112257646614}
   m_Layer: 0
   m_Name: SpeedZombie
-  m_TagString: Untagged
+  m_TagString: Zombie
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46,6 +46,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   zombieStat: {fileID: 11400000, guid: 2de09f4cf01a9b143a614ed2dd09809b, type: 2}
+  target: {fileID: 0}
+  detectionRange: 5
 --- !u!1 &3659016911597012158
 GameObject:
   m_ObjectHideFlags: 0
