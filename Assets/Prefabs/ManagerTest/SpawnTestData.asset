@@ -9,13 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c197f11cc221fb45bf8d65afa91746f, type: 3}
-  m_Name: NewRifleTowerData
+  m_Script: {fileID: 11500000, guid: 9040e650620ca3a428596f75b6fc0636, type: 3}
+  m_Name: SpawnTestData
   m_EditorClassIdentifier: 
-  id: 0
-  buildableName: RifleTower
-  maxHp: 100
-  buildCost: 50
-  damage: 20
-  fireRate: 1
-  range: 3
+  enemyPrefab: {fileID: 1803228144498633599, guid: 48a88f312a3722946aa8dff206baeea6, type: 3}
+  enemyCount: 10
+  totalSpawnTime: 5
