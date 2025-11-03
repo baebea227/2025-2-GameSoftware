@@ -6,9 +6,8 @@ public class PlayerStats : MonoBehaviour
 {
 
     [Header("Base Stats")]
-    [SerializeField] private int maxHP = 100;   // 최대 체력
-    [SerializeField] private int currentHP;     // 현재 체력
-    [SerializeField] private int gold = 0;      // 보유 골드
+    [SerializeField] private float maxHP = 100f;   // 최대 체력
+    [SerializeField] private float currentHP;     // 현재 체력
 
     void Awake()
     {   
@@ -19,12 +18,12 @@ public class PlayerStats : MonoBehaviour
     /***********************************************
                     체력 관련 함수들
     ***********************************************/
-    public int GetHP() //HP 얼마있는지 반환
+    public float GetHP() //HP 얼마있는지 반환
     {
         return currentHP;
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(float damage)
     {
         currentHP -= damage;
         Debug.Log(string.Format("HP가 닳았습니다.\n 현재 HP: {0}", currentHP));
@@ -35,35 +34,9 @@ public class PlayerStats : MonoBehaviour
         }
     }
 
-    public void Heal(int heal)
+    public void Heal(float heal)
     {
         currentHP = Mathf.Min(heal + currentHP, maxHP);
-    }
-
-    /***********************************************
-                    재화 관련 함수들
-    ***********************************************/
-    public int GetGold() //gold 얼마있는지 반환
-    {
-        return gold;
-    }
-
-    public void AddGold(int amount) //돈획득(오버플로우 확인 안함 필요시 추가)
-    {
-        gold += amount;
-    }
-
-    public bool SpendGold(int amount) // 돈사용 (돈이 부족할 경우 false  반환)
-    {
-        if (gold < amount)
-        {
-            return false;
-        }
-        else
-        {
-            gold -= amount;
-            return true;
-        }
     }
 
     /***********************************************
