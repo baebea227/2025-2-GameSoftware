@@ -43,9 +43,9 @@ public static class HPBar
     /// <param name="owner">체력바가 따라갈 오브젝트를 가진 컴포넌트 (예: MonoBehaviour)</param>
     /// <param name="maxHP">최대 체력</param>
     /// <param name="currentHP">현재 체력</param>
-    /// <param name="offset">오브젝트 위치에 더해질 오프셋 (생략 시 (0,1,0))</param>
+    /// <param name="offset">오브젝트 위치에 더해질 오프셋 (생략 시 (0,1))</param>
     /// <returns>체력바 인스턴스</returns>
-    public static HPBarInstance makeHPBar(Component owner, float maxHP, float currentHP, Vector3 offset)
+    public static HPBarInstance makeHPBar(Component owner, float maxHP, float currentHP, Vector2? offset = null)
     {
         if (owner == null)
         {
@@ -85,7 +85,8 @@ public static class HPBar
             follow = barObj.AddComponent<HPBarFollow>();
         }
         follow.Target = owner.transform;
-        follow.Offset = offset;
+        Vector2 realOffset = offset ?? new Vector2(0f, 1f);
+        follow.Offset = new Vector3(realOffset.x, realOffset.y, 0f);
         follow.Camera = Camera.main;
 
         // HPBarInstance 생성
