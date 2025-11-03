@@ -132,11 +132,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 716320826971678014, guid: 364d8bb5bc09a754cbd6d426a764ee81, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.04
+      value: -0.15
       objectReference: {fileID: 0}
     - target: {fileID: 716320826971678014, guid: 364d8bb5bc09a754cbd6d426a764ee81, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.26
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 716320826971678014, guid: 364d8bb5bc09a754cbd6d426a764ee81, type: 3}
       propertyPath: m_LocalPosition.z
@@ -337,7 +337,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1521812040}
-  - component: {fileID: 1521812039}
+  - component: {fileID: 1521812042}
+  - component: {fileID: 1521812041}
+  - component: {fileID: 1521812044}
+  - component: {fileID: 1521812043}
   m_Layer: 0
   m_Name: BuildTest
   m_TagString: Untagged
@@ -345,22 +348,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1521812039
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1521812038}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f572ff1d11ce5fa4c946242ff448728a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  mainCamera: {fileID: 852382470}
-  currentBuildingData: {fileID: 0}
-  canPlaceColor: {r: 0, g: 1, b: 0, a: 0.5}
-  cannotPlaceColor: {r: 1, g: 0, b: 0, a: 0.5}
 --- !u!4 &1521812040
 Transform:
   m_ObjectHideFlags: 0
@@ -376,6 +363,100 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1521812041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1521812038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b1a3b1a6d73d0b4ca512e7c9c9465ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OnTest:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1521812042}
+        m_TargetAssemblyTypeName: TestBuildActions, Assembly-CSharp
+        m_MethodName: StartBuild
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1521812042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1521812038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ad271a26a4ce3641b3e90169bd7937b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  building: {fileID: 11400000, guid: 84d73d9aa2a72a44eaefccba40242e28, type: 2}
+--- !u!114 &1521812043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1521812038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b1a3b1a6d73d0b4ca512e7c9c9465ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OnTest:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1521812042}
+        m_TargetAssemblyTypeName: TestBuildActions, Assembly-CSharp
+        m_MethodName: StartRemove
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1521812044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1521812038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b1a3b1a6d73d0b4ca512e7c9c9465ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OnTest:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1521812042}
+        m_TargetAssemblyTypeName: TestBuildActions, Assembly-CSharp
+        m_MethodName: StartMove
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &1487532554569217809
 PrefabInstance:
   m_ObjectHideFlags: 0
