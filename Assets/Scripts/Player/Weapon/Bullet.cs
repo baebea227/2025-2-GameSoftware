@@ -7,11 +7,10 @@ public class Bullet : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collider2D)
     {
         Manager.Pool.Despawn(gameObject);
-        // var otherGo = collision.gameObject;
-        // if (otherGo.TryGetComponent<Enemy>(out var enemy))
-        // {
-        //     enemy.TakeDamege(10f);
-        // }
+        var otherGo = collider2D.gameObject;
+        if (otherGo.TryGetComponent<Zombie>(out var zombie))
+        {
+            zombie.TakeDamage(10f);
+        }
     }
-
 }
