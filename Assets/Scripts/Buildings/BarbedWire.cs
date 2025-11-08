@@ -35,6 +35,11 @@ public class BarbedWire : Buildable
     // 좀비가 철조망에 닿았을 때
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (other.CompareTag("Player"))
+        {
+            Debug.Log("플레이어 닿음");
+        }
+
         if (other.CompareTag("Zombie"))
         {
             // 좀비 속도 감소
