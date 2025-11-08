@@ -98,7 +98,7 @@ public sealed class PoolManager
     }
 
     // 式式式式式式式式式 奢偃 API 式式式式式式式式式
-    public GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation, Transform parent = null)
+    public GameObject Spawn(GameObject prefab, Vector2 position, Quaternion rotation, Transform parent = null)
     {
         EnsureRoot();
         var pool = EnsurePool(prefab);

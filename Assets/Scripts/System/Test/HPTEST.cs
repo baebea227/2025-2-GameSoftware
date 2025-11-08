@@ -13,7 +13,7 @@ public class HPTEST : MonoBehaviour
     private void Start()
     {
         // Start 안에서는 대입만
-        bar = HPBar.makeHPBar(this, maxHP, currentHP, offset: new Vector3(0, 1f, 0));
+        bar = HPBar.makeHPBar(this, maxHP, currentHP, offset: new Vector2(0, 1f));
     }
 
     public void deal()
