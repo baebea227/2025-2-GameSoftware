@@ -10,7 +10,6 @@ public class Zombie : MonoBehaviour
     private float speed;
     private float damage;
     private float currentHealth;
-    private float dectionRange;
     private float attackRange;
     private float rotationSpeed;
 
@@ -18,6 +17,7 @@ public class Zombie : MonoBehaviour
 
     private float lastAttackTime = 0f;
     private float attackCooldown = 1.0f;
+
     public LayerMask targetLayers;
     private GameObject currentTarget;
     public GameObject engine;
@@ -35,7 +35,7 @@ public class Zombie : MonoBehaviour
             speed = zombieStat.Speed;
             damage = zombieStat.Damage;
             currentHealth = health;
-            dectionRange = zombieStat.DetectionRange;
+            detectionRange = zombieStat.DetectionRange;
             attackRange = zombieStat.AttackRange;
             rotationSpeed = zombieStat.RotationSpeed;
         }
@@ -53,7 +53,10 @@ public class Zombie : MonoBehaviour
         {
             currentTarget = nearest;
         }
+    }
 
+    void FixedUpdate()
+    {
         MoveTowardsTarget();
         TryAttack();
     }
@@ -61,7 +64,7 @@ public class Zombie : MonoBehaviour
     // 둔화 적용    
     public void SetSlowed(float slowFactor, float sec = 2f)
     {
-        if (isSlowed) return; // 이미 중복인지 판단 
+        if (isSlowed) return; // 이미 둔화 중이면 무시
 
         isSlowed = true;
         speed = originalSpeed * Mathf.Clamp(slowFactor, 0f, 1f);
@@ -75,8 +78,7 @@ public class Zombie : MonoBehaviour
         isSlowed = false;
     }
 
-
-    // 타겟 추격
+    // 타겟 추격 (FixedUpdate에서 호출, fixedDeltaTime 사용)
     void MoveTowardsTarget()
     {
         if (currentTarget == null)
@@ -86,23 +88,31 @@ public class Zombie : MonoBehaviour
 
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
         Quaternion targetRotation = Quaternion.Euler(0, 0, angle);
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation,
+            targetRotation,
+            rotationSpeed * Time.fixedDeltaTime
+        );
 
         if (Vector2.Distance(transform.position, currentTarget.transform.position) > attackRange)
         {
-            transform.position += transform.up * speed * Time.deltaTime;
+            transform.position += transform.up * speed * Time.fixedDeltaTime;
         }
     }
 
-    // 가장 가까운 타겟 찾기
+    // 가장 가까운 타겟 찾기 (자기 자신 제외 + 레이어마스크 적용)
     private GameObject FindNearestTarget()
     {
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, detectionRange);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, detectionRange, targetLayers);
         float minDist = Mathf.Infinity;
         GameObject nearest = null;
 
         foreach (Collider2D hit in hits)
         {
+            // 자기 자신 스킵
+            if (hit.transform == transform) continue;
+            if (hit.attachedRigidbody && hit.attachedRigidbody.transform == transform) continue;
+
             float dist = Vector2.Distance(transform.position, hit.transform.position);
             if (dist < minDist)
             {
@@ -110,14 +120,16 @@ public class Zombie : MonoBehaviour
                 nearest = hit.gameObject;
             }
         }
-        return nearest;
+
+        // 못 찾으면 기존 타겟 유지(초기엔 engine)
+        return nearest != null ? nearest : currentTarget;
     }
 
     // 피격 처리 
     public void TakeDamage(float damage)
     {
         currentHealth -= damage;
-        hpBar.updateHPBar(currentHealth);
+        if (hpBar != null) hpBar.updateHPBar(currentHealth);
         if (currentHealth <= 0)
         {
             Die();
@@ -127,8 +139,9 @@ public class Zombie : MonoBehaviour
     // 사망 처리
     private void Die()
     {
+        // Manager.Pool.Despawn(gameObject);
         Destroy(gameObject);
-        hpBar.removeHPBar();
+        if (hpBar != null) hpBar.removeHPBar();
     }
 
     // 공격 처리
