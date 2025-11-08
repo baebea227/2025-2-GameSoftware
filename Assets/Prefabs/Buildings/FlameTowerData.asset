@@ -17,6 +17,6 @@ MonoBehaviour:
   maxHp: 100
   buildCost: 50
   damage: 1
-  fireRate: 0.33
+  fireRate: 3
   range: 2
   coneAngle: 60
