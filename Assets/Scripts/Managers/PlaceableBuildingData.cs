@@ -4,5 +4,5 @@ using UnityEngine;
 public class PlaceableBuildingData : ScriptableObject
 {
     public GameObject prefab;         // 실제 배치할 프리팹
-    public Vector2Int size = new Vector2Int(1, 1); // 셀 단위 크기
+    public Vector2 size = new Vector2(0.5f, 0.5f); // 셀 단위 크기
 }
