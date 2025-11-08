@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1208075155657809658}
   - component: {fileID: 216555112257646614}
-  m_Layer: 0
+  - component: {fileID: 8573195774020943773}
+  m_Layer: 9
   m_Name: SpeedZombie
   m_TagString: Zombie
   m_Icon: {fileID: 0}
@@ -48,9 +49,44 @@ MonoBehaviour:
   zombieStat: {fileID: 11400000, guid: 2de09f4cf01a9b143a614ed2dd09809b, type: 2}
   targetLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 448
   engine: {fileID: 0}
   detectionRange: 5
+--- !u!58 &8573195774020943773
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1803228144498633599}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.5
 --- !u!1 &3659016911597012158
 GameObject:
   m_ObjectHideFlags: 0
@@ -61,7 +97,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5681322469012400157}
   - component: {fileID: 5341309421103615888}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144,7 +180,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2366323972434057075}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -179,7 +215,7 @@ GameObject:
   m_Component:
   - component: {fileID: 420967265744323874}
   - component: {fileID: 7843190772915736763}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Square (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -263,7 +299,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7839295083523850365}
   - component: {fileID: 1009679463551914960}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
