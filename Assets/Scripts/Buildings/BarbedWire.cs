@@ -7,7 +7,7 @@ public class BarbedWire : Buildable
 
     private float damageInterval = 1f;  // 내구도 감소 주기 (초)
     private float timer = 0f; // 내구도 감소 타이머
-    private List<TestZombie> zombiesInRange = new List<TestZombie>();
+    private List<Zombie> zombiesInRange = new List<Zombie>();
 
     protected override void Awake()
     {
@@ -38,7 +38,7 @@ public class BarbedWire : Buildable
         if (other.CompareTag("Zombie"))
         {
             // 좀비 속도 감소
-            TestZombie zombie = other.GetComponent<TestZombie>();
+            Zombie zombie = other.GetComponent<Zombie>();
             Debug.Log($"[BarbedWire] {zombie.name}이 범위에 들어옴");
             if (zombie != null && !zombiesInRange.Contains(zombie))
             {
@@ -57,7 +57,7 @@ public class BarbedWire : Buildable
         if (other.CompareTag("Zombie"))
         {
             // 좀비 속도 복구
-            TestZombie zombie = other.GetComponent<TestZombie>();
+            Zombie zombie = other.GetComponent<Zombie>();
             Debug.Log($"[BarbedWire] {zombie.name}이 범위에서 벗어남");
             if (zombie != null && zombiesInRange.Contains(zombie))
             {
@@ -67,7 +67,7 @@ public class BarbedWire : Buildable
         }
     }
 
-    // private void HandleZombieDied(TestZombie zombie)
+    // private void HandleZombieDied(Zombie zombie)
     // {
     //     if (zombiesInRange.Contains(zombie))
     //     {
