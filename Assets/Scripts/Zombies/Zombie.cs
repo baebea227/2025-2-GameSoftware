@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,22 +10,22 @@ public class Zombie : MonoBehaviour
     private float speed;
     private float damage;
     private float currentHealth;
-    private float dectionRange;
     private float attackRange;
     private float rotationSpeed;
 
     private HPBarInstance hpBar;
 
-    float angle;
-
     private float lastAttackTime = 0f;
     private float attackCooldown = 1.0f;
+
     public LayerMask targetLayers;
     private GameObject currentTarget;
-    public GameObject engine; // ±¸Á¶¹° Ãß°¡½Ã ¹İ¿µ
+    public GameObject engine;
 
-    public float detectionRange = 5f; // ÇÃ·¹ÀÌ¾î °¨Áö ¹üÀ§
+    public float detectionRange = 5f;
 
+    private bool isSlowed = false;
+    private float originalSpeed;
 
     void Start()
     {
@@ -35,19 +35,17 @@ public class Zombie : MonoBehaviour
             speed = zombieStat.Speed;
             damage = zombieStat.Damage;
             currentHealth = health;
-            dectionRange = zombieStat.DetectionRange;
+            detectionRange = zombieStat.DetectionRange;
             attackRange = zombieStat.AttackRange;
             rotationSpeed = zombieStat.RotationSpeed;
         }
 
-        currentTarget = engine; // ±¸Á¶¹° Ãß°¡½Ã ¹İ¿µ
+        originalSpeed = speed;  // ê¸°ë³¸ ì†ë„ ì €ì¥
 
+        currentTarget = engine;
         hpBar = HPBar.makeHPBar(this, health, currentHealth);
-
-
     }
-    
-    // Update is called once per frame
+
     void Update()
     {
         GameObject nearest = FindNearestTarget();
@@ -55,16 +53,32 @@ public class Zombie : MonoBehaviour
         {
             currentTarget = nearest;
         }
-        else
-        {
-            // currentTarget = engine;
-        }
+    }
 
+    void FixedUpdate()
+    {
         MoveTowardsTarget();
         TryAttack();
     }
 
-    // Å¸°Ù Ãß°İ
+    // ë‘”í™” ì ìš©    
+    public void SetSlowed(float slowFactor, float sec = 2f)
+    {
+        if (isSlowed) return; // ì´ë¯¸ ë‘”í™” ì¤‘ì´ë©´ ë¬´ì‹œ
+
+        isSlowed = true;
+        speed = originalSpeed * Mathf.Clamp(slowFactor, 0f, 1f);
+        StartCoroutine(ResetSlowAfterDelay(sec));
+    }
+
+    private IEnumerator ResetSlowAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        speed = originalSpeed;
+        isSlowed = false;
+    }
+
+    // íƒ€ê²Ÿ ì¶”ê²© (FixedUpdateì—ì„œ í˜¸ì¶œ, fixedDeltaTime ì‚¬ìš©)
     void MoveTowardsTarget()
     {
         if (currentTarget == null)
@@ -74,24 +88,31 @@ public class Zombie : MonoBehaviour
 
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
         Quaternion targetRotation = Quaternion.Euler(0, 0, angle);
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation,
+            targetRotation,
+            rotationSpeed * Time.fixedDeltaTime
+        );
 
         if (Vector2.Distance(transform.position, currentTarget.transform.position) > attackRange)
         {
-            transform.position += transform.up * speed * Time.deltaTime;
+            transform.position += transform.up * speed * Time.fixedDeltaTime;
         }
     }
 
-    // °¡Àå °¡±î¿î Å¸°Ù Ã£±â
+    // ê°€ì¥ ê°€ê¹Œìš´ íƒ€ê²Ÿ ì°¾ê¸° (ìê¸° ìì‹  ì œì™¸ + ë ˆì´ì–´ë§ˆìŠ¤í¬ ì ìš©)
     private GameObject FindNearestTarget()
     {
-
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, detectionRange);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, detectionRange, targetLayers);
         float minDist = Mathf.Infinity;
         GameObject nearest = null;
 
         foreach (Collider2D hit in hits)
         {
+            // ìê¸° ìì‹  ìŠ¤í‚µ
+            if (hit.transform == transform) continue;
+            if (hit.attachedRigidbody && hit.attachedRigidbody.transform == transform) continue;
+
             float dist = Vector2.Distance(transform.position, hit.transform.position);
             if (dist < minDist)
             {
@@ -99,28 +120,31 @@ public class Zombie : MonoBehaviour
                 nearest = hit.gameObject;
             }
         }
-        return nearest;
+
+        // ëª» ì°¾ìœ¼ë©´ ê¸°ì¡´ íƒ€ê²Ÿ ìœ ì§€(ì´ˆê¸°ì—” engine)
+        return nearest != null ? nearest : currentTarget;
     }
 
-    // ÇÇ°İ Ã³¸® 
+    // í”¼ê²© ì²˜ë¦¬ 
     public void TakeDamage(float damage)
     {
         currentHealth -= damage;
-        hpBar.updateHPBar(currentHealth);
+        if (hpBar != null) hpBar.updateHPBar(currentHealth);
         if (currentHealth <= 0)
         {
             Die();
         }
     }
-    
-    // »ç¸Á Ã³¸®
+
+    // ì‚¬ë§ ì²˜ë¦¬
     private void Die()
     {
+        // Manager.Pool.Despawn(gameObject);
         Destroy(gameObject);
-        hpBar.removeHPBar();
+        if (hpBar != null) hpBar.removeHPBar();
     }
 
-    // °ø°İ Ã³¸®
+    // ê³µê²© ì²˜ë¦¬
     private void TryAttack()
     {
         if (currentTarget == null) return;
@@ -153,6 +177,4 @@ public class Zombie : MonoBehaviour
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, attackRange);
     }
-
 }
-    

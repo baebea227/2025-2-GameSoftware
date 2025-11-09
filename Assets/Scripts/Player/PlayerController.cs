@@ -11,7 +11,7 @@ public class PlayerController : MonoBehaviour
     // 플레이어 스펙관련 툴
     [Header("Move")]
     [SerializeField] private float speed = 5f; //플레이어 이동속도
-    [SerializeField] private bool normalizeDiagonal = true; // 대각선으로 이동할때 속도가 루트 2배 되는걸 방지
+    private bool normalizeDiagonal = true; // 대각선으로 이동할때 속도가 루트 2배 되는걸 방지
 
     [Header("Player model Option")]
     [SerializeField] private Transform model;
@@ -47,10 +47,11 @@ public class PlayerController : MonoBehaviour
     }
 
     // Update is called once per frame
-    void FixedUpdate() //플레이이의 움직임은 fixed로 업데이트
+    void FixedUpdate() 
     {
-        Vector2 dir = moveInput;
-
+        Vector2 dir = moveInput; // 플레이어가 움직이는 방향을 벡터로 저장
+        
+        // 여기에 if 문 추가해서 총을 쏘면 플레이거가 그 방향을 향하게 회전시키는 로직 추가
         
         if (moveInput != Vector2.zero)
         {
@@ -85,9 +86,9 @@ public class PlayerController : MonoBehaviour
     
         private void onFire(InputAction.CallbackContext ctx)
     {
-        Vector3 mousepos = Mouse.current.position.ReadValue();
-        Vector3 worldPos = Camera.main.ScreenToWorldPoint(mousepos);
-        worldPos.z = 0f;
+        Vector3 mousepos = Mouse.current.position.ReadValue(); // 마우스의 절대좌표 기준 위치
+        Vector3 worldPos = Camera.main.ScreenToWorldPoint(mousepos); // 마우스의 스크린 기준 위치로 변경
+        worldPos.z = 0f; // 2d 라서 z 값 필요 없음
         Vector2 worldPos2D = worldPos;
         weapon.Shoot(worldPos2D);
     }
