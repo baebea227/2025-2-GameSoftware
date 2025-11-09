@@ -32,12 +32,28 @@ public class SpawnManager : MonoBehaviour
         // enemyCount만큼 반복하여 소환
         for (int i = 0; i < spawnData.enemyCount; i++)
         {
-            SpawnEnemyAtCircle(5f);
+            SpawnEnemyAtHorizon();
             if (interval > 0f)
                 yield return new WaitForSeconds(interval);
             else
                 yield return null; // 총 시간이 0이면 바로 다음 소환
         }
+    }
+
+    private void SpawnEnemyAtHorizon()
+    {
+        // -1 또는 +1 중 하나를 랜덤하게 선택
+        int direction = Random.Range(0, 2) == 0 ? -1 : 1;
+
+        // 방향에 따라 x 좌표를 -10 또는 10으로 설정
+        float x = 10f * direction;
+        float y = Random.Range(-4, 4);
+
+        // 스폰 위치 설정 (2D 기준)
+        Vector3 spawnPosition = new Vector3(x, y, 0f);
+
+        // 적 소환
+        Manager.Pool.Spawn(spawnData.enemyPrefab, spawnPosition, Quaternion.identity);
     }
 
     // 반지름 r의 원 둘레에 적을 소환
