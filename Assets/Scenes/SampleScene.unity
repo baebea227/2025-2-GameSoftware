@@ -132,11 +132,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2441240152928599741, guid: 0e861d23d28c24f4db75c9c16691b147, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.81
+      value: 5.18
       objectReference: {fileID: 0}
     - target: {fileID: 2441240152928599741, guid: 0e861d23d28c24f4db75c9c16691b147, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.11
+      value: 2.15
       objectReference: {fileID: 0}
     - target: {fileID: 2441240152928599741, guid: 0e861d23d28c24f4db75c9c16691b147, type: 3}
       propertyPath: m_LocalPosition.z
@@ -174,6 +174,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: RifleTower
       objectReference: {fileID: 0}
+    - target: {fileID: 4386293846292133903, guid: 0e861d23d28c24f4db75c9c16691b147, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -189,11 +193,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1208075155657809658, guid: 48a88f312a3722946aa8dff206baeea6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.32
+      value: 6.1
       objectReference: {fileID: 0}
     - target: {fileID: 1208075155657809658, guid: 48a88f312a3722946aa8dff206baeea6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.21
+      value: -4.09
       objectReference: {fileID: 0}
     - target: {fileID: 1208075155657809658, guid: 48a88f312a3722946aa8dff206baeea6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -430,11 +434,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4833934928298627602, guid: 1f794bec537204b40a5452ad2a567ff2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.67
+      value: -5.35
       objectReference: {fileID: 0}
     - target: {fileID: 4833934928298627602, guid: 1f794bec537204b40a5452ad2a567ff2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.18
+      value: 2.23
       objectReference: {fileID: 0}
     - target: {fileID: 4833934928298627602, guid: 1f794bec537204b40a5452ad2a567ff2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -472,6 +476,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FlameTower
       objectReference: {fileID: 0}
+    - target: {fileID: 4914194309050214484, guid: 1f794bec537204b40a5452ad2a567ff2, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -489,13 +497,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: BarbedWire
       objectReference: {fileID: 0}
+    - target: {fileID: 647616199942824736, guid: 8f3683bf02b5de94da44f8b88ca4b459, type: 3}
+      propertyPath: m_TagString
+      value: Building
+      objectReference: {fileID: 0}
     - target: {fileID: 1460958195470043436, guid: 8f3683bf02b5de94da44f8b88ca4b459, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.51763
+      value: -2.42
       objectReference: {fileID: 0}
     - target: {fileID: 1460958195470043436, guid: 8f3683bf02b5de94da44f8b88ca4b459, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.1246433
+      value: -3.1
       objectReference: {fileID: 0}
     - target: {fileID: 1460958195470043436, guid: 8f3683bf02b5de94da44f8b88ca4b459, type: 3}
       propertyPath: m_LocalPosition.z
@@ -552,11 +564,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1510181739277353396, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.507366
+      value: 0.29
       objectReference: {fileID: 0}
     - target: {fileID: 1510181739277353396, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.2002409
+      value: -3.24
       objectReference: {fileID: 0}
     - target: {fileID: 1510181739277353396, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
       propertyPath: m_LocalPosition.z

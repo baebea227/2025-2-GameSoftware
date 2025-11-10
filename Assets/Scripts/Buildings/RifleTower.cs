@@ -69,31 +69,30 @@ public class RifleTower : Buildable
     }
 
     /// 좀비가 공격 범위에 들어왔을 때
-    private void OnTriggerEnter2D(Collider2D other)
+    protected override void OnZombieEnter(Collider2D other)
     {
-        if (other.CompareTag("Zombie"))
-        {
-            Zombie zombie = other.GetComponent<Zombie>();
-            if (zombie == null)
-            {
-                Debug.LogError("[RifleTower] OnTriggerEnter2D()에서 zombie가 null입니다");
-            }
-            else if (!zombiesInRange.Contains(zombie))
-            {
-                zombiesInRange.Add(zombie);
-                Debug.Log($"[RifleTower] 좀비 {zombie.name} 범위 진입");
+        base.OnZombieEnter(other);
 
-                // 좀비 사망 처리 이벤트 구독
-                // zombie.OnZombieDied += HandleZombieDied;
-            }
+        Zombie zombie = other.GetComponent<Zombie>();
+        if (zombie == null)
+        {
+            Debug.LogError("[RifleTower] OnTriggerEnter2D()에서 zombie가 null입니다");
+        }
+        else if (!zombiesInRange.Contains(zombie))
+        {
+            zombiesInRange.Add(zombie);
+            Debug.Log($"[RifleTower] 좀비 {zombie.name} 범위 진입");
+
+            // 좀비 사망 처리 이벤트 구독
+            // zombie.OnZombieDied += HandleZombieDied;
         }
     }
 
 
     /// 좀비가 공격 범위에서 벗어났을 때
-    private void OnTriggerExit2D(Collider2D other)
+    protected override void OnZombieExit(Collider2D other)
     {
-        if (!other.CompareTag("Zombie")) return;
+        base.OnZombieExit(other);
 
         Zombie zombie = other.GetComponent<Zombie>();
         if (zombie != null && zombiesInRange.Contains(zombie))
