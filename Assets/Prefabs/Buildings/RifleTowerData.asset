@@ -18,4 +18,4 @@ MonoBehaviour:
   buildCost: 50
   damage: 20
   fireRate: 1
-  range: 3
+  range: 3.5

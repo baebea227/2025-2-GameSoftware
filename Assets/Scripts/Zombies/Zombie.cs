@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class Zombie : MonoBehaviour
 {
     public ZombieStat zombieStat;
@@ -18,7 +19,8 @@ public class Zombie : MonoBehaviour
     private float lastAttackTime = 0f;
     private float attackCooldown = 1.0f;
 
-    public LayerMask targetLayers;
+    // 탐지 우선순위: Player > Building > Engine
+    public string[] targetTags = { "Player", "Building", "Engine" };
     private GameObject currentTarget;
     public GameObject engine;
 
@@ -27,8 +29,18 @@ public class Zombie : MonoBehaviour
     private bool isSlowed = false;
     private float originalSpeed;
 
+    private Rigidbody2D rb;
+
+    // 탐색 주기
+    private float searchInterval = 0.5f;
+    private float lastSearchTime = 0f;
+
     void Start()
     {
+        rb = GetComponent<Rigidbody2D>();
+        rb.gravityScale = 0f;
+        rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+
         if (zombieStat != null)
         {
             health = zombieStat.Health;
@@ -40,18 +52,21 @@ public class Zombie : MonoBehaviour
             rotationSpeed = zombieStat.RotationSpeed;
         }
 
-        originalSpeed = speed;  // 기본 속도 저장
-
+        originalSpeed = speed;
         currentTarget = engine;
         hpBar = HPBar.makeHPBar(this, health, currentHealth);
     }
 
     void Update()
     {
-        GameObject nearest = FindNearestTarget();
-        if (nearest != null)
+        // 일정 주기마다 탐색
+        if (Time.time - lastSearchTime >= searchInterval)
         {
-            currentTarget = nearest;
+            GameObject nearest = FindNearestTarget();
+            if (nearest != null)
+                currentTarget = nearest;
+
+            lastSearchTime = Time.time;
         }
     }
 
@@ -61,10 +76,10 @@ public class Zombie : MonoBehaviour
         TryAttack();
     }
 
-    // 둔화 적용    
+    // 둔화 적용
     public void SetSlowed(float slowFactor, float sec = 2f)
     {
-        if (isSlowed) return; // 이미 둔화 중이면 무시
+        if (isSlowed) return;
 
         isSlowed = true;
         speed = originalSpeed * Mathf.Clamp(slowFactor, 0f, 1f);
@@ -78,13 +93,16 @@ public class Zombie : MonoBehaviour
         isSlowed = false;
     }
 
-    // 타겟 추격 (FixedUpdate에서 호출, fixedDeltaTime 사용)
+    // 이동 처리
     void MoveTowardsTarget()
     {
         if (currentTarget == null)
+        {
+            rb.velocity = Vector2.zero;
             return;
+        }
 
-        Vector3 direction = (currentTarget.transform.position - transform.position).normalized;
+        Vector2 direction = (currentTarget.transform.position - transform.position).normalized;
 
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
         Quaternion targetRotation = Quaternion.Euler(0, 0, angle);
@@ -94,52 +112,64 @@ public class Zombie : MonoBehaviour
             rotationSpeed * Time.fixedDeltaTime
         );
 
-        if (Vector2.Distance(transform.position, currentTarget.transform.position) > attackRange)
-        {
-            transform.position += transform.up * speed * Time.fixedDeltaTime;
-        }
+        float distance = Vector2.Distance(transform.position, currentTarget.transform.position);
+
+        if (distance > attackRange)
+            rb.velocity = direction * speed;
+        else
+            rb.velocity = Vector2.zero;
     }
 
-    // 가장 가까운 타겟 찾기 (자기 자신 제외 + 레이어마스크 적용)
+    // 주변 타겟 탐색 
     private GameObject FindNearestTarget()
     {
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, detectionRange, targetLayers);
         float minDist = Mathf.Infinity;
         GameObject nearest = null;
 
-        foreach (Collider2D hit in hits)
+        foreach (string tag in targetTags)
         {
-            // 자기 자신 스킵
-            if (hit.transform == transform) continue;
-            if (hit.attachedRigidbody && hit.attachedRigidbody.transform == transform) continue;
-
-            float dist = Vector2.Distance(transform.position, hit.transform.position);
-            if (dist < minDist)
+            GameObject[] taggedObjects;
+            try
             {
-                minDist = dist;
-                nearest = hit.gameObject;
+                taggedObjects = GameObject.FindGameObjectsWithTag(tag);
             }
+            catch
+            {
+                continue;
+            }
+
+            foreach (GameObject obj in taggedObjects)
+            {
+                if (obj == gameObject) continue;
+
+                float dist = Vector2.Distance(transform.position, obj.transform.position);
+                if (dist < minDist && dist <= detectionRange)
+                {
+                    minDist = dist;
+                    nearest = obj;
+                }
+            }
+
+            // 해당 태그에서 탐지되면 즉시 반환 (우선순위 반영)
+            if (nearest != null)
+                return nearest;
         }
 
-        // 못 찾으면 기존 타겟 유지(초기엔 engine)
-        return nearest != null ? nearest : currentTarget;
+        // 아무것도 못 찾았을 경우
+        return null;
     }
 
-    // 피격 처리 
+    // 피격 처리
     public void TakeDamage(float damage)
     {
         currentHealth -= damage;
         if (hpBar != null) hpBar.updateHPBar(currentHealth);
         if (currentHealth <= 0)
-        {
             Die();
-        }
     }
 
-    // 사망 처리
     private void Die()
     {
-        // Manager.Pool.Despawn(gameObject);
         Destroy(gameObject);
         if (hpBar != null) hpBar.removeHPBar();
     }
@@ -151,25 +181,25 @@ public class Zombie : MonoBehaviour
 
         float distanceToTarget = Vector2.Distance(transform.position, currentTarget.transform.position);
 
-        if (distanceToTarget <= attackRange)
+        if (distanceToTarget <= attackRange && Time.time >= lastAttackTime + attackCooldown)
         {
-            if (Time.time >= lastAttackTime + attackCooldown)
+            if (currentTarget.CompareTag("Player"))
             {
-                if (currentTarget.CompareTag("Player"))
+                var playerStats = currentTarget.GetComponent<PlayerStats>();
+                if (playerStats != null)
                 {
-                    var health = currentTarget.GetComponent<PlayerHealthStub>();
-                    if (health != null)
-                    {
-                        health.TakeDamage(damage);
-                        Debug.Log($"Zombie attacked Player for {damage} damage!");
-                    }
+                    playerStats.TakeDamage(damage);
+                    Debug.Log($"데미지를 입힘 {damage} ");
                 }
-
-                lastAttackTime = Time.time;
+                else
+                {
+                    Debug.LogWarning("Player target has no PlayerStats component!");
+                }
             }
+
+            lastAttackTime = Time.time;
         }
     }
-
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
