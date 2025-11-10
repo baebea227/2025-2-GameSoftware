@@ -16,6 +16,32 @@ public abstract class Buildable : MonoBehaviour
         Hp = data.maxHp;
     }
 
+    protected virtual void OnZombieEnter(Collider2D other)
+    {
+        Debug.Log($"[Buildable] 좀비가 {Name}에 닿음");
+    }
+
+    protected virtual void OnZombieExit(Collider2D other)
+    {
+        Debug.Log($"[Buildable] 좀비가 {Name}에서 벗어남");
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Zombie"))
+        {
+            OnZombieEnter(other);
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Zombie"))
+        {
+            OnZombieExit(other);
+        }
+    }
+    
     public virtual void TakeDamage(int amount)
     {
         Debug.Log($"[Buildable] {Name}의 Hp감소: {Hp} -> {Hp-amount}");

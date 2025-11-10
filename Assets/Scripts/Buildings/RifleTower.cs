@@ -9,9 +9,20 @@ public class RifleTower : Buildable
     private CircleCollider2D rangeCollider;
     private List<Zombie> zombiesInRange = new List<Zombie>();
 
+    public Sprite unLoadedSprite;
+    public Sprite loadedSprite;
+    private SpriteRenderer spriteRenderer;
+    private bool isLoaded;
+
+    public GameObject arrowPrefab;
+
     protected override void Awake()
     {
         base.Awake();
+
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer.sprite = loadedSprite;
+        isLoaded = true;
 
         towerData = data as RifleTowerData;
 
@@ -24,14 +35,25 @@ public class RifleTower : Buildable
     {
         // 공격 쿨다운 타이머 갱신
         if (fireCooldown > 0f)
+        {
             fireCooldown -= Time.deltaTime;
 
+            if(fireCooldown <= 0f)
+            {
+                isLoaded = true;
+                spriteRenderer.sprite = loadedSprite;
+            }
+        }
+
         // 가장 가까운 좀비 탐색 및 공격
-        if (fireCooldown <= 0f && zombiesInRange.Count > 0)
+        else if (isLoaded && zombiesInRange.Count > 0)
         {
             Zombie target = GetTarget();
             if (target != null)
             {
+                isLoaded = false;
+                spriteRenderer.sprite = unLoadedSprite;
+                
                 Attack(target);
                 fireCooldown = 1f / towerData.fireRate;
             }
@@ -40,6 +62,13 @@ public class RifleTower : Buildable
 
     private void Attack(Zombie target)
     {
+        Vector2 spawnPos = transform.position;
+        spawnPos.y += 0.5f;
+        GameObject arrowObj = Manager.Pool.Spawn(arrowPrefab, spawnPos, Quaternion.identity);
+
+        RifleArrow arrow = arrowObj.GetComponent<RifleArrow>();
+        arrow.Setup(target.transform.position);
+
         target.TakeDamage(towerData.damage);
         Debug.Log($"[RifleTower] {target.name}에게 {towerData.damage} 데미지");
     }
@@ -50,11 +79,14 @@ public class RifleTower : Buildable
         Zombie closest = null;
         float minDist = Mathf.Infinity;
 
-        foreach (var zombie in zombiesInRange)
+        for (int i = zombiesInRange.Count - 1; i >= 0; i--)
         {
+            Zombie zombie = zombiesInRange[i];
+
             if (zombie == null) {
-                zombiesInRange.Remove(zombie);
+                zombiesInRange.RemoveAt(i);
                 Debug.Log($"[RifleTower] null Zombie가 {Id}의 리스트에서 제거됨");
+                continue;
             }
 
             float dist = Vector2.Distance(transform.position, zombie.transform.position);
@@ -69,31 +101,30 @@ public class RifleTower : Buildable
     }
 
     /// 좀비가 공격 범위에 들어왔을 때
-    private void OnTriggerEnter2D(Collider2D other)
+    protected override void OnZombieEnter(Collider2D other)
     {
-        if (other.CompareTag("Zombie"))
-        {
-            Zombie zombie = other.GetComponent<Zombie>();
-            if (zombie == null)
-            {
-                Debug.LogError("[RifleTower] OnTriggerEnter2D()에서 zombie가 null입니다");
-            }
-            else if (!zombiesInRange.Contains(zombie))
-            {
-                zombiesInRange.Add(zombie);
-                Debug.Log($"[RifleTower] 좀비 {zombie.name} 범위 진입");
+        base.OnZombieEnter(other);
 
-                // 좀비 사망 처리 이벤트 구독
-                // zombie.OnZombieDied += HandleZombieDied;
-            }
+        Zombie zombie = other.GetComponent<Zombie>();
+        if (zombie == null)
+        {
+            Debug.LogError("[RifleTower] OnTriggerEnter2D()에서 zombie가 null입니다");
+        }
+        else if (!zombiesInRange.Contains(zombie))
+        {
+            zombiesInRange.Add(zombie);
+            Debug.Log($"[RifleTower] 좀비 {zombie.name} 범위 진입");
+
+            // 좀비 사망 처리 이벤트 구독
+            // zombie.OnZombieDied += HandleZombieDied;
         }
     }
 
 
     /// 좀비가 공격 범위에서 벗어났을 때
-    private void OnTriggerExit2D(Collider2D other)
+    protected override void OnZombieExit(Collider2D other)
     {
-        if (!other.CompareTag("Zombie")) return;
+        base.OnZombieExit(other);
 
         Zombie zombie = other.GetComponent<Zombie>();
         if (zombie != null && zombiesInRange.Contains(zombie))
