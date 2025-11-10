@@ -2,7 +2,15 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-// 빌드·제거·이동 모드 제어
+// 빌드·제거·이동 모드 제어 (실수 크기 건물 지원 버전)
+//
+// GridManager가 Vector2Int 대신 Vector2 기반으로 수정된 것에 맞춰
+// BuildManager 역시 셀 좌표와 크기를 Vector2를 사용하도록 업데이트한 버전입니다.
+// 마우스 포인터로부터 얻은 그리드 좌표는 실수이며, ComputeBottomLeft는 실수 크기의
+// 건물을 중앙 정렬하기 위해 오프셋을 계산한 뒤 floor 연산을 통해 좌측 하단 셀을 계산합니다.
+//
+// PlaceableBuildingData.size가 Vector2 타입이라고 가정합니다.
+
 public class BuildManager
 {
     enum Mode { None, Build, Remove, Move }
@@ -88,6 +96,7 @@ public class BuildManager
     {
         if (currentMode == Mode.None) return;
 
+        // UI 위에 마우스가 있을 때는 프리뷰를 숨긴다.
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
         {
             if (preview && preview.activeSelf)
@@ -100,18 +109,19 @@ public class BuildManager
         bool leftClick = leftClickAction.WasPressedThisFrame();
         bool rightClick = rightClickAction.WasPressedThisFrame();
 
-        Vector2Int cell = Manager.Grid.WorldToGrid(worldPos);
+        // 월드 좌표를 그리드 좌표(실수)로 변환
+        Vector2 cell = Manager.Grid.WorldToGrid(worldPos);
 
         // 프리뷰 위치 갱신
         if (preview != null)
         {
             if (currentMode == Mode.Build || (currentMode == Mode.Move && movingInfo != null))
             {
-                Vector2Int size = currentMode == Mode.Build ? currentData.size : movingInfo.Data.size;
-                Vector2Int bottomLeft = ComputeBottomLeft(cell, size);
+                Vector2 size = currentMode == Mode.Build ? currentData.size : movingInfo.Data.size;
+                Vector2 bottomLeft = ComputeBottomLeft(cell, size);
                 Vector3 worldBL = Manager.Grid.GridToWorld(bottomLeft);
-                Vector3 offset = new Vector3((size.x - 1) * Manager.Grid.CellSize * 0.5f,
-                                             (size.y - 1) * Manager.Grid.CellSize * 0.5f, 0f);
+                Vector3 offset = new Vector3((size.x - 1f) * Manager.Grid.CellSize * 0.5f,
+                                             (size.y - 1f) * Manager.Grid.CellSize * 0.5f, 0f);
                 preview.transform.position = worldBL + offset;
             }
             else
@@ -137,18 +147,41 @@ public class BuildManager
         if (rightClick) ExitCurrentMode();
     }
 
-    static Vector2Int ComputeBottomLeft(Vector2Int pivot, Vector2Int size)
+    /// <summary>
+    /// 중앙 셀(pivot)과 건물 크기(size)에 기반하여 좌측 하단 셀을 계산합니다.
+    ///
+    /// 기존 구현은 (size - 1) 오프셋을 사용해 항상 정수 셀 경계에 맞추어
+    /// 결과적으로 0.5×0.5와 같은 작은 크기의 건물을 한 셀에 하나밖에 배치하지 못했습니다.
+    /// 이 버전은 pivot.x를 size.x 단위로 양자화(floor)하여 건물 크기에 맞춰
+    /// 그리드의 부분 셀에 배치할 수 있도록 합니다. 예를 들어 size.x가 0.5일 때
+    /// pivot.x를 0.5 단위로 나눈 후 floor 연산을 수행하여 하단 좌표를 구하면
+    /// 하나의 셀 안에서도 0.0, 0.5 등 두 가지 위치에 배치할 수 있습니다.
+    ///
+    /// size.x나 size.y가 0인 경우의 방어 코드를 추가하여 0으로 나누는 상황을 방지합니다.
+    /// </summary>
+    static Vector2 ComputeBottomLeft(Vector2 pivot, Vector2 size)
     {
-        float xOff = (size.x - 1) * 0.5f;
-        float yOff = (size.y - 1) * 0.5f;
-        int bottomX = Mathf.FloorToInt(pivot.x - xOff);
-        int bottomY = Mathf.FloorToInt(pivot.y - yOff);
-        return new Vector2Int(bottomX, bottomY);
+        // 최소값 방어 처리
+        float sx = Mathf.Max(size.x, 0.0001f);
+        float sy = Mathf.Max(size.y, 0.0001f);
+
+        int cellFloorX = Mathf.FloorToInt(pivot.x);
+        float fractX = pivot.x - cellFloorX;
+        int stepX = Mathf.FloorToInt(fractX / sx);
+        float bottomX = cellFloorX + stepX * sx;
+
+        int cellFloorY = Mathf.FloorToInt(pivot.y);
+        float fractY = pivot.y - cellFloorY;
+        int stepY = Mathf.FloorToInt(fractY / sy);
+        float bottomY = cellFloorY + stepY * sy;
+
+        return new Vector2(bottomX, bottomY);
     }
 
-    void HandleBuildMode(Vector2Int cell, bool leftClick)
+
+    void HandleBuildMode(Vector2 cell, bool leftClick)
     {
-        Vector2Int bottomLeft = ComputeBottomLeft(cell, currentData.size);
+        Vector2 bottomLeft = ComputeBottomLeft(cell, currentData.size);
         bool clear = Manager.Grid.AreaClear(bottomLeft, currentData.size);
         SetPreviewColor(clear);
         if (leftClick && clear)
@@ -157,7 +190,7 @@ public class BuildManager
         }
     }
 
-    void HandleRemoveMode(Vector2Int cell, bool leftClick)
+    void HandleRemoveMode(Vector2 cell, bool leftClick)
     {
         var info = Manager.Grid.GetBuildingAt(cell);
         SetPreviewColor(info == null);
@@ -165,7 +198,7 @@ public class BuildManager
             Manager.Grid.RemoveBuilding(info);
     }
 
-    void HandleMoveMode(Vector2Int cell, bool leftClick)
+    void HandleMoveMode(Vector2 cell, bool leftClick)
     {
         if (movingInfo == null)
         {
@@ -185,7 +218,7 @@ public class BuildManager
         }
         else
         {
-            Vector2Int bottomLeft = ComputeBottomLeft(cell, movingInfo.Data.size);
+            Vector2 bottomLeft = ComputeBottomLeft(cell, movingInfo.Data.size);
             bool clear = Manager.Grid.AreaClear(bottomLeft, movingInfo.Data.size);
             SetPreviewColor(clear);
             if (leftClick && clear)

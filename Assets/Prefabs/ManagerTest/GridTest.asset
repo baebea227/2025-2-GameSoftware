@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: GridTest
   m_EditorClassIdentifier: 
   prefab: {fileID: 5844341888391537548, guid: d56bcfafaac7e144cb62bc4e6a273018, type: 3}
-  size: {x: 2, y: 3}
+  size: {x: 0.5, y: 0.5}
