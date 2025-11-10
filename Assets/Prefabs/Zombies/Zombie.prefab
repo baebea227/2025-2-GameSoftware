@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1208075155657809658}
   - component: {fileID: 3053447664768933172}
   - component: {fileID: 8121952897778021536}
+  - component: {fileID: -3901043780268713346}
   m_Layer: 9
   m_Name: Zombie
   m_TagString: Zombie
@@ -47,9 +48,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   zombieStat: {fileID: 11400000, guid: dfa44b7d0564149428c2fe3e2326640d, type: 2}
-  targetLayers:
-    serializedVersion: 2
-    m_Bits: 448
+  targetTags:
+  - Player
+  - Building
+  - Engine
   engine: {fileID: 0}
   detectionRange: 5
 --- !u!58 &8121952897778021536
@@ -87,6 +89,33 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.5
+--- !u!50 &-3901043780268713346
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1803228144498633599}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &4146507970485016410
 GameObject:
   m_ObjectHideFlags: 0
