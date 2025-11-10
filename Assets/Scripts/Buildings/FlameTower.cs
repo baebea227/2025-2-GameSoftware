@@ -9,6 +9,9 @@ public class FlameTower : Buildable
     private CircleCollider2D rangeCollider;
     private List<Zombie> zombiesInRange = new List<Zombie>();
 
+    private GameObject flameObject;
+    private Animator flameAnimator;
+
     protected override void Awake()
     {
         base.Awake();
@@ -18,10 +21,17 @@ public class FlameTower : Buildable
         rangeCollider = GetComponent<CircleCollider2D>();
         rangeCollider.isTrigger = true;
         rangeCollider.radius = towerData.range;
+
+        flameAnimator = GetComponentInChildren<Animator>();
     }
 
     private void Update()
     {
+        // 불꽃 애니메이션 제어
+        bool hasTarget = zombiesInRange.Count > 0;
+        if (flameAnimator != null)
+            flameAnimator.SetBool("IsFlaming", hasTarget);
+
         // 공격 쿨다운 타이머 갱신
         if (fireCooldown > 0f)
             fireCooldown -= Time.deltaTime;
@@ -86,6 +96,10 @@ public class FlameTower : Buildable
             zombiesInRange.Add(zombie);
             Debug.Log($"[FlameTower] 좀비 {zombie.name} 범위 진입");
 
+            // 불꽃 애니메이션 시작
+            if (flameAnimator != null)
+                flameAnimator.SetBool("IsFlaming", true);
+
             // 좀비 사망 처리 이벤트 구독
             // zombie.OnZombieDied += HandleZombieDied;
         }
@@ -103,6 +117,10 @@ public class FlameTower : Buildable
             zombiesInRange.Remove(zombie);
             Debug.Log($"[FlameTower] 좀비 {zombie.name} 범위 이탈");
         }
+
+        // 불꽃 애니메이션 제어
+        if (zombiesInRange.Count == 0 && flameAnimator != null)
+            flameAnimator.SetBool("IsFlaming", false);
     }
 
     // target 기준 부채꼴 범위 탐색

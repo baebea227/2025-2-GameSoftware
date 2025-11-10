@@ -11,13 +11,8 @@ public abstract class Buildable : MonoBehaviour
     public int MaxHp => data.maxHp;
     public int BuildCost => data.buildCost;
 
-    private SpriteRenderer spriteRenderer;
-    private Color originalColor;
-
     protected virtual void Awake()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        originalColor = spriteRenderer.color;
         Hp = data.maxHp;
     }
 
@@ -36,15 +31,6 @@ public abstract class Buildable : MonoBehaviour
         if (other.CompareTag("Zombie"))
         {
             OnZombieEnter(other);
-
-            // 색 어둡게 변경
-            float darkenFactor = 0.7f;
-            spriteRenderer.color = new Color(
-            originalColor.r * darkenFactor,
-            originalColor.g * darkenFactor,
-            originalColor.b * darkenFactor,
-            originalColor.a
-        );
         }
     }
 
@@ -53,9 +39,6 @@ public abstract class Buildable : MonoBehaviour
         if (other.CompareTag("Zombie"))
         {
             OnZombieExit(other);
-
-            // 색 복구
-            spriteRenderer.color = originalColor;
         }
     }
     

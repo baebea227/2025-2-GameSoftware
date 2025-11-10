@@ -9,9 +9,18 @@ public class RifleTower : Buildable
     private CircleCollider2D rangeCollider;
     private List<Zombie> zombiesInRange = new List<Zombie>();
 
+    public Sprite unLoadedSprite;
+    public Sprite loadedSprite;
+    private SpriteRenderer spriteRenderer;
+    private bool isLoaded;
+
     protected override void Awake()
     {
         base.Awake();
+
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer.sprite = loadedSprite;
+        isLoaded = true;
 
         towerData = data as RifleTowerData;
 
@@ -24,14 +33,25 @@ public class RifleTower : Buildable
     {
         // 공격 쿨다운 타이머 갱신
         if (fireCooldown > 0f)
+        {
             fireCooldown -= Time.deltaTime;
 
+            if(fireCooldown <= 0f)
+            {
+                isLoaded = true;
+                spriteRenderer.sprite = loadedSprite;
+            }
+        }
+
         // 가장 가까운 좀비 탐색 및 공격
-        if (fireCooldown <= 0f && zombiesInRange.Count > 0)
+        else if (isLoaded && zombiesInRange.Count > 0)
         {
             Zombie target = GetTarget();
             if (target != null)
             {
+                isLoaded = false;
+                spriteRenderer.sprite = unLoadedSprite;
+                
                 Attack(target);
                 fireCooldown = 1f / towerData.fireRate;
             }
