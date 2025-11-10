@@ -14,6 +14,8 @@ public class RifleTower : Buildable
     private SpriteRenderer spriteRenderer;
     private bool isLoaded;
 
+    public GameObject arrowPrefab;
+
     protected override void Awake()
     {
         base.Awake();
@@ -60,6 +62,13 @@ public class RifleTower : Buildable
 
     private void Attack(Zombie target)
     {
+        Vector2 spawnPos = transform.position;
+        spawnPos.y += 0.5f;
+        GameObject arrowObj = Manager.Pool.Spawn(arrowPrefab, spawnPos, Quaternion.identity);
+
+        RifleArrow arrow = arrowObj.GetComponent<RifleArrow>();
+        arrow.Setup(target.transform.position);
+
         target.TakeDamage(towerData.damage);
         Debug.Log($"[RifleTower] {target.name}에게 {towerData.damage} 데미지");
     }
@@ -70,11 +79,14 @@ public class RifleTower : Buildable
         Zombie closest = null;
         float minDist = Mathf.Infinity;
 
-        foreach (var zombie in zombiesInRange)
+        for (int i = zombiesInRange.Count - 1; i >= 0; i--)
         {
+            Zombie zombie = zombiesInRange[i];
+
             if (zombie == null) {
-                zombiesInRange.Remove(zombie);
+                zombiesInRange.RemoveAt(i);
                 Debug.Log($"[RifleTower] null Zombie가 {Id}의 리스트에서 제거됨");
+                continue;
             }
 
             float dist = Vector2.Distance(transform.position, zombie.transform.position);

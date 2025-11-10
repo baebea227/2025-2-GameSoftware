@@ -78,7 +78,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_Sprite: {fileID: 1057478880, guid: 9c84738fc39915146a4afba757262e3a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1, y: 1}
@@ -180,3 +180,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   data: {fileID: 11400000, guid: 05b46969d88c8c04dbb4cfb71137c91c, type: 2}
+  unLoadedSprite: {fileID: 1391863080, guid: 9c84738fc39915146a4afba757262e3a, type: 3}
+  loadedSprite: {fileID: 1057478880, guid: 9c84738fc39915146a4afba757262e3a, type: 3}
+  arrowPrefab: {fileID: 4880124396849163016, guid: 7a00564b19f49444eb54092fcbeb72ce, type: 3}

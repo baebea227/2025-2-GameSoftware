@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2499215315422417485}
   - component: {fileID: 279805320460467922}
   m_Layer: 0
-  m_Name: Assets_33
+  m_Name: Flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
