@@ -1,300 +1,280 @@
+using System;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-// 빌드·제거·이동 모드 제어 (실수 크기 건물 지원 버전)
-//
-// GridManager가 Vector2Int 대신 Vector2 기반으로 수정된 것에 맞춰
-// BuildManager 역시 셀 좌표와 크기를 Vector2를 사용하도록 업데이트한 버전입니다.
-// 마우스 포인터로부터 얻은 그리드 좌표는 실수이며, ComputeBottomLeft는 실수 크기의
-// 건물을 중앙 정렬하기 위해 오프셋을 계산한 뒤 floor 연산을 통해 좌측 하단 셀을 계산합니다.
-//
-// PlaceableBuildingData.size가 Vector2 타입이라고 가정합니다.
-
-public class BuildManager
+/// <summary>
+/// 자유 배치형 2D 건물 설치 서비스 (New Input System)
+/// - 설치 영역: Rect(값)만 사용(center, size)
+/// - 겹침 금지: "isTrigger == false" Collider2D와 겹치면 불가
+/// - MonoBehaviour 미사용. Manager가 Tick/Cancel 제어
+/// </summary>
+public sealed class BuildManager : IDisposable
 {
-    enum Mode { None, Build, Remove, Move }
-    Mode currentMode = Mode.None;
+    // ===== 기본 파라미터(필요시 세터로 조정 가능) =====
+    Camera _camera;                       // null이면 내부에서 Camera.main 사용
+    float _worldZ = 0f;                  // 포인터가 찍힐 월드 Z 평면 (기본 0)
+    bool _keepPlacing = true;           // 배치 후 계속 모드
+    float _skin = 0.01f;                 // 겹침 판정 여유(박스 축소)
+    Color _validColor = new(0.2f, 1f, 0.2f, 0.8f);
+    Color _invalidColor = new(1f, 0.3f, 0.3f, 0.8f);
 
-    PlaceableBuildingData currentData;
-    GameObject preview;
-    GridManager.BuildingInfo movingInfo;
+    // ===== 배치 영역(Rect) =====
+    Vector2 _rectCenter;
+    Vector2 _rectHalf;
 
-    private InputAction pointerAction;
-    private InputAction leftClickAction;
-    private InputAction rightClickAction;
+    // ===== 런타임 상태 =====
+    public event Action<GameObject> OnPlaced;
 
-    public void init()
-    {
-        ConfigureFromAsset("BuildActions");
-    }
+    public bool IsPlacing => _isPlacing;
+    public bool CanPlace => _canPlace;
 
-    private void ConfigureFromAsset(string assetName)
-    {
-        var asset = Resources.Load<InputActionAsset>(assetName);
-        if (asset == null)
-        {
-            Debug.LogError($"InputActionAsset '{assetName}'을(를) 찾지 못했습니다.");
-            return;
-        }
+    GameObject _prefab;
+    GameObject _preview;
+    BoxCollider2D _footprint;
+    SpriteRenderer[] _previewSRs;
+    Collider2D[] _previewCols;
 
-        var pointer = asset.FindAction("Pointer", throwIfNotFound: true);
-        var leftClick = asset.FindAction("LeftClick", throwIfNotFound: true);
-        var rightClick = asset.FindAction("RightClick", throwIfNotFound: true);
+    bool _isPlacing;
+    bool _canPlace;
 
-        ConfigureInputActions(pointer, leftClick, rightClick);
-    }
+    readonly Collider2D[] _overlapCache = new Collider2D[64];
+    readonly Vector3[] _boxWorldCorners = new Vector3[4];
 
-    // 외부에서 액션을 전달하는 메서드
-    private void ConfigureInputActions(InputAction pointer, InputAction leftClick, InputAction rightClick)
-    {
-        pointerAction = pointer;
-        leftClickAction = leftClick;
-        rightClickAction = rightClick;
+    bool _hasLastTint;
+    Color _lastTint;
 
-        pointerAction.Enable();
-        leftClickAction.Enable();
-        rightClickAction.Enable();
-    }
+    // ====== 공개 세터(선택) ======
+    public void SetWorldZ(float z) => _worldZ = z;
+    public void SetKeepPlacing(bool keep) => _keepPlacing = keep;
+    public void SetColors(Color valid, Color invalid)
+    { _validColor = valid; _invalidColor = invalid; }
+    public void SetCamera(Camera cam) => _camera = cam;
 
-    public bool IsActive => currentMode != Mode.None;
-
-    public void EnterBuildMode(PlaceableBuildingData data)
-    {
-        ExitCurrentMode();
-        currentMode = Mode.Build;
-        currentData = data;
-        CreatePreview();
-    }
-
-    public void EnterRemoveMode()
-    {
-        ExitCurrentMode();
-        currentMode = Mode.Remove;
-        currentData = null;
-        CreatePreview();
-    }
-
-    public void EnterMoveMode()
-    {
-        ExitCurrentMode();
-        currentMode = Mode.Move;
-        movingInfo = null;
-        currentData = null;
-        CreatePreview();
-    }
-
-    public void ExitCurrentMode()
-    {
-        currentMode = Mode.None;
-        currentData = null;
-        movingInfo = null;
-        DestroyPreview();
-    }
-
-    public void Update()
-    {
-        if (currentMode == Mode.None) return;
-
-        // UI 위에 마우스가 있을 때는 프리뷰를 숨긴다.
-        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-        {
-            if (preview && preview.activeSelf)
-                preview.SetActive(false);
-            return;
-        }
-
-        Vector2 screenPos = pointerAction.ReadValue<Vector2>();
-        Vector3 worldPos = Camera.main.ScreenToWorldPoint(screenPos);
-        bool leftClick = leftClickAction.WasPressedThisFrame();
-        bool rightClick = rightClickAction.WasPressedThisFrame();
-
-        // 월드 좌표를 그리드 좌표(실수)로 변환
-        Vector2 cell = Manager.Grid.WorldToGrid(worldPos);
-
-        // 프리뷰 위치 갱신
-        if (preview != null)
-        {
-            if (currentMode == Mode.Build || (currentMode == Mode.Move && movingInfo != null))
-            {
-                Vector2 size = currentMode == Mode.Build ? currentData.size : movingInfo.Data.size;
-                Vector2 bottomLeft = ComputeBottomLeft(cell, size);
-                Vector3 worldBL = Manager.Grid.GridToWorld(bottomLeft);
-                Vector3 offset = new Vector3((size.x - 1f) * Manager.Grid.CellSize * 0.5f,
-                                             (size.y - 1f) * Manager.Grid.CellSize * 0.5f, 0f);
-                preview.transform.position = worldBL + offset;
-            }
-            else
-            {
-                preview.transform.position = Manager.Grid.GridToWorld(cell);
-            }
-            preview.SetActive(true);
-        }
-
-        switch (currentMode)
-        {
-            case Mode.Build:
-                HandleBuildMode(cell, leftClick);
-                break;
-            case Mode.Remove:
-                HandleRemoveMode(cell, leftClick);
-                break;
-            case Mode.Move:
-                HandleMoveMode(cell, leftClick);
-                break;
-        }
-
-        if (rightClick) ExitCurrentMode();
-    }
+    // ====== 핵심 API ======
 
     /// <summary>
-    /// 중앙 셀(pivot)과 건물 크기(size)에 기반하여 좌측 하단 셀을 계산합니다.
-    ///
-    /// 기존 구현은 (size - 1) 오프셋을 사용해 항상 정수 셀 경계에 맞추어
-    /// 결과적으로 0.5×0.5와 같은 작은 크기의 건물을 한 셀에 하나밖에 배치하지 못했습니다.
-    /// 이 버전은 pivot.x를 size.x 단위로 양자화(floor)하여 건물 크기에 맞춰
-    /// 그리드의 부분 셀에 배치할 수 있도록 합니다. 예를 들어 size.x가 0.5일 때
-    /// pivot.x를 0.5 단위로 나눈 후 floor 연산을 수행하여 하단 좌표를 구하면
-    /// 하나의 셀 안에서도 0.0, 0.5 등 두 가지 위치에 배치할 수 있습니다.
-    ///
-    /// size.x나 size.y가 0인 경우의 방어 코드를 추가하여 0으로 나누는 상황을 방지합니다.
+    /// 배치 시작. (필수 파라미터만)
     /// </summary>
-    static Vector2 ComputeBottomLeft(Vector2 pivot, Vector2 size)
+    /// <param name="prefab">배치할 프리팹</param>
+    /// <param name="rectCenter">설치 가능 영역 중심(월드)</param>
+    /// <param name="rectSize">설치 가능 영역 크기(월드)</param>
+    public void Begin(GameObject prefab, Vector2 rectCenter, Vector2 rectSize)
     {
-        // 최소값 방어 처리
-        float sx = Mathf.Max(size.x, 0.0001f);
-        float sy = Mathf.Max(size.y, 0.0001f);
+        Cancel();
 
-        int cellFloorX = Mathf.FloorToInt(pivot.x);
-        float fractX = pivot.x - cellFloorX;
-        int stepX = Mathf.FloorToInt(fractX / sx);
-        float bottomX = cellFloorX + stepX * sx;
+        if (prefab == null)
+        {
+            Debug.LogError("[BuildManager] Begin 실패: prefab == null");
+            return;
+        }
 
-        int cellFloorY = Mathf.FloorToInt(pivot.y);
-        float fractY = pivot.y - cellFloorY;
-        int stepY = Mathf.FloorToInt(fractY / sy);
-        float bottomY = cellFloorY + stepY * sy;
+        _rectCenter = rectCenter;
+        _rectHalf = new Vector2(Mathf.Abs(rectSize.x), Mathf.Abs(rectSize.y)) * 0.5f;
 
-        return new Vector2(bottomX, bottomY);
+        _prefab = prefab;
+        _preview = UnityEngine.Object.Instantiate(_prefab);
+        _preview.name = _prefab.name + "_Preview";
+
+        // 프리뷰는 물리 간섭 제거: 콜라이더 비활성화
+        _previewCols = _preview.GetComponentsInChildren<Collider2D>(true);
+        if (_previewCols != null)
+        {
+            for (int i = 0; i < _previewCols.Length; i++)
+                if (_previewCols[i] != null) _previewCols[i].enabled = false;
+        }
+
+        _footprint = FindFootprint(_preview);
+        if (_footprint == null)
+        {
+            Debug.LogError("[BuildManager] BoxCollider2D footprint가 필요합니다.");
+            UnityEngine.Object.Destroy(_preview);
+            _preview = null;
+            _prefab = null;
+            _previewCols = null;
+            return;
+        }
+
+        _previewSRs = _preview.GetComponentsInChildren<SpriteRenderer>(true);
+        ApplyTint(_invalidColor, force: true);
+
+        _isPlacing = true;
+        _canPlace = false;
     }
 
-
-    void HandleBuildMode(Vector2 cell, bool leftClick)
+    public void Cancel()
     {
-        Vector2 bottomLeft = ComputeBottomLeft(cell, currentData.size);
-        bool clear = Manager.Grid.AreaClear(bottomLeft, currentData.size);
-        SetPreviewColor(clear);
-        if (leftClick && clear)
-        {
-            Manager.Grid.PlaceBuilding(currentData, bottomLeft);
-        }
+        _isPlacing = false;
+        _canPlace = false;
+
+        if (_preview != null)
+            UnityEngine.Object.Destroy(_preview);
+
+        _prefab = null;
+        _preview = null;
+        _footprint = null;
+        _previewSRs = null;
+        _previewCols = null;
+
+        _hasLastTint = false;
     }
 
-    void HandleRemoveMode(Vector2 cell, bool leftClick)
+    /// <summary>Manager.Update()에서 매 프레임 호출</summary>
+    public void Tick()
     {
-        var info = Manager.Grid.GetBuildingAt(cell);
-        SetPreviewColor(info == null);
-        if (leftClick && info != null)
-            Manager.Grid.RemoveBuilding(info);
+        if (!_isPlacing || _preview == null)
+        {
+            if (_camera == null) _camera = Camera.main; // 지연 할당
+            return;
+        }
+
+        // 1) 포인터 → 월드 평면(Z=_worldZ) 교차점
+        Vector3 world = GetPointerOnWorldPlane();
+        _preview.transform.position = world;
+
+        // 2) 유효성 판정
+        bool inside = IsInsideRectArea(_footprint);
+        bool overlap = HasOverlapBySolidCollider(_footprint, _skin);
+        _canPlace = inside && !overlap;
+
+        ApplyTint(_canPlace ? _validColor : _invalidColor);
+
+        // 3) 입력 처리
+        bool placePressed = (Mouse.current?.leftButton.wasPressedThisFrame ?? false)
+                         || (Touchscreen.current?.primaryTouch.press.wasPressedThisFrame ?? false);
+
+        bool cancelPressed = (Mouse.current?.rightButton.wasPressedThisFrame ?? false)
+                          || (Keyboard.current?.escapeKey.wasPressedThisFrame ?? false);
+
+        if (_canPlace && placePressed) PlaceNow();
+        if (cancelPressed) Cancel();
     }
 
-    void HandleMoveMode(Vector2 cell, bool leftClick)
+    public void Dispose() => Cancel();
+
+    // ====== 내부 구현 ======
+
+    void PlaceNow()
     {
-        if (movingInfo == null)
-        {
-            var info = Manager.Grid.GetBuildingAt(cell);
-            if (info != null && leftClick)
-            {
-                movingInfo = info;
-                Manager.Grid.RemoveBuilding(info);
-                currentData = info.Data;
-                DestroyPreview();
-                CreatePreview();
-            }
-            else
-            {
-                SetPreviewColor(info == null);
-            }
-        }
-        else
-        {
-            Vector2 bottomLeft = ComputeBottomLeft(cell, movingInfo.Data.size);
-            bool clear = Manager.Grid.AreaClear(bottomLeft, movingInfo.Data.size);
-            SetPreviewColor(clear);
-            if (leftClick && clear)
-            {
-                Manager.Grid.PlaceBuilding(movingInfo.Data, bottomLeft);
-                ExitCurrentMode();
-            }
-        }
+        var pos = _preview.transform.position;
+        var rot = _preview.transform.rotation;
+
+        var placed = UnityEngine.Object.Instantiate(_prefab, pos, rot);
+        OnPlaced?.Invoke(placed);
+
+        if (!_keepPlacing)
+            Cancel();
     }
 
-    void CreatePreview()
+    // Rect 내부 판정: BoxCollider2D의 4개 꼭짓점이 모두 AABB(rectCenter ± rectHalf) 안에 있어야 함
+    bool IsInsideRectArea(BoxCollider2D bc)
     {
-        DestroyPreview();
-        switch (currentMode)
-        {
-            case Mode.Build:
-                if (currentData == null) return;
-                preview = Object.Instantiate(currentData.prefab);
-                break;
-            case Mode.Remove:
-                break;
-            case Mode.Move:
-                if (currentData == null) return;
-                preview = Object.Instantiate(currentData.prefab);
-                break;
-        }
-        if (preview == null) return;
+        FillBoxWorldCorners(bc, _boxWorldCorners);
 
-        preview.name = (currentData != null ? currentData.name : currentMode.ToString()) + "_Preview";
-        foreach (var col in preview.GetComponentsInChildren<Collider2D>())
-            col.enabled = false;
-        foreach (var col in preview.GetComponentsInChildren<Collider>())
-            col.enabled = false;
+        Vector2 min = _rectCenter - _rectHalf;
+        Vector2 max = _rectCenter + _rectHalf;
 
-        foreach (var sr in preview.GetComponentsInChildren<SpriteRenderer>())
+        for (int i = 0; i < 4; i++)
         {
-            Color c = sr.color;
-            c.a = 0.5f;
-            sr.color = c;
+            var p = _boxWorldCorners[i];
+            if (p.x < min.x || p.x > max.x || p.y < min.y || p.y > max.y)
+                return false;
         }
-        foreach (var rend in preview.GetComponentsInChildren<Renderer>())
-        {
-            if (rend is SpriteRenderer) continue;
-            var mat = new Material(rend.material);
-            Color c = mat.color;
-            c.a = 0.5f;
-            mat.color = c;
-            rend.material = mat;
-        }
+        return true;
     }
 
-    void DestroyPreview()
+    // 겹침: 트리거가 아닌 콜라이더(any layer)와 겹치면 true
+    bool HasOverlapBySolidCollider(BoxCollider2D bc, float skin)
     {
-        if (preview != null)
+        GetWorldBox(bc, skin, out Vector2 center, out Vector2 size, out float angle);
+        int hits = Physics2D.OverlapBoxNonAlloc(center, size, angle, _overlapCache, ~0);
+        for (int i = 0; i < hits; i++)
         {
-            Object.Destroy(preview);
-            preview = null;
+            var col = _overlapCache[i];
+            if (col == null) continue;
+
+            // 프리뷰 자신/자식 무시
+            if (_preview != null && (col.transform == _preview.transform || col.transform.IsChildOf(_preview.transform)))
+                continue;
+
+            if (!col.isTrigger) return true; // solid collider 존재
         }
+        return false;
     }
 
-    void SetPreviewColor(bool canPlace)
+    static void FillBoxWorldCorners(BoxCollider2D bc, Vector3[] cornersOut)
     {
-        if (preview == null) return;
-        Color target = canPlace ? new Color(0f, 1f, 0f, 0.5f) : new Color(1f, 0f, 0f, 0.5f);
-        foreach (var sr in preview.GetComponentsInChildren<SpriteRenderer>())
+        Vector2 half = bc.size * 0.5f;
+        Vector2 o = bc.offset;
+
+        // 좌하, 좌상, 우하, 우상 (로컬)
+        Vector3 c0 = new(o.x - half.x, o.y - half.y, 0f);
+        Vector3 c1 = new(o.x - half.x, o.y + half.y, 0f);
+        Vector3 c2 = new(o.x + half.x, o.y - half.y, 0f);
+        Vector3 c3 = new(o.x + half.x, o.y + half.y, 0f);
+
+        cornersOut[0] = bc.transform.TransformPoint(c0);
+        cornersOut[1] = bc.transform.TransformPoint(c1);
+        cornersOut[2] = bc.transform.TransformPoint(c2);
+        cornersOut[3] = bc.transform.TransformPoint(c3);
+    }
+
+    void GetWorldBox(BoxCollider2D bc, float skin, out Vector2 center, out Vector2 size, out float angle)
+    {
+        center = bc.transform.TransformPoint(bc.offset);
+        var s = bc.transform.lossyScale;
+        size = new(Mathf.Abs(bc.size.x * s.x), Mathf.Abs(bc.size.y * s.y));
+
+        size -= new Vector2(skin * 2f, skin * 2f);
+        size = new(Mathf.Max(0.0001f, size.x), Mathf.Max(0.0001f, size.y));
+
+        angle = bc.transform.eulerAngles.z;
+    }
+
+    Vector3 GetPointerOnWorldPlane()
+    {
+        if (_camera == null) _camera = Camera.main;
+        if (_camera == null) return new Vector3(0f, 0f, _worldZ);
+
+        Vector2 screenPos = Vector2.zero;
+        if (Mouse.current != null)
+            screenPos = Mouse.current.position.ReadValue();
+        else if (Touchscreen.current != null)
+            screenPos = Touchscreen.current.primaryTouch.position.ReadValue();
+
+        // Ray-Plane(z=_worldZ) 교차로 안전한 스크린→월드 변환
+        var ray = _camera.ScreenPointToRay(new Vector3(screenPos.x, screenPos.y, 0f));
+
+        if (Mathf.Abs(ray.direction.z) < 1e-6f)
         {
-            Color c = target;
-            c.a = sr.color.a;
-            sr.color = c;
+            // 평행 특이 케이스: XY만 변환 후 z 고정
+            var xy = _camera.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, 0f));
+            xy.z = _worldZ;
+            return xy;
         }
-        foreach (var rend in preview.GetComponentsInChildren<Renderer>())
-        {
-            if (rend is SpriteRenderer) continue;
-            Color c = target;
-            c.a = rend.material.color.a;
-            rend.material.color = c;
-        }
+
+        float t = (_worldZ - ray.origin.z) / ray.direction.z;
+        if (t < 0f) t = 0f;
+        var hit = ray.origin + ray.direction * t;
+        hit.z = _worldZ;
+        return hit;
+    }
+
+    void ApplyTint(in Color c, bool force = false)
+    {
+        if (!force && _hasLastTint && _lastTint.Equals(c)) return;
+        _hasLastTint = true;
+        _lastTint = c;
+
+        if (_previewSRs == null) return;
+        for (int i = 0; i < _previewSRs.Length; i++)
+            if (_previewSRs[i] != null) _previewSRs[i].color = c;
+    }
+
+    BoxCollider2D FindFootprint(GameObject go)
+    {
+        foreach (var bc in go.GetComponentsInChildren<BoxCollider2D>())
+            if (bc != null && bc.gameObject.name.IndexOf("footprint", StringComparison.OrdinalIgnoreCase) >= 0)
+                return bc;
+        return go.GetComponentInChildren<BoxCollider2D>();
     }
 }
