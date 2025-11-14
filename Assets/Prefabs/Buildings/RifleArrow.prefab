@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8308909576599802919}
   - component: {fileID: 5823696399664388553}
   - component: {fileID: -7899100149332016817}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: RifleArrow
   m_TagString: Untagged
   m_Icon: {fileID: 0}

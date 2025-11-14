@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5037806843845272564}
   - component: {fileID: -1236877018103566680}
   - component: {fileID: -6530225097451506873}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: RifleTower
   m_TagString: Building
   m_Icon: {fileID: 0}
