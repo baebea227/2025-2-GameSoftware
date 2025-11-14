@@ -9,11 +9,14 @@ public class Manager : MonoBehaviour
 
     PoolManager _pool = new PoolManager();
     BuildManager _build = new BuildManager();
-
+    SpawnManager _spawn = new SpawnManager();
+    FlowManager _flow = new FlowManager();
 
     public static Manager Instance { get { init(); return s_instance; } }
     public static PoolManager Pool { get { return Instance._pool; } }
     public static BuildManager Build { get { return Instance._build; } }
+    public static SpawnManager Spawn { get { return Instance._spawn; } }
+    public static FlowManager Flow { get { return Instance._flow; } }
 
 
     void Start()
