@@ -230,7 +230,17 @@ public class HPBarFollow : MonoBehaviour
     /// </summary>
     public Camera Camera;
 
+    private void Start()
+    {
+        Follow();
+    }
+
     void LateUpdate()
+    {
+        Follow();
+    }
+
+    private void Follow()
     {
         if (Target == null) return;
         // UI 상에서 위치를 업데이트: 월드 좌표를 화면 좌표로 변환
@@ -244,6 +254,5 @@ public class HPBarFollow : MonoBehaviour
             // 카메라가 없으면 월드 위치를 그대로 사용 (비추천)
             transform.position = Target.position + Offset;
         }
-        // ScreenSpaceOverlay에서는 회전이 필요하지 않음
     }
 }

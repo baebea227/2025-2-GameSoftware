@@ -1,16 +1,14 @@
 using System.Collections;
 using UnityEngine;
 
-public class SpawnManager : MonoBehaviour
+public class SpawnManager
 {
-    [SerializeField]
-    private SpawnData spawnData;  // ScriptableObject 참조
 
-    public void SpawnStart()
+    public void SpawnStart(SpawnData spawnData)
     {
         if (spawnData != null)
         {
-            StartCoroutine(SpawnCoroutine());
+            Manager.Instance.StartCoroutine(SpawnCoroutine(spawnData));
         }
         else
         {
@@ -18,7 +16,7 @@ public class SpawnManager : MonoBehaviour
         }
     }
 
-    private IEnumerator SpawnCoroutine()
+    private IEnumerator SpawnCoroutine(SpawnData spawnData)
     {
         // 유효성 검사
         if (spawnData.enemyPrefab == null || spawnData.enemyCount <= 0)
@@ -32,7 +30,7 @@ public class SpawnManager : MonoBehaviour
         // enemyCount만큼 반복하여 소환
         for (int i = 0; i < spawnData.enemyCount; i++)
         {
-            SpawnEnemyAtHorizon();
+            SpawnEnemyAtHorizon(spawnData.enemyPrefab);
             if (interval > 0f)
                 yield return new WaitForSeconds(interval);
             else
@@ -40,7 +38,7 @@ public class SpawnManager : MonoBehaviour
         }
     }
 
-    private void SpawnEnemyAtHorizon()
+    private void SpawnEnemyAtHorizon(GameObject enemy)
     {
         // -1 또는 +1 중 하나를 랜덤하게 선택
         int direction = Random.Range(0, 2) == 0 ? -1 : 1;
@@ -53,11 +51,11 @@ public class SpawnManager : MonoBehaviour
         Vector3 spawnPosition = new Vector3(x, y, 0f);
 
         // 적 소환
-        Manager.Pool.Spawn(spawnData.enemyPrefab, spawnPosition, Quaternion.identity);
+        Manager.Pool.Spawn(enemy, spawnPosition, Quaternion.identity);
     }
 
     // 반지름 r의 원 둘레에 적을 소환
-    private void SpawnEnemyAtCircle(float radius)
+    private void SpawnEnemyAtCircle(float radius, GameObject enemy)
     {
         // 랜덤 각도(라디안)
         float angle = Random.Range(0f, Mathf.PI * 2f);
@@ -69,6 +67,6 @@ public class SpawnManager : MonoBehaviour
         // 3D 게임이라면 Vector3(x, 0, y)로 수정
         Vector3 spawnPosition = new Vector3(x, y, 0f);
 
-        Manager.Pool.Spawn(spawnData.enemyPrefab, spawnPosition, Quaternion.identity);
+        Manager.Pool.Spawn(enemy, spawnPosition, Quaternion.identity);
     }
 }
