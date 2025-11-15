@@ -16,7 +16,7 @@ MonoBehaviour:
   buildableName: FlameTower
   maxHp: 100
   buildCost: 50
-  damage: 1
-  fireRate: 0.33
-  range: 2
-  coneAngle: 60
+  damage: 2
+  fireRate: 3
+  range: 3.5
+  coneAngle: 80

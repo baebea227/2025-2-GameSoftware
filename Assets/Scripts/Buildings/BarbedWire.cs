@@ -7,7 +7,7 @@ public class BarbedWire : Buildable
 
     private float damageInterval = 1f;  // 내구도 감소 주기 (초)
     private float timer = 0f; // 내구도 감소 타이머
-    private List<TestZombie> zombiesInRange = new List<TestZombie>();
+    private List<Zombie> zombiesInRange = new List<Zombie>();
 
     protected override void Awake()
     {
@@ -33,41 +33,40 @@ public class BarbedWire : Buildable
     }
 
     // 좀비가 철조망에 닿았을 때
-    private void OnTriggerEnter2D(Collider2D other)
+    protected override void OnZombieEnter(Collider2D other)
     {
-        if (other.CompareTag("Zombie"))
+        base.OnZombieEnter(other);
+        Zombie zombie = other.GetComponent<Zombie>();
+        // 좀비 속도 감소
+        if (zombie == null)
         {
-            // 좀비 속도 감소
-            TestZombie zombie = other.GetComponent<TestZombie>();
-            Debug.Log($"[BarbedWire] {zombie.name}이 범위에 들어옴");
-            if (zombie != null && !zombiesInRange.Contains(zombie))
-            {
-                zombiesInRange.Add(zombie);
-                zombie.SetSlowed(wireData.slowFactor);
+            Debug.LogError("[RifleTower] OnTriggerEnter2D()에서 zombie가 null입니다");
+        }
+        if (!zombiesInRange.Contains(zombie))
+        {
+            zombiesInRange.Add(zombie);
+            zombie.SetSlowed(wireData.slowFactor);
 
-                // 좀비 사망 처리 이벤트 구독
-                // zombie.OnZombieDied += HandleZombieDied;
-            }
+            // 좀비 사망 처리 이벤트 구독
+            // zombie.OnZombieDied += HandleZombieDied;
         }
     }
 
     // 좀비가 철조망에서 벗어났을 때
-    private void OnTriggerExit2D(Collider2D other)
+    protected override void OnZombieExit(Collider2D other)
     {
-        if (other.CompareTag("Zombie"))
+        base.OnZombieExit(other);
+
+        Zombie zombie = other.GetComponent<Zombie>();
+        Debug.Log($"[BarbedWire] {zombie.name}이 범위에서 벗어남");
+        if (zombie != null && zombiesInRange.Contains(zombie))
         {
-            // 좀비 속도 복구
-            TestZombie zombie = other.GetComponent<TestZombie>();
-            Debug.Log($"[BarbedWire] {zombie.name}이 범위에서 벗어남");
-            if (zombie != null && zombiesInRange.Contains(zombie))
-            {
-                zombiesInRange.Remove(zombie);
-                zombie.SetSlowed(1f);
-            }
+            zombiesInRange.Remove(zombie);
+            zombie.SetSlowed(1f);
         }
     }
 
-    // private void HandleZombieDied(TestZombie zombie)
+    // private void HandleZombieDied(Zombie zombie)
     // {
     //     if (zombiesInRange.Contains(zombie))
     //     {

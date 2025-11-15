@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7997938226954331373}
   - component: {fileID: 8010905111819058785}
   - component: {fileID: -1058160244297530135}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: BarbedWire
   m_TagString: Building
   m_Icon: {fileID: 0}
@@ -76,7 +76,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.3886792, g: 0.37767884, b: 0.37767884, a: 1}
+  m_Color: {r: 0.6075471, g: 0.5811819, b: 0.5811819, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

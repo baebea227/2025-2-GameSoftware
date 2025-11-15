@@ -8,25 +8,25 @@ public class Manager : MonoBehaviour
     static Manager s_instance;
 
     PoolManager _pool = new PoolManager();
-    GridManager _grid = new GridManager();
     BuildManager _build = new BuildManager();
+    SpawnManager _spawn = new SpawnManager();
+    FlowManager _flow = new FlowManager();
 
     public static Manager Instance { get { init(); return s_instance; } }
     public static PoolManager Pool { get { return Instance._pool; } }
-    public static GridManager Grid { get { return Instance._grid; } }
     public static BuildManager Build { get { return Instance._build; } }
+    public static SpawnManager Spawn { get { return Instance._spawn; } }
+    public static FlowManager Flow { get { return Instance._flow; } }
+
 
     void Start()
     {
         init();
-        _build.init();
-        _grid.Initialize(100, 100, 1f, new Vector2(-12f, -5f));
     }
 
     void Update()
     {
-        if (_build.IsActive)
-            _build.Update();
+        _build?.Tick();
     }
 
     static void init()
@@ -42,5 +42,10 @@ public class Manager : MonoBehaviour
             DontDestroyOnLoad(go);
             s_instance = go.GetComponent<Manager>();
         }
+    }
+
+    private void OnDestroy()
+    {
+        _build.Dispose();
     }
 }

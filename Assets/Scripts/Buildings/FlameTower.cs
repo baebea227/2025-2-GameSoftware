@@ -7,7 +7,10 @@ public class FlameTower : Buildable
 
     private float fireCooldown = 0f;
     private CircleCollider2D rangeCollider;
-    private List<TestZombie> zombiesInRange = new List<TestZombie>();
+    private List<Zombie> zombiesInRange = new List<Zombie>();
+
+    private GameObject flameObject;
+    private Animator flameAnimator;
 
     protected override void Awake()
     {
@@ -18,10 +21,17 @@ public class FlameTower : Buildable
         rangeCollider = GetComponent<CircleCollider2D>();
         rangeCollider.isTrigger = true;
         rangeCollider.radius = towerData.range;
+
+        flameAnimator = GetComponentInChildren<Animator>();
     }
 
     private void Update()
     {
+        // 불꽃 애니메이션 제어
+        bool hasTarget = zombiesInRange.Count > 0;
+        if (flameAnimator != null)
+            flameAnimator.SetBool("IsFlaming", hasTarget);
+
         // 공격 쿨다운 타이머 갱신
         if (fireCooldown > 0f)
             fireCooldown -= Time.deltaTime;
@@ -29,17 +39,18 @@ public class FlameTower : Buildable
         // 가장 가까운 좀비 탐색 및 범위 공격
         if (fireCooldown <= 0f && zombiesInRange.Count > 0)
         {
-            TestZombie target = GetTarget();
+            Zombie target = GetTarget();
+            
             if (target != null)
-        {
-            List<TestZombie> targets = GetZombiesInCone(target, towerData.coneAngle);
-            SplashAttack(targets);
-            fireCooldown = 1f / towerData.fireRate;
-        }
+            {
+                List<Zombie> targets = GetZombiesInCone(target, towerData.coneAngle);
+                SplashAttack(targets);
+                fireCooldown = 1f / towerData.fireRate;
+            }
         }
     }
 
-    private void SplashAttack(List<TestZombie> targets)
+    private void SplashAttack(List<Zombie> targets)
     {
         foreach (var zombie in targets)
         {
@@ -49,14 +60,17 @@ public class FlameTower : Buildable
     }
 
     /// 범위 내에서 가장 가까운 좀비를 타겟으로 선택
-    private TestZombie GetTarget()
+    private Zombie GetTarget()
     {
-        TestZombie closest = null;
+        Zombie closest = null;
         float minDist = Mathf.Infinity;
 
         foreach (var zombie in zombiesInRange)
         {
-            if (zombie == null) continue;
+            if (zombie == null) {
+                zombiesInRange.Remove(zombie);
+                Debug.Log($"[FlameTower] null Zombie가 {Id}의 리스트에서 제거됨");
+            }
 
             float dist = Vector2.Distance(transform.position, zombie.transform.position);
             if (dist < minDist)
@@ -70,44 +84,49 @@ public class FlameTower : Buildable
     }
 
     /// 좀비가 공격 범위에 들어왔을 때
-    private void OnTriggerEnter2D(Collider2D other)
+    protected override void OnZombieEnter(Collider2D other)
     {
-        if (other.CompareTag("Zombie"))
+        Zombie zombie = other.GetComponent<Zombie>();
+        if (zombie == null)
         {
-            TestZombie zombie = other.GetComponent<TestZombie>();
-            if (zombie == null)
-            {
-                Debug.LogError("[FlameTower] OnTriggerEnter2D()에서 zombie가 null입니다");
-            }
-            else if (!zombiesInRange.Contains(zombie))
-            {
-                zombiesInRange.Add(zombie);
-                Debug.Log($"[FlameTower] 좀비 {zombie.name} 범위 진입");
+            Debug.LogError("[FlameTower] OnTriggerEnter2D()에서 zombie가 null입니다");
+        }
+        else if (!zombiesInRange.Contains(zombie))
+        {
+            zombiesInRange.Add(zombie);
+            Debug.Log($"[FlameTower] 좀비 {zombie.name} 범위 진입");
 
-                // 좀비 사망 처리 이벤트 구독
-                // zombie.OnZombieDied += HandleZombieDied;
-            }
+            // 불꽃 애니메이션 시작
+            if (flameAnimator != null)
+                flameAnimator.SetBool("IsFlaming", true);
+
+            // 좀비 사망 처리 이벤트 구독
+            // zombie.OnZombieDied += HandleZombieDied;
         }
     }
 
 
     // 좀비가 공격 범위에서 벗어났을 때
-    private void OnTriggerExit2D(Collider2D other)
+    protected override void OnZombieExit(Collider2D other)
     {
-        if (!other.CompareTag("Zombie")) return;
+        base.OnZombieExit(other);
 
-        TestZombie zombie = other.GetComponent<TestZombie>();
+        Zombie zombie = other.GetComponent<Zombie>();
         if (zombie != null && zombiesInRange.Contains(zombie))
         {
             zombiesInRange.Remove(zombie);
             Debug.Log($"[FlameTower] 좀비 {zombie.name} 범위 이탈");
         }
+
+        // 불꽃 애니메이션 제어
+        if (zombiesInRange.Count == 0 && flameAnimator != null)
+            flameAnimator.SetBool("IsFlaming", false);
     }
 
     // target 기준 부채꼴 범위 탐색
-    private List<TestZombie> GetZombiesInCone(TestZombie target, float coneAngle)
+    private List<Zombie> GetZombiesInCone(Zombie target, float coneAngle)
     {
-        List<TestZombie> zombiesInCone = new List<TestZombie>();
+        List<Zombie> zombiesInCone = new List<Zombie>();
         Vector2 targetDir = (target.transform.position - transform.position).normalized;
 
         foreach (var zombie in zombiesInRange)
