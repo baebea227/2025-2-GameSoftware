@@ -43,14 +43,14 @@ public class Weapon : MonoBehaviour
         if(transform.position.x < 0f)
         {
             sr.flipY = true;
-            pos.y *= -1f;
-            //childTransform.position = pos;
+            child_pos.y = 0.3f;
+            //childTransform.position = child_pos;
         }
         else if(transform.position.x >= 0f)
         {
             sr.flipY = false;
-            pos.y *= -1f;
-            //childTransform.position = pos;
+            child_pos.y = -0.3f;
+            //childTransform.position = child_pos;
         }
         // 2) 마우스 쪽으로 회전
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
