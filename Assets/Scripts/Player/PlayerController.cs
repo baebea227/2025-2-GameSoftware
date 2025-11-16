@@ -11,7 +11,6 @@ public class PlayerController : MonoBehaviour
     // 플레이어 스펙관련 툴
     [Header("Move")]
     [SerializeField] private float speed = 5f; //플레이어 이동속도
-    private bool normalizeDiagonal = true; // 대각선으로 이동할때 속도가 루트 2배 되는걸 방지
 
     [Header("Player model Option")]
     [SerializeField] private Transform model;
@@ -32,10 +31,6 @@ public class PlayerController : MonoBehaviour
         controls.Player.Fire.performed += onFire;
     }
 
-    void Start()
-    {
-        lastAngle = transform.eulerAngles.z;
-    }
     private void OnDisable() //플레이어가 off 되면 입력을 더이상 안받게 함
     {
         controls.Player.Disable();
@@ -51,25 +46,8 @@ public class PlayerController : MonoBehaviour
     {
         Vector2 dir = moveInput; // 플레이어가 움직이는 방향을 벡터로 저장
         
-        // 여기에 if 문 추가해서 총을 쏘면 플레이거가 그 방향을 향하게 회전시키는 로직 추가
-        
-        if (moveInput != Vector2.zero)
-        {
-            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-            lastAngle = angle;
-            transform.rotation = Quaternion.Euler(0, 0, angle);
-        }
-        else
-        {
-            transform.rotation = Quaternion.Euler(0, 0, lastAngle);
-        }
-        
-        if (normalizeDiagonal && dir.sqrMagnitude > 1f) // 대각선 이동시 속도 유지
-        {
-            dir = dir.normalized;
-        }
+        dir = dir.normalized;
 
-        
         rd.velocity = dir * speed;
     }
 
