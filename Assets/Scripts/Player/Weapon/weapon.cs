@@ -25,7 +25,7 @@ public class Weapon : MonoBehaviour
     {
         poolManager = new PoolManager();
         sr = childTransform.GetComponent<SpriteRenderer>();
-        child_pos = childTransform.position;
+        child_pos = childTransform.localPosition;
     }
     void Update()
     {
@@ -38,21 +38,18 @@ public class Weapon : MonoBehaviour
         Vector3 center = orbitcenter.position;
         Vector3 dir = (mouseWorld - center).normalized;
 
-        // 1) 궤도 위에 위치
+        //궤도 위에 위치
         transform.position = center + dir * radius;
-        if(transform.position.x < 0f)
+        Vector3 localPos = orbitcenter.InverseTransformPoint(transform.position);
+        if(localPos.y > 0f)
         {
             sr.flipY = true;
-            child_pos.y = 0.3f;
-            //childTransform.position = child_pos;
         }
-        else if(transform.position.x >= 0f)
+        else if(localPos.y <= 0f)
         {
             sr.flipY = false;
-            child_pos.y = -0.3f;
-            //childTransform.position = child_pos;
         }
-        // 2) 마우스 쪽으로 회전
+        //마우스 쪽으로 회전
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
     }

@@ -170,6 +170,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: 2040786744219302862, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2040786744219302862, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2040786744219302862, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2725916348948848777, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2920539072536935738, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
       propertyPath: m_LocalScale.z
       value: 0
@@ -202,6 +218,14 @@ PrefabInstance:
       propertyPath: childTransform
       value: 
       objectReference: {fileID: 2920539072388344187}
+    - target: {fileID: 6796171267177308966, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7752331880411644668, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+      propertyPath: sr
+      value: 
+      objectReference: {fileID: 2040786744074907535}
     - target: {fileID: 9203722315573729448, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
       propertyPath: m_FlipY
       value: 0
@@ -309,7 +333,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1803228144498633599, guid: 48a88f312a3722946aa8dff206baeea6, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3053447664768933172, guid: 48a88f312a3722946aa8dff206baeea6, type: 3}
       propertyPath: detectionRange
@@ -476,6 +500,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &2040786744074907535 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 2040786744219302862, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+  m_PrefabInstance: {fileID: 606351054}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2920539072388344187 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2920539072536935738, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
