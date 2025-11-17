@@ -41,13 +41,13 @@ public class Weapon : MonoBehaviour
         //궤도 위에 위치
         transform.position = center + dir * radius;
         Vector3 localPos = orbitcenter.InverseTransformPoint(transform.position);
-        if(localPos.y > 0f)
-        {
-            sr.flipY = true;
-        }
-        else if(localPos.y <= 0f)
+        if(localPos.x > 0f)
         {
             sr.flipY = false;
+        }
+        else if(localPos.x <= 0f)
+        {
+            sr.flipY = true;
         }
         //마우스 쪽으로 회전
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;

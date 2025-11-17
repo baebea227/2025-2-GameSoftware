@@ -20,6 +20,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 moveInput;
     private Rigidbody2D rd;
     private float lastAngle;
+    public Animator anim;
 
     void Awake()
     {
@@ -34,7 +35,6 @@ public class PlayerController : MonoBehaviour
     private void OnDisable() //플레이어가 off 되면 입력을 더이상 안받게 함
     {
         controls.Player.Disable();
-
     }
     private void OnEnable() //플레이어가 on 인상태는 입력을 받기 시작함
     {
@@ -56,10 +56,12 @@ public class PlayerController : MonoBehaviour
     private void onMove(InputAction.CallbackContext ctx)
     {
         moveInput = ctx.ReadValue<Vector2>();
+        anim.SetBool("isMoving",true);
     }
     private void onMoveCanceled(InputAction.CallbackContext ctx)
     {
         moveInput = Vector2.zero;
+        anim.SetBool("isMoving",false);
     }
     
         private void onFire(InputAction.CallbackContext ctx)

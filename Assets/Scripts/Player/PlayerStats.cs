@@ -64,7 +64,7 @@ public class PlayerStats : MonoBehaviour
             yield return new WaitForSeconds(0.2f);
             currentTime++;
         }
-
+        sr.color = new Color32(255,255,255,255);
         Physics2D.IgnoreLayerCollision(playerLayer, zombieLayer, false); // 두 레이어의 피격을 활성화
         isDamaged = false;
 
