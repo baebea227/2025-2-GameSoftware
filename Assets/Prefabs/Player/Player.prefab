@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2920539072536935738}
   - component: {fileID: 9203722315573729448}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: GunModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145,7 +145,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5556071438939668068}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -154,7 +154,7 @@ Transform:
   - {fileID: 6175513932329366481}
   - {fileID: 5430385780627796654}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &419962998497065786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168,7 +168,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 5
-  model: {fileID: 0}
   weapon: {fileID: 5748056042701075341}
   anim: {fileID: 4749884952182138625}
 --- !u!114 &3880755144358621841
@@ -295,7 +294,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.2, y: 0.7}
+  m_Size: {x: 0.8, y: 1.2}
   m_EdgeRadius: 0
 --- !u!212 &5272625646484091447
 SpriteRenderer:
@@ -476,7 +475,7 @@ Animator:
   m_GameObject: {fileID: 8605238871228199358}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 7f3f4e40952ac934b8d47a0adc1c5f7d, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1035937c3bdb7fd4ab718d60c8248835, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -553,7 +552,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5463572743842963365, guid: 3525fe6f294cf4349997441950e51a4b, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5463572743842963365, guid: 3525fe6f294cf4349997441950e51a4b, type: 3}
       propertyPath: m_IsActive

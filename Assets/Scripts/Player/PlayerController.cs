@@ -13,7 +13,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float speed = 5f; //플레이어 이동속도
 
     [Header("Player model Option")]
-    [SerializeField] private Transform model;
 
     private PlayerControls controls;
     public Weapon weapon;

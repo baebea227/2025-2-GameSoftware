@@ -57,9 +57,9 @@ public class Weapon : MonoBehaviour
     public void Shoot(Vector2 MousePosition)
     {
         pos = this.gameObject.transform.position;
-        dir = (MousePosition - pos).normalized;
+        dir =  this.gameObject.transform.right; 
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-        Quaternion rot = Quaternion.Euler(0, 0, angle);
+        Quaternion rot = this.gameObject.transform.rotation;
         Bullet = poolManager.Spawn(BulletPrepeb, pos, rot);
         Rigidbody2D rd = Bullet.GetComponent<Rigidbody2D>();
         Debug.Log("총을 쐈습니다.");
