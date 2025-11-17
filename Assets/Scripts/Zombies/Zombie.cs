@@ -19,8 +19,7 @@ public class Zombie : MonoBehaviour
     private float lastAttackTime = 0f;
     private float attackCooldown = 1.0f;
 
-    // 탐지 우선순위: Player > Building > Engine
-    public string[] targetTags = { "Player", "Building", "Engine" };
+    public string[] targetTags = { "Engine", "Player" };
     private GameObject currentTarget;
     public GameObject engine;
 
@@ -31,7 +30,8 @@ public class Zombie : MonoBehaviour
 
     private Rigidbody2D rb;
 
-    // 탐색 주기
+    private Animator animator;   // ← 애니메이터 추가
+
     private float searchInterval = 0.5f;
     private float lastSearchTime = 0f;
 
@@ -40,6 +40,8 @@ public class Zombie : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+
+        animator = transform.Find("model").GetComponent<Animator>();
 
         if (zombieStat != null)
         {
@@ -59,7 +61,6 @@ public class Zombie : MonoBehaviour
 
     void Update()
     {
-        // 일정 주기마다 탐색
         if (Time.time - lastSearchTime >= searchInterval)
         {
             GameObject nearest = FindNearestTarget();
@@ -76,41 +77,22 @@ public class Zombie : MonoBehaviour
         TryAttack();
     }
 
-    // 둔화 적용
-    public void SetSlowed(float slowFactor, float sec = 2f)
+    public void SetSlowed(float slowFactor)
     {
-        if (isSlowed) return;
-
         isSlowed = true;
         speed = originalSpeed * Mathf.Clamp(slowFactor, 0f, 1f);
-        StartCoroutine(ResetSlowAfterDelay(sec));
     }
 
-    private IEnumerator ResetSlowAfterDelay(float delay)
-    {
-        yield return new WaitForSeconds(delay);
-        speed = originalSpeed;
-        isSlowed = false;
-    }
-
-    // 이동 처리
     void MoveTowardsTarget()
     {
         if (currentTarget == null)
         {
             rb.velocity = Vector2.zero;
+            UpdateAnimator(Vector2.zero);
             return;
         }
 
         Vector2 direction = (currentTarget.transform.position - transform.position).normalized;
-
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
-        Quaternion targetRotation = Quaternion.Euler(0, 0, angle);
-        transform.rotation = Quaternion.Slerp(
-            transform.rotation,
-            targetRotation,
-            rotationSpeed * Time.fixedDeltaTime
-        );
 
         float distance = Vector2.Distance(transform.position, currentTarget.transform.position);
 
@@ -118,9 +100,24 @@ public class Zombie : MonoBehaviour
             rb.velocity = direction * speed;
         else
             rb.velocity = Vector2.zero;
+
+        UpdateAnimator(rb.velocity);
     }
 
-    // 주변 타겟 탐색 
+    private void UpdateAnimator(Vector2 velocity)
+    {
+        // 현재 이동 방향
+        Vector2 dir = velocity.normalized;
+
+        // 이동 중인지 체크
+        bool isMoving = velocity.sqrMagnitude > 0.01f;
+
+        // Animator 파라미터 전달
+        animator.SetBool("IsMoving", isMoving);
+        animator.SetFloat("MoveX", dir.x);
+        animator.SetFloat("MoveY", dir.y);
+    }
+
     private GameObject FindNearestTarget()
     {
         float minDist = Mathf.Infinity;
@@ -150,16 +147,13 @@ public class Zombie : MonoBehaviour
                 }
             }
 
-            // 해당 태그에서 탐지되면 즉시 반환 (우선순위 반영)
             if (nearest != null)
                 return nearest;
         }
 
-        // 아무것도 못 찾았을 경우
         return null;
     }
 
-    // 피격 처리
     public void TakeDamage(float damage)
     {
         currentHealth -= damage;
@@ -174,7 +168,6 @@ public class Zombie : MonoBehaviour
         if (hpBar != null) hpBar.removeHPBar();
     }
 
-    // 공격 처리
     private void TryAttack()
     {
         if (currentTarget == null) return;
@@ -200,6 +193,7 @@ public class Zombie : MonoBehaviour
             lastAttackTime = Time.time;
         }
     }
+
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
