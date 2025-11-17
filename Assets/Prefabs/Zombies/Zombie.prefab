@@ -50,7 +50,6 @@ MonoBehaviour:
   zombieStat: {fileID: 11400000, guid: dfa44b7d0564149428c2fe3e2326640d, type: 2}
   targetTags:
   - Player
-  - Building
   - Engine
   engine: {fileID: 0}
   detectionRange: 5
