@@ -1,83 +1,29 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class BarbedWire : Buildable
+public class BarbedWire : Obstacle
 {
     private BarbedWireData wireData;
 
-    private float damageInterval = 1f;  // 내구도 감소 주기 (초)
-    private float timer = 0f; // 내구도 감소 타이머
-    private List<Zombie> zombiesInRange = new List<Zombie>();
-
-    protected override void Awake()
+    private void Awake()
     {
-        base.Awake();
-
         wireData = data as BarbedWireData;
     }
-    
-    private void Update()
-    {
-        if (zombiesInRange.Count > 0)
-        {
-            timer += Time.deltaTime;
 
-            // 구조물 체력 감소
-            if (timer >= damageInterval)
-            {
-                TakeDamage(1);
-                Debug.Log($"[BarbedWire] 철조망 내구도 감소: {Hp}");
-                timer = 0f;
-            }
-        }
-    }
 
     // 좀비가 철조망에 닿았을 때
     protected override void OnZombieEnter(Collider2D other)
     {
         base.OnZombieEnter(other);
         Zombie zombie = other.GetComponent<Zombie>();
-        // 좀비 속도 감소
-        if (zombie == null)
-        {
-            Debug.LogError("[RifleTower] OnTriggerEnter2D()에서 zombie가 null입니다");
-        }
-        if (!zombiesInRange.Contains(zombie))
-        {
-            zombiesInRange.Add(zombie);
-            zombie.SetSlowed(wireData.slowFactor);
-
-            // 좀비 사망 처리 이벤트 구독
-            // zombie.OnZombieDied += HandleZombieDied;
-        }
+        zombie.SetSlowed(wireData.slowFactor);
     }
 
     // 좀비가 철조망에서 벗어났을 때
     protected override void OnZombieExit(Collider2D other)
     {
         base.OnZombieExit(other);
-
         Zombie zombie = other.GetComponent<Zombie>();
-        Debug.Log($"[BarbedWire] {zombie.name}이 범위에서 벗어남");
-        if (zombie != null && zombiesInRange.Contains(zombie))
-        {
-            zombiesInRange.Remove(zombie);
-            zombie.SetSlowed(1f);
-        }
-    }
-
-    // private void HandleZombieDied(Zombie zombie)
-    // {
-    //     if (zombiesInRange.Contains(zombie))
-    //     {
-    //         zombiesInRange.Remove(zombie);
-    //         Debug.Log($"[BarbedWire] {zombie.name}가 {id}의 리스트에서 제거됨");
-    //     }
-    // }
-
-    protected override void DestroyStructure()
-    {
-        base.DestroyStructure();
-        Debug.Log("[BarbedWire] 철조망 파괴됨");
+        zombie.SetSlowed(1f);
     }
 }

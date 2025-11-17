@@ -1,20 +1,11 @@
 using UnityEngine;
 
-public abstract class Buildable : MonoBehaviour
+public abstract class Obstacle : MonoBehaviour
 {
-    [SerializeField] protected BuildableData data;
+    [SerializeField] protected ObstacleData data;
 
-    public int Id => data.id;
-    public string Name => data.buildableName;
-
-    public int Hp { get; protected set; }
-    public int MaxHp => data.maxHp;
+    public string Name => data.obstacleName;
     public int BuildCost => data.buildCost;
-
-    protected virtual void Awake()
-    {
-        Hp = data.maxHp;
-    }
 
     protected virtual void OnZombieEnter(Collider2D other)
     {
@@ -41,21 +32,10 @@ public abstract class Buildable : MonoBehaviour
             OnZombieExit(other);
         }
     }
-    
-    public virtual void TakeDamage(int amount)
-    {
-        Debug.Log($"[Buildable] {Name}의 Hp감소: {Hp} -> {Hp-amount}");
-        Hp -= amount;
-        if (Hp <= 0)
-        {
-            Hp = 0;
-            DestroyStructure();
-        }
-    }
 
     protected virtual void DestroyStructure()
     {
-        Debug.Log($"[Buildable] {Name} 파괴됨");
+        Debug.Log($"[Obstacle] {Name} 제거됨");
         Destroy(gameObject);
     }
 }
