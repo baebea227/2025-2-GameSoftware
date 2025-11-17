@@ -12,20 +12,18 @@ public class Weapon : MonoBehaviour
     private GameObject Bullet;
     private Vector2 pos;
     private Vector2 dir;
-    private PoolManager poolManager;
     public Transform orbitcenter;
     public Transform childTransform;
     public float radius = 1f;
     public float bullet_speed = 10f;
+    public Animator anim;
     SpriteRenderer sr;
-    Vector3 child_pos;
+
 
 
     void Awake()
     {
-        poolManager = new PoolManager();
         sr = childTransform.GetComponent<SpriteRenderer>();
-        child_pos = childTransform.localPosition;
     }
     void Update()
     {
@@ -54,15 +52,13 @@ public class Weapon : MonoBehaviour
         transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
     }
 
-    public void Shoot(Vector2 MousePosition)
+    public void Shoot()
     {
         pos = this.gameObject.transform.position;
         dir =  this.gameObject.transform.right; 
-        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-        Quaternion rot = this.gameObject.transform.rotation;
-        Bullet = poolManager.Spawn(BulletPrepeb, pos, rot);
+        Quaternion rot = transform.rotation * Quaternion.Euler(0f, 0f, 270f);
+        Bullet = Manager.Pool.Spawn(BulletPrepeb, pos, rot);
         Rigidbody2D rd = Bullet.GetComponent<Rigidbody2D>();
-        Debug.Log("총을 쐈습니다.");
         rd.velocity = dir * bullet_speed;
     }
 }

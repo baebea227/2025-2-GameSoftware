@@ -18,8 +18,8 @@ public class PlayerController : MonoBehaviour
     public Weapon weapon;
     private Vector2 moveInput;
     private Rigidbody2D rd;
-    private float lastAngle;
     public Animator anim;
+    public Animator weaponAnim;
 
     void Awake()
     {
@@ -63,13 +63,10 @@ public class PlayerController : MonoBehaviour
         anim.SetBool("isMoving",false);
     }
     
+    // 총 발사 함수
         private void onFire(InputAction.CallbackContext ctx)
     {
-        Vector3 mousepos = Mouse.current.position.ReadValue(); // 마우스의 절대좌표 기준 위치
-        Vector3 worldPos = Camera.main.ScreenToWorldPoint(mousepos); // 마우스의 스크린 기준 위치로 변경
-        worldPos.z = 0f; // 2d 라서 z 값 필요 없음
-        Vector2 worldPos2D = worldPos;
-        weapon.Shoot(worldPos2D);
+        weapon.Shoot();
     }
     
 }
