@@ -71,8 +71,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 571576199
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -117,9 +117,9 @@ GameObject:
   - component: {fileID: 8354826772667864804}
   - component: {fileID: 1830384795908033816}
   - component: {fileID: 5420497537272949759}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: FlameTower
-  m_TagString: Untagged
+  m_TagString: Building
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -260,8 +260,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 571576199
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_Sprite: {fileID: 1963445744, guid: 8cb8748b2333ad544982417d5b8bef3c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -330,7 +330,7 @@ GameObject:
   - component: {fileID: 2730578198116147264}
   - component: {fileID: 4248002542790114920}
   - component: {fileID: 5017132302119396971}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: FlameGun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -391,8 +391,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 571576199
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_Sprite: {fileID: -1072866857, guid: 76e161463c5f33f4cb9c2a1dc9be085d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
