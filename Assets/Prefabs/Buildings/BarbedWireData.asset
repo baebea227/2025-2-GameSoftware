@@ -12,8 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b02b80deb7983764e9d5971460b9fe33, type: 3}
   m_Name: BarbedWireData
   m_EditorClassIdentifier: 
-  id: 0
-  buildableName: BarbedWire
-  maxHp: 100
+  obstacleName: BarbedWire1
   buildCost: 50
   slowFactor: 0.5

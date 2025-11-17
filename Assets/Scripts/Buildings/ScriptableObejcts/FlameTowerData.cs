@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "FlameTowerData", menuName = "Tower/FlameTowerData")]
-public class FlameTowerData : BuildableData
+public class FlameTowerData : BuildingData
 {
     public int damage;
     public float fireRate;
