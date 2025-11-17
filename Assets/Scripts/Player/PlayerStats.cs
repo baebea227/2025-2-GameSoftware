@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
@@ -8,11 +9,19 @@ public class PlayerStats : MonoBehaviour
     [Header("Base Stats")]
     [SerializeField] private float maxHP = 100f;   // 최대 체력
     [SerializeField] private float currentHP;     // 현재 체력
+    [SerializeField] private int blankCount = 10;
+    private bool isDamaged = false;
+    public SpriteRenderer sr;
+    private int playerLayer;
+    private int zombieLayer;
+
 
     void Awake()
     {   
         // 처음 체력은 풀피로 시작
         currentHP = maxHP;
+        playerLayer = LayerMask.NameToLayer("Player");
+        zombieLayer = LayerMask.NameToLayer("Enemy"); 
     }
 
     /***********************************************
@@ -25,6 +34,8 @@ public class PlayerStats : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        if(isDamaged) {return;}
+
         currentHP -= damage;
         Debug.Log(string.Format("HP가 닳았습니다.\n 현재 HP: {0}", currentHP));
         if (currentHP <= 0)
@@ -32,6 +43,32 @@ public class PlayerStats : MonoBehaviour
             currentHP = 0;
             Die();
         }
+
+        StartCoroutine(invinciblity());
+    }
+
+    IEnumerator invinciblity() //무적시간 동안 깜빡임 코루틴
+    {
+        isDamaged = true;
+        Physics2D.IgnoreLayerCollision(playerLayer, zombieLayer, true);// 두 레이어의 피격을 비활성화
+
+        int currentTime = 0;
+        while(currentTime < blankCount) // 설정된 시간 만큼 깜빡깜빡 + 피격x
+        {
+            if(currentTime%2 == 0)
+                sr.color = new Color32(255,255,255,90);
+            
+            else
+                sr.color = new Color32(255,255,255,180);
+
+            yield return new WaitForSeconds(0.2f);
+            currentTime++;
+        }
+        sr.color = new Color32(255,255,255,255);
+        Physics2D.IgnoreLayerCollision(playerLayer, zombieLayer, false); // 두 레이어의 피격을 활성화
+        isDamaged = false;
+
+        yield return null;
     }
 
     public void Heal(float heal)
