@@ -32,11 +32,16 @@ public class MapGenerateManager
     // ------------------------
 
     // 열(층) 개수: 0 = 시작, 마지막 = 보스
-    public int columnsCount = 11;
+    public int columnsCount = 6;
 
     // 중간 열(1 ~ columnsCount-2)에 들어갈 노드 수 범위
     public int minNodesPerColumn = 1;
-    public int maxNodesPerColumn = 4;
+    public int maxNodesPerColumn = 3;
+
+    // 한 노드가 다음 열로 연결할 최소/최대 간선 수
+    public int minConnectionsPerNode = 1;
+    public int maxConnectionsPerNode = 3;
+
 
     // ------------------------
     //         상태값
@@ -145,13 +150,30 @@ public class MapGenerateManager
             List<MapNode> curCol = map.columns[c];
             List<MapNode> nextCol = map.columns[c + 1];
 
-            // 1) 현재 열의 각 노드 → 다음 열 랜덤 노드 하나 이상 연결
+            // 1) 현재 열의 각 노드가 여러 개의 다음 열 노드로 연결되도록
             foreach (MapNode node in curCol)
             {
-                MapNode target = nextCol[UnityEngine.Random.Range(0, nextCol.Count)];
-                if (!node.nextNodes.Contains(target))
+                if (nextCol.Count == 0)
+                    continue;
+
+                // 노드당 연결 개수 결정 (1 ~ maxConnectionsPerNode)
+                int targetCount = UnityEngine.Random.Range(minConnectionsPerNode, maxConnectionsPerNode + 1);
+                targetCount = Mathf.Clamp(targetCount, 1, nextCol.Count); // 다음 열 노드 수보다 많이 연결되지 않게
+
+                while (node.nextNodes.Count < targetCount)
                 {
-                    node.nextNodes.Add(target);
+                    MapNode target = nextCol[UnityEngine.Random.Range(0, nextCol.Count)];
+                    if (!node.nextNodes.Contains(target))
+                    {
+                        node.nextNodes.Add(target);
+                    }
+                    else
+                    {
+                        // 이미 그 노드와 연결되어 있으면 다른 타겟을 뽑게 루프 계속
+                        // (nextCol.Count == node.nextNodes.Count 이면 더 이상 추가 불가)
+                        if (node.nextNodes.Count >= nextCol.Count)
+                            break;
+                    }
                 }
             }
 
@@ -172,11 +194,15 @@ public class MapGenerateManager
                 if (!hasIncoming)
                 {
                     MapNode from = curCol[UnityEngine.Random.Range(0, curCol.Count)];
-                    from.nextNodes.Add(nextNode);
+                    if (!from.nextNodes.Contains(nextNode))
+                    {
+                        from.nextNodes.Add(nextNode);
+                    }
                 }
             }
         }
     }
+
 
     /// <summary>
     /// 각 노드 타입을 Start / Construction / Boss로 지정
