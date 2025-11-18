@@ -83,7 +83,6 @@ public class RifleTower : Building
 
         RifleArrow arrow = arrowObj.GetComponent<RifleArrow>();
         arrow.Setup(target.transform.position);
-        RotateArrow(target);
 
         target.TakeDamage(towerData.damage);
         Debug.Log($"[RifleTower] {target.name}에게 {towerData.damage} 데미지");
@@ -133,13 +132,5 @@ public class RifleTower : Building
 
         Zombie zombie = other.GetComponent<Zombie>();
         zombiesInRange.Remove(zombie);
-    }
-
-    private void RotateArrow(Zombie target)
-    {
-        Vector2 targetDir = (target.transform.position - transform.position).normalized;
-        float angle = Mathf.Atan2(targetDir.y, targetDir.x) * Mathf.Rad2Deg;
-        
-        arrowPrefab.transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
 }
