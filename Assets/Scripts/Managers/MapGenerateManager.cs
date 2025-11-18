@@ -32,7 +32,7 @@ public class MapGenerateManager
     // ------------------------
 
     // 열(층) 개수: 0 = 시작, 마지막 = 보스
-    public int columnsCount = 11;
+    public int columnsCount = 7;
 
     // 중간 열(1 ~ columnsCount-2)에 들어갈 노드 수 범위
     public int minNodesPerColumn = 1;
