@@ -19,23 +19,21 @@ public class Zombie : MonoBehaviour
     private float lastAttackTime = 0f;
     private float attackCooldown = 1.0f;
 
-    public string[] targetTags = { "Engine", "Player" };
+    // 추적 대상: Player만
+    private string targetTag = "Player";
     private GameObject currentTarget;
-    public GameObject engine;
 
     public float detectionRange = 5f;
 
-    private bool isSlowed = false;
     private float originalSpeed;
 
     private Rigidbody2D rb;
-
-    private Animator animator;   // ← 애니메이터 추가
+    private Animator animator;
 
     private float searchInterval = 0.5f;
     private float lastSearchTime = 0f;
 
-    void Start()
+    void OnEnable()
     {
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
@@ -55,18 +53,16 @@ public class Zombie : MonoBehaviour
         }
 
         originalSpeed = speed;
-        currentTarget = engine;
+
         hpBar = HPBar.makeHPBar(this, health, currentHealth);
     }
+
 
     void Update()
     {
         if (Time.time - lastSearchTime >= searchInterval)
         {
-            GameObject nearest = FindNearestTarget();
-            if (nearest != null)
-                currentTarget = nearest;
-
+            currentTarget = FindNearestPlayer();
             lastSearchTime = Time.time;
         }
     }
@@ -79,7 +75,6 @@ public class Zombie : MonoBehaviour
 
     public void SetSlowed(float slowFactor)
     {
-        isSlowed = true;
         speed = originalSpeed * Mathf.Clamp(slowFactor, 0f, 1f);
     }
 
@@ -93,7 +88,6 @@ public class Zombie : MonoBehaviour
         }
 
         Vector2 direction = (currentTarget.transform.position - transform.position).normalized;
-
         float distance = Vector2.Distance(transform.position, currentTarget.transform.position);
 
         if (distance > attackRange)
@@ -106,91 +100,83 @@ public class Zombie : MonoBehaviour
 
     private void UpdateAnimator(Vector2 velocity)
     {
-        // 현재 이동 방향
-        Vector2 dir = velocity.normalized;
+        Vector2 dir;
 
-        // 이동 중인지 체크
+        if (currentTarget != null)
+            dir = (currentTarget.transform.position - transform.position).normalized;
+        else
+            dir = velocity.sqrMagnitude > 0.01f ? velocity.normalized : Vector2.zero;
+
         bool isMoving = velocity.sqrMagnitude > 0.01f;
 
-        // Animator 파라미터 전달
         animator.SetBool("IsMoving", isMoving);
         animator.SetFloat("MoveX", dir.x);
         animator.SetFloat("MoveY", dir.y);
     }
 
-    private GameObject FindNearestTarget()
+    private GameObject FindNearestPlayer()
     {
+        GameObject[] players;
+
+        try { players = GameObject.FindGameObjectsWithTag(targetTag); }
+        catch { return null; }
+
         float minDist = Mathf.Infinity;
         GameObject nearest = null;
 
-        foreach (string tag in targetTags)
+        foreach (GameObject player in players)
         {
-            GameObject[] taggedObjects;
-            try
-            {
-                taggedObjects = GameObject.FindGameObjectsWithTag(tag);
-            }
-            catch
-            {
-                continue;
-            }
+            if (player == null || player == gameObject) continue;
 
-            foreach (GameObject obj in taggedObjects)
+            float dist = Vector2.Distance(transform.position, player.transform.position);
+            if (dist < minDist && dist <= detectionRange)
             {
-                if (obj == gameObject) continue;
-
-                float dist = Vector2.Distance(transform.position, obj.transform.position);
-                if (dist < minDist && dist <= detectionRange)
-                {
-                    minDist = dist;
-                    nearest = obj;
-                }
+                minDist = dist;
+                nearest = player;
             }
-
-            if (nearest != null)
-                return nearest;
         }
 
-        return null;
+        return nearest;
     }
 
     public void TakeDamage(float damage)
     {
         currentHealth -= damage;
         if (hpBar != null) hpBar.updateHPBar(currentHealth);
-        if (currentHealth <= 0)
-            Die();
+        if (currentHealth <= 0) Die();
     }
 
     private void Die()
     {
-        Destroy(gameObject);
+        animator.SetTrigger("Die");
+        // 
+        Manager.Pool.Despawn(this.gameObject);
         if (hpBar != null) hpBar.removeHPBar();
     }
 
     private void TryAttack()
     {
-        if (currentTarget == null) return;
+        if (currentTarget == null)
+        {
+            animator.ResetTrigger("Attack");
+            return;
+        }
 
         float distanceToTarget = Vector2.Distance(transform.position, currentTarget.transform.position);
 
         if (distanceToTarget <= attackRange && Time.time >= lastAttackTime + attackCooldown)
         {
-            if (currentTarget.CompareTag("Player"))
-            {
-                var playerStats = currentTarget.GetComponent<PlayerStats>();
-                if (playerStats != null)
-                {
-                    playerStats.TakeDamage(damage);
-                    Debug.Log($"데미지를 입힘 {damage} ");
-                }
-                else
-                {
-                    Debug.LogWarning("Player target has no PlayerStats component!");
-                }
-            }
+            animator.SetTrigger("Attack");
+
+            var playerStats = currentTarget.GetComponent<PlayerStats>();
+            if (playerStats != null)
+                playerStats.TakeDamage(damage);
 
             lastAttackTime = Time.time;
+        }
+        else
+        {
+            animator.ResetTrigger("Attack");
         }
     }
 
@@ -198,6 +184,7 @@ public class Zombie : MonoBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, detectionRange);
+
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, attackRange);
     }
