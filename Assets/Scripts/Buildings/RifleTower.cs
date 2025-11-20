@@ -1,27 +1,27 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.UIElements;
 
-public class RifleTower : Buildable
+public class RifleTower : Building
 {
     private RifleTowerData towerData;
 
     private float fireCooldown = 0f;
     private CircleCollider2D rangeCollider;
     private List<Zombie> zombiesInRange = new List<Zombie>();
+    private List<Zombie> toRemove = new List<Zombie>();
 
     public Sprite unLoadedSprite;
     public Sprite loadedSprite;
-    private SpriteRenderer spriteRenderer;
     private bool isLoaded;
 
     public GameObject arrowPrefab;
+    private RotateGun rotateGun;
+    private SpriteRenderer rotateGunSpriteRenderer;
 
     protected override void Awake()
     {
         base.Awake();
-
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        spriteRenderer.sprite = loadedSprite;
         isLoaded = true;
 
         towerData = data as RifleTowerData;
@@ -29,10 +29,16 @@ public class RifleTower : Buildable
         rangeCollider = GetComponent<CircleCollider2D>();
         rangeCollider.isTrigger = true;
         rangeCollider.radius = towerData.range;
+        rotateGun = GetComponentInChildren<RotateGun>();
+        rotateGunSpriteRenderer = rotateGun.GetComponent<SpriteRenderer>();
+        rotateGunSpriteRenderer.sprite = loadedSprite;
     }
 
     private void Update()
     {
+        Zombie target = GetTarget();
+        if(target != null) rotateGun.Rotate(target);
+
         // 공격 쿨다운 타이머 갱신
         if (fireCooldown > 0f)
         {
@@ -41,29 +47,38 @@ public class RifleTower : Buildable
             if(fireCooldown <= 0f)
             {
                 isLoaded = true;
-                spriteRenderer.sprite = loadedSprite;
+                rotateGunSpriteRenderer.sprite = loadedSprite;
             }
         }
-
+        
         // 가장 가까운 좀비 탐색 및 공격
         else if (isLoaded && zombiesInRange.Count > 0)
         {
-            Zombie target = GetTarget();
             if (target != null)
             {
                 isLoaded = false;
-                spriteRenderer.sprite = unLoadedSprite;
+                rotateGunSpriteRenderer.sprite = unLoadedSprite;
                 
                 Attack(target);
                 fireCooldown = 1f / towerData.fireRate;
             }
+        }
+
+        // 리스트에서 제거할 좀비들 처리
+        if (toRemove.Count > 0)
+        {
+            foreach (var z in toRemove)
+            {
+                zombiesInRange.Remove(z);
+            }
+            toRemove.Clear();
         }
     }
 
     private void Attack(Zombie target)
     {
         Vector2 spawnPos = transform.position;
-        spawnPos.y += 0.5f;
+        spawnPos.x += 0.015f; spawnPos.y += 0.17f;
         GameObject arrowObj = Manager.Pool.Spawn(arrowPrefab, spawnPos, Quaternion.identity);
 
         RifleArrow arrow = arrowObj.GetComponent<RifleArrow>();
@@ -84,8 +99,8 @@ public class RifleTower : Buildable
             Zombie zombie = zombiesInRange[i];
 
             if (zombie == null) {
-                zombiesInRange.RemoveAt(i);
-                Debug.Log($"[RifleTower] null Zombie가 {Id}의 리스트에서 제거됨");
+                toRemove.Add(zombie);
+                Debug.Log($"[RifleTower] null 좀비 리스트에서 제거");
                 continue;
             }
 
@@ -106,18 +121,7 @@ public class RifleTower : Buildable
         base.OnZombieEnter(other);
 
         Zombie zombie = other.GetComponent<Zombie>();
-        if (zombie == null)
-        {
-            Debug.LogError("[RifleTower] OnTriggerEnter2D()에서 zombie가 null입니다");
-        }
-        else if (!zombiesInRange.Contains(zombie))
-        {
-            zombiesInRange.Add(zombie);
-            Debug.Log($"[RifleTower] 좀비 {zombie.name} 범위 진입");
-
-            // 좀비 사망 처리 이벤트 구독
-            // zombie.OnZombieDied += HandleZombieDied;
-        }
+        zombiesInRange.Add(zombie);
     }
 
 
@@ -127,19 +131,6 @@ public class RifleTower : Buildable
         base.OnZombieExit(other);
 
         Zombie zombie = other.GetComponent<Zombie>();
-        if (zombie != null && zombiesInRange.Contains(zombie))
-        {
-            zombiesInRange.Remove(zombie);
-            Debug.Log($"[RifleTower] 좀비 {zombie.name} 범위 이탈");
-        }
+        zombiesInRange.Remove(zombie);
     }
-
-    // private void HandleZombieDied(TestZombie zombie)
-    // {
-    //     if (zombiesInRange.Contains(zombie))
-    //     {
-    //         zombiesInRange.Remove(zombie);
-    //         Debug.Log($"[RifleTower] {zombie.name}가 {Id}의 리스트에서 제거됨");
-    //     }
-    // }
 }

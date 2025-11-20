@@ -12,10 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c197f11cc221fb45bf8d65afa91746f, type: 3}
   m_Name: RifleTowerData
   m_EditorClassIdentifier: 
-  id: 1
-  buildableName: RifleTower
-  maxHp: 100
+  buildingName: RifleTower1
   buildCost: 50
-  damage: 20
+  pivotOffset: {x: 0, y: 0}
+  damage: 10
   fireRate: 1
-  range: 3.5
+  range: 3
