@@ -7,10 +7,7 @@ using UnityEngine;
 /// </summary>
 public class FlowManager
 {
-    // 기본 빌드 위치와 크기. 필요에 따라 수정 가능.
-    [SerializeField] private Vector2 defaultBuildPos = Vector2.zero;
-    [SerializeField] private Vector2 defaultBuildSize = new Vector2(50f, 30f);
-
+    private int Level = 1;
     /// <summary>
     /// 이미 만들어진 SpawnData를 받아 적 스폰을 시작합니다.
     /// </summary>
@@ -37,9 +34,11 @@ public class FlowManager
         }
 
         SpawnData runtimeData = ScriptableObject.CreateInstance<SpawnData>();
+        /*
         runtimeData.enemyPrefab = enemyPrefab;
         runtimeData.enemyCount = enemyCount;
         runtimeData.totalSpawnTime = totalSpawnTime;
+        */
 
         Manager.Spawn.SpawnStart(runtimeData);
     }
