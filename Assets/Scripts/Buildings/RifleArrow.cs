@@ -16,7 +16,7 @@ public class RifleArrow : MonoBehaviour
         Vector2 startPos = transform.position;
         Vector2 dir = (targetPos - startPos).normalized;
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-        transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        transform.rotation = Quaternion.Euler(0f, 0f, angle);
 
         while (Vector2.Distance(transform.position, targetPos) > 0.1f)
         {

@@ -1,68 +1,101 @@
+using System;
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
-/// <summary>
-/// °ÔÀÓ Èå¸§À» Á¦¾îÇÏ´Â ¸Å´ÏÀú.
-/// SpawnManager¿Í BuildManager¸¦ ³»ºÎÀûÀ¸·Î È£ÃâÇÏ¿©
-/// ÀûÀ» ½ºÆùÇÏ°í °Ç¼³ ¸ğµå¸¦ °£ÆíÇÏ°Ô ½ÃÀÛÇÒ ¼ö ÀÖµµ·Ï µµ¿ÍÁØ´Ù.
-/// </summary>
 public class FlowManager
 {
-    // ±âº» ºôµå À§Ä¡¿Í Å©±â. ÇÊ¿ä¿¡ µû¶ó ¼öÁ¤ °¡´É.
-    [SerializeField] private Vector2 defaultBuildPos = Vector2.zero;
-    [SerializeField] private Vector2 defaultBuildSize = new Vector2(50f, 30f);
+    private int level = 1;
 
-    /// <summary>
-    /// ÀÌ¹Ì ¸¸µé¾îÁø SpawnData¸¦ ¹Ş¾Æ Àû ½ºÆùÀ» ½ÃÀÛÇÕ´Ï´Ù.
-    /// </summary>
-    public void SpawnEnemies(SpawnData data)
+    private int remainingEnemies = 0;
+    private bool waveSpawnFinished = false;
+    private bool battleActive = false;
+
+    // ì „íˆ¬ê°€ ëë‚¬ì„ ë•Œ ì™¸ë¶€(UI, ë³´ìƒ ì‹œìŠ¤í…œ ë“±)ê°€ êµ¬ë…í•  ìˆ˜ ìˆëŠ” ì´ë²¤íŠ¸
+    public event Action OnBattleEnded;
+
+    public void SpawnEnemies()
     {
+        SpawnData data = LoadSpawnData(level);
         if (data == null)
         {
-            Debug.LogWarning("FlowManager: Àü´ŞµÈ SpawnData°¡ nullÀÔ´Ï´Ù.");
+            Debug.LogWarning("FlowManager: SpawnData is null.");
             return;
         }
 
+        // 1) ì›¨ì´ë¸Œ ì‹œê°„, ì´ ì  ìˆ˜ ê³„ì‚°
+        float waveDuration = data.GetWaveDuration();
+        int totalEnemies = data.GetTotalEnemyCount();
+
+        remainingEnemies = totalEnemies;
+        waveSpawnFinished = false;
+        battleActive = true;
+
+        // ì‹¤ì œ ìŠ¤í° ì‹œì‘
         Manager.Spawn.SpawnStart(data);
+
+        // ì›¨ì´ë¸Œ ë + ë‚¨ì€ ì  0ì„ ê¸°ë‹¤ë¦¬ëŠ” ì½”ë£¨í‹´ ì‹œì‘
+        Manager.Instance.StartCoroutine(BattleCoroutine(waveDuration));
     }
 
-    /// <summary>
-    /// Àû ÇÁ¸®ÆÕ, ¼ö·®, ÀüÃ¼ ½ºÆù ½Ã°£À» ¹Ş¾Æ ·±Å¸ÀÓ SpawnData¸¦ »ı¼ºÇÑ µÚ ½ºÆùÀ» ½ÃÀÛÇÕ´Ï´Ù.
-    /// </summary>
-    public void SpawnEnemies(GameObject enemyPrefab, int enemyCount, float totalSpawnTime)
+    private SpawnData LoadSpawnData(int level)
     {
-        if (enemyPrefab == null || enemyCount <= 0)
+        string folderPath = $"Waves/{level}";
+        var datas = Resources.LoadAll<SpawnData>(folderPath);
+        if (datas == null || datas.Length == 0)
         {
-            Debug.LogWarning("FlowManager: À¯È¿ÇÏÁö ¾ÊÀº Àû ÇÁ¸®ÆÕ ¶Ç´Â ¼ö·®ÀÔ´Ï´Ù.");
-            return;
+            Debug.LogWarning($"FlowManager: SpawnData not found in Resources/{folderPath}");
+            return null;
         }
-
-        SpawnData runtimeData = ScriptableObject.CreateInstance<SpawnData>();
-        runtimeData.enemyPrefab = enemyPrefab;
-        runtimeData.enemyCount = enemyCount;
-        runtimeData.totalSpawnTime = totalSpawnTime;
-
-        Manager.Spawn.SpawnStart(runtimeData);
+        return datas[0];
     }
 
-    /// <summary>
-    /// ±âº» À§Ä¡¿Í Å©±â·Î °Ç¼³ ¸ğµå¿¡ ÁøÀÔÇÕ´Ï´Ù.
-    /// </summary>
-    public void EnterBuildMode(GameObject buildingPrefab)
+    private IEnumerator BattleCoroutine(float waveDuration)
     {
-        EnterBuildMode(buildingPrefab, defaultBuildPos, defaultBuildSize);
-    }
+        // 1) ì›¨ì´ë¸Œì—ì„œ ë§ˆì§€ë§‰ ì ì´ ìŠ¤í°ë  ìˆ˜ ìˆëŠ” ì‹œê°„ê¹Œì§€ ê¸°ë‹¤ë¦¼
+        if (waveDuration > 0f)
+            yield return new WaitForSeconds(waveDuration);
 
-    /// <summary>
-    /// ¿øÇÏ´Â À§Ä¡¿Í Å©±â¸¦ ÁöÁ¤ÇÏ¿© °Ç¼³ ¸ğµå¿¡ ÁøÀÔÇÕ´Ï´Ù.
-    /// </summary>
-    public void EnterBuildMode(GameObject buildingPrefab, Vector2 position, Vector2 size)
-    {
-        if (buildingPrefab == null)
+        waveSpawnFinished = true;
+
+        // í˜¹ì‹œ ì´ë¯¸ ì—¬ê¸°ì„œ ì ì´ ë‹¤ ì£½ì—ˆìœ¼ë©´ ë°”ë¡œ ëë‚¼ ìˆ˜ ìˆìŒ
+        TryEndBattle();
+
+        // ì•„ì§ ë‚¨ì•„ ìˆìœ¼ë©´ 0ì´ ë  ë•Œê¹Œì§€ ê¸°ë‹¤ë¦¬ê¸°
+        while (battleActive && remainingEnemies > 0)
         {
-            Debug.LogWarning("FlowManager: buildingPrefabÀÌ nullÀÔ´Ï´Ù.");
-            return;
+            yield return null;
         }
+    }
 
-        Manager.Build.Begin(buildingPrefab, position, size);
+    private void TryEndBattle()
+    {
+        if (!battleActive) return;
+        if (!waveSpawnFinished) return;
+        if (remainingEnemies > 0) return;
+
+        battleActive = false;
+
+        Debug.Log("ì „íˆ¬ ì¢…ë£Œ! ëª¨ë“  ì ì´ ì“°ëŸ¬ì¡Œë‹¤.");
+
+        // ì™¸ë¶€ë¡œ ì „íˆ¬ ì¢…ë£Œ ì´ë²¤íŠ¸ ë°œí–‰
+        OnBattleEnded?.Invoke();
+
+        level++;
+    }
+
+    // ğŸ‘‡ ì ì´ ì£½ì„ ë•Œ í˜¸ì¶œí•˜ëŠ” ê³µê°œ ì •ì  ë©”ì„œë“œ
+    //    (FlowManager ìª½ì—ì„œ â€œì „íˆ¬ ì¢…ë£Œ ë¡œì§ + ì´ë²¤íŠ¸ ë°œí–‰â€ì„ ëª¨ë‘ ì†Œìœ )
+    public static void EnemyDied()
+    {
+        Manager.Flow.OnEnemyDiedInternal();
+    }
+
+    private void OnEnemyDiedInternal()
+    {
+        if (!battleActive) return;
+
+        remainingEnemies = Mathf.Max(remainingEnemies - 1, 0);
+        TryEndBattle();
     }
 }
