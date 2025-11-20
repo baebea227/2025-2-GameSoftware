@@ -11,12 +11,14 @@ public class Manager : MonoBehaviour
     SpawnManager _spawn = new SpawnManager();
     FlowManager _flow = new FlowManager();
     MapGenerateManager _mapGenerate = new MapGenerateManager();
+    GameSceneManager _scene = new GameSceneManager();
 
     public static Manager Instance { get { init(); return s_instance; } }
     public static PoolManager Pool { get { return Instance._pool; } }
     public static SpawnManager Spawn { get { return Instance._spawn; } }
     public static FlowManager Flow { get { return Instance._flow; } }
     public static MapGenerateManager MapGenerate { get { return Instance._mapGenerate; } }
+    public static GameSceneManager Scene { get { return Instance._scene; } }
 
 
     void Start()
