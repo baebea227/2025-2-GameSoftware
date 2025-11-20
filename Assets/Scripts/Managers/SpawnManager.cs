@@ -18,6 +18,7 @@ public class SpawnManager
 
     private IEnumerator SpawnCoroutine(SpawnData spawnData)
     {
+        /*
         // 유효성 검사
         if (spawnData.enemyPrefab == null || spawnData.enemyCount <= 0)
             yield break;
@@ -36,6 +37,8 @@ public class SpawnManager
             else
                 yield return null; // 총 시간이 0이면 바로 다음 소환
         }
+        */
+        yield break;
     }
 
     private void SpawnEnemyAtHorizon(GameObject enemy)

@@ -5,7 +5,9 @@ using UnityEngine;
 public enum NodeType
 {
     Start,
-    Construction,
+    Store,
+    RandomEvent,
+    Rest,
     Boss
 }
 
@@ -203,6 +205,15 @@ public class MapGenerateManager
         }
     }
 
+    public static NodeType GetRandomNodeType()
+    {
+        var values = new List<NodeType>((NodeType[])Enum.GetValues(typeof(NodeType)));
+        values.Remove(NodeType.Start);
+        values.Remove(NodeType.Boss);
+
+        return values[UnityEngine.Random.Range(0, values.Count)];
+    }
+
 
     /// <summary>
     /// 각 노드 타입을 Start / Construction / Boss로 지정
@@ -225,7 +236,7 @@ public class MapGenerateManager
                 }
                 else
                 {
-                    node.type = NodeType.Construction;
+                    node.type = GetRandomNodeType();
                 }
             }
         }
