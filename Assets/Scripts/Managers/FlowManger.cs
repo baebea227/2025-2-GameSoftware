@@ -1,24 +1,24 @@
 using UnityEngine;
 
 /// <summary>
-/// °ÔÀÓ Èå¸§À» Á¦¾îÇÏ´Â ¸Å´ÏÀú.
-/// SpawnManager¿Í BuildManager¸¦ ³»ºÎÀûÀ¸·Î È£ÃâÇÏ¿©
-/// ÀûÀ» ½ºÆùÇÏ°í °Ç¼³ ¸ðµå¸¦ °£ÆíÇÏ°Ô ½ÃÀÛÇÒ ¼ö ÀÖµµ·Ï µµ¿ÍÁØ´Ù.
+/// ï¿½ï¿½ï¿½ï¿½ ï¿½å¸§ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ ï¿½Å´ï¿½ï¿½ï¿½.
+/// SpawnManagerï¿½ï¿½ BuildManagerï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È£ï¿½ï¿½ï¿½Ï¿ï¿½
+/// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½Ç¼ï¿½ ï¿½ï¿½å¸¦ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Öµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ø´ï¿½.
 /// </summary>
 public class FlowManager
 {
-    // ±âº» ºôµå À§Ä¡¿Í Å©±â. ÇÊ¿ä¿¡ µû¶ó ¼öÁ¤ °¡´É.
+    // ï¿½âº» ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ï¿½ï¿½ Å©ï¿½ï¿½. ï¿½Ê¿ä¿¡ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½.
     [SerializeField] private Vector2 defaultBuildPos = Vector2.zero;
     [SerializeField] private Vector2 defaultBuildSize = new Vector2(50f, 30f);
 
     /// <summary>
-    /// ÀÌ¹Ì ¸¸µé¾îÁø SpawnData¸¦ ¹Þ¾Æ Àû ½ºÆùÀ» ½ÃÀÛÇÕ´Ï´Ù.
+    /// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ SpawnDataï¿½ï¿½ ï¿½Þ¾ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
     /// </summary>
     public void SpawnEnemies(SpawnData data)
     {
         if (data == null)
         {
-            Debug.LogWarning("FlowManager: Àü´ÞµÈ SpawnData°¡ nullÀÔ´Ï´Ù.");
+            Debug.LogWarning("FlowManager: ï¿½ï¿½ï¿½Þµï¿½ SpawnDataï¿½ï¿½ nullï¿½Ô´Ï´ï¿½.");
             return;
         }
 
@@ -26,13 +26,13 @@ public class FlowManager
     }
 
     /// <summary>
-    /// Àû ÇÁ¸®ÆÕ, ¼ö·®, ÀüÃ¼ ½ºÆù ½Ã°£À» ¹Þ¾Æ ·±Å¸ÀÓ SpawnData¸¦ »ý¼ºÇÑ µÚ ½ºÆùÀ» ½ÃÀÛÇÕ´Ï´Ù.
+    /// ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½, ï¿½ï¿½ï¿½ï¿½, ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½ ï¿½Ã°ï¿½ï¿½ï¿½ ï¿½Þ¾ï¿½ ï¿½ï¿½Å¸ï¿½ï¿½ SpawnDataï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
     /// </summary>
     public void SpawnEnemies(GameObject enemyPrefab, int enemyCount, float totalSpawnTime)
     {
         if (enemyPrefab == null || enemyCount <= 0)
         {
-            Debug.LogWarning("FlowManager: À¯È¿ÇÏÁö ¾ÊÀº Àû ÇÁ¸®ÆÕ ¶Ç´Â ¼ö·®ÀÔ´Ï´Ù.");
+            Debug.LogWarning("FlowManager: ï¿½ï¿½È¿ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ç´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.");
             return;
         }
 
@@ -42,27 +42,5 @@ public class FlowManager
         runtimeData.totalSpawnTime = totalSpawnTime;
 
         Manager.Spawn.SpawnStart(runtimeData);
-    }
-
-    /// <summary>
-    /// ±âº» À§Ä¡¿Í Å©±â·Î °Ç¼³ ¸ðµå¿¡ ÁøÀÔÇÕ´Ï´Ù.
-    /// </summary>
-    public void EnterBuildMode(GameObject buildingPrefab)
-    {
-        EnterBuildMode(buildingPrefab, defaultBuildPos, defaultBuildSize);
-    }
-
-    /// <summary>
-    /// ¿øÇÏ´Â À§Ä¡¿Í Å©±â¸¦ ÁöÁ¤ÇÏ¿© °Ç¼³ ¸ðµå¿¡ ÁøÀÔÇÕ´Ï´Ù.
-    /// </summary>
-    public void EnterBuildMode(GameObject buildingPrefab, Vector2 position, Vector2 size)
-    {
-        if (buildingPrefab == null)
-        {
-            Debug.LogWarning("FlowManager: buildingPrefabÀÌ nullÀÔ´Ï´Ù.");
-            return;
-        }
-
-        Manager.Build.Begin(buildingPrefab, position, size);
     }
 }
