@@ -182,6 +182,12 @@ public class MapUIRenderer : MonoBehaviour
                 MapNode capturedNode = node;
                 btn.onClick.AddListener(() => OnNodeClicked(capturedNode));
 
+                MiniMapNodeIcon icon = btn.GetComponent<MiniMapNodeIcon>();
+                if (icon != null)
+                {
+                    icon.SetNodeType(node.type);
+                }
+
                 _nodeButtons[node] = btn;
             }
         }
