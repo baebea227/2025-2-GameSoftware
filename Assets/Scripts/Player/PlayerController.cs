@@ -22,7 +22,7 @@ public class PlayerController : MonoBehaviour
     public Animator anim;
     public Animator weaponAnim;
     private bool canShoot = true;
-    public float fireInterval = 1f;
+    
 
     void Awake()
     {
@@ -74,10 +74,10 @@ public class PlayerController : MonoBehaviour
         StartCoroutine(FireCoolTime());
     }
     
-    private System.Collections.IEnumerator FireCoolTime()
+    private IEnumerator FireCoolTime()
     {
         canShoot = false;
-        yield return new WaitForSeconds(fireInterval);
+        yield return new WaitForSeconds(weapon.stat.fireInterval);
         canShoot = true;
     }
     // 총 발사 함수

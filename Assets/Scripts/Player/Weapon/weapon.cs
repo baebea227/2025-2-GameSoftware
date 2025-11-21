@@ -9,14 +9,13 @@ using UnityEngine.SocialPlatforms.GameCenter;
 public class Weapon : MonoBehaviour
 {
     public GameObject BulletPrepeb;
-    private GameObject Bullet;
+    private GameObject bullet;
     private Vector2 pos;
-    private Vector2 dir;
-    public Transform orbitcenter;
-    public Transform childTransform;
-    public float radius = 1f;
-    public float bullet_speed = 10f;
-    public Animator anim;
+    private Vector2 dir; 
+    public Transform orbitcenter; //웨폰 움직임관련
+    public Transform childTransform; //모델 핸들관련
+    public WeaponStat stat; //무기 스텟 관련
+    public Animator anim; // 애니메이션 핸들 관련
     SpriteRenderer sr;
 
 
@@ -37,7 +36,7 @@ public class Weapon : MonoBehaviour
         Vector3 dir = (mouseWorld - center).normalized;
 
         //궤도 위에 위치
-        transform.position = center + dir * radius;
+        transform.position = center + dir * stat.radius;
         Vector3 localPos = orbitcenter.InverseTransformPoint(transform.position);
         if(localPos.x > 0f)
         {
@@ -57,9 +56,11 @@ public class Weapon : MonoBehaviour
         pos = this.gameObject.transform.position;
         dir =  this.gameObject.transform.right; 
         Quaternion rot = transform.rotation * Quaternion.Euler(0f, 0f, 270f);
-        Bullet = Manager.Pool.Spawn(BulletPrepeb, pos, rot);
-        Rigidbody2D rd = Bullet.GetComponent<Rigidbody2D>();
-        rd.velocity = dir * bullet_speed;
+        bullet = Manager.Pool.Spawn(BulletPrepeb, pos, rot);
+        bullet.TryGetComponent<Bullet>(out var bulletScript);
+        bulletScript.damage = stat.damage;
+        Rigidbody2D rd = bullet.GetComponent<Rigidbody2D>();
+        rd.velocity = dir * stat.bullet_speed;
         anim.SetTrigger("isShoot");
     }
 }
