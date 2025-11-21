@@ -60,5 +60,6 @@ public class Weapon : MonoBehaviour
         Bullet = Manager.Pool.Spawn(BulletPrepeb, pos, rot);
         Rigidbody2D rd = Bullet.GetComponent<Rigidbody2D>();
         rd.velocity = dir * bullet_speed;
+        anim.SetTrigger("isShoot");
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -20,6 +21,8 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rd;
     public Animator anim;
     public Animator weaponAnim;
+    private bool canShoot = true;
+    public float fireInterval = 1f;
 
     void Awake()
     {
@@ -62,11 +65,25 @@ public class PlayerController : MonoBehaviour
         moveInput = Vector2.zero;
         anim.SetBool("isMoving",false);
     }
+
+    void TryShoot()
+    {
+        if (!canShoot) return;
+
+        weapon.Shoot();
+        StartCoroutine(FireCoolTime());
+    }
     
+    private System.Collections.IEnumerator FireCoolTime()
+    {
+        canShoot = false;
+        yield return new WaitForSeconds(fireInterval);
+        canShoot = true;
+    }
     // 총 발사 함수
         private void onFire(InputAction.CallbackContext ctx)
     {
-        weapon.Shoot();
+        TryShoot();
     }
     
 }
