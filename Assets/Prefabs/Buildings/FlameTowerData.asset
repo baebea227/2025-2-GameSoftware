@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FlameTowerData
   m_EditorClassIdentifier: 
   buildingName: FlameTower1
-  buildCost: 50
+  buildCost: 100
   pivotOffset: {x: 0, y: 0}
   damage: 2
   fireRate: 3
