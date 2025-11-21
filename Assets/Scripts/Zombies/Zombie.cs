@@ -149,7 +149,7 @@ public class Zombie : MonoBehaviour
     private void Die()
     {
         animator.SetTrigger("Die");
-        // 
+        Manager.Flow.EnemyDied();
         Manager.Pool.Despawn(this.gameObject);
         if (hpBar != null) hpBar.removeHPBar();
     }
