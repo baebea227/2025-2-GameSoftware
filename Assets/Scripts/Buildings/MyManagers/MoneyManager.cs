@@ -17,26 +17,29 @@ public class MoneyManager : MonoBehaviour
         }
     }
 
-    public int Money { get; private set; } = 0;
+    public int Money { get; private set; } = 500;
 
     public void AddMoney(int amount)
     {
         Money += amount;
     }
 
-    public bool SpendMoney(int amount)
+    public bool hasMoney(int amount)
+    {
+        Debug.Log("[MoneyManager] 현재 재화: " + Money + ", 필요 재화: " + amount);
+        return Money >= amount;
+    }
+
+    public void SpendMoney(int amount)
     {
         if (Money >= amount)
         {
             Money -= amount;
-            return true;
         }
         else
         {
             Debug.LogWarning("[MoneyManager] 재화가 부족합니다. (현재 재화: " + Money + ", 필요 재화: " + amount + ")");
         }
-        
-        return false;
     }
 
 
