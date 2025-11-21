@@ -21,8 +21,8 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rd;
     public Animator anim;
     public Animator weaponAnim;
-    private bool canShoot = true;
-    
+    private bool isFire = false;
+     private Coroutine fireRoutine;
 
     void Awake()
     {
@@ -31,7 +31,8 @@ public class PlayerController : MonoBehaviour
         controls.Player.Move.performed += onMove;
         controls.Player.Move.canceled += onMoveCanceled;
         // 마우스 입력 받아서 fire 호출
-        controls.Player.Fire.performed += onFire;
+        controls.Player.Fire.performed += onFirePerformed;
+        controls.Player.Fire.canceled += onFireCanceled;
     }
 
     private void OnDisable() //플레이어가 off 되면 입력을 더이상 안받게 함
@@ -66,24 +67,33 @@ public class PlayerController : MonoBehaviour
         anim.SetBool("isMoving",false);
     }
 
-    void TryShoot()
-    {
-        if (!canShoot) return;
-
-        weapon.Shoot();
-        StartCoroutine(FireCoolTime());
-    }
     
-    private IEnumerator FireCoolTime()
-    {
-        canShoot = false;
-        yield return new WaitForSeconds(weapon.stat.fireInterval);
-        canShoot = true;
-    }
+
     // 총 발사 함수
-        private void onFire(InputAction.CallbackContext ctx)
+    private void onFirePerformed(InputAction.CallbackContext ctx)
     {
-        TryShoot();
+        isFire = true;
+        if(fireRoutine == null)
+        {
+            fireRoutine = StartCoroutine(FireLoop());
+        }
     }
+
+    private void onFireCanceled(InputAction.CallbackContext ctx)
+    {
+        isFire = false;
+    }
+
+    private IEnumerator FireLoop()
+    {
+        while (isFire)
+        {
+            weapon.TryShoot();
+            yield return null;
+        }
+
+        fireRoutine = null; //루틴이 실행 안되고 있다고 표시
+    }
+
     
 }

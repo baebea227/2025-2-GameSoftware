@@ -17,6 +17,7 @@ public class Weapon : MonoBehaviour
     public WeaponStat stat; //무기 스텟 관련
     public Animator anim; // 애니메이션 핸들 관련
     SpriteRenderer sr;
+    private bool canShoot = true;
 
 
 
@@ -62,5 +63,20 @@ public class Weapon : MonoBehaviour
         Rigidbody2D rd = bullet.GetComponent<Rigidbody2D>();
         rd.velocity = dir * stat.bullet_speed;
         anim.SetTrigger("isShoot");
+    }
+
+    public void TryShoot()
+    {
+        if (!canShoot) return;
+
+        Shoot();
+        StartCoroutine(FireCoolTime());
+    }
+
+        private IEnumerator FireCoolTime()
+    {
+        canShoot = false;
+        yield return new WaitForSeconds(stat.fireInterval);
+        canShoot = true;
     }
 }
