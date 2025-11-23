@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 1803228144498633599}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.13893217, y: 0.07523014, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -48,10 +48,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   zombieStat: {fileID: 11400000, guid: 2de09f4cf01a9b143a614ed2dd09809b, type: 2}
-  targetTags:
-  - Player
-  - Engine
-  engine: {fileID: 0}
   detectionRange: 5
 --- !u!58 &8573195774020943773
 CircleCollider2D:
