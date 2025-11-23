@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4156568502111528423}
   - component: {fileID: 6684166257967436813}
   - component: {fileID: 6983770285294798773}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: FlameEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72,7 +72,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 571576199
-  m_SortingLayer: 5
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -117,7 +117,7 @@ GameObject:
   - component: {fileID: 8354826772667864804}
   - component: {fileID: 1830384795908033816}
   - component: {fileID: 5420497537272949759}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: FlameTower
   m_TagString: Building
   m_Icon: {fileID: 0}
@@ -200,7 +200,7 @@ GameObject:
   - component: {fileID: 8971008654474639348}
   - component: {fileID: 5359552863691120002}
   - component: {fileID: 8368337809925919297}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: FlameBottom
   m_TagString: Building
   m_Icon: {fileID: 0}
@@ -261,7 +261,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 571576199
-  m_SortingLayer: 5
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_Sprite: {fileID: 1963445744, guid: 8cb8748b2333ad544982417d5b8bef3c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -330,7 +330,7 @@ GameObject:
   - component: {fileID: 2730578198116147264}
   - component: {fileID: 4248002542790114920}
   - component: {fileID: 5017132302119396971}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: FlameGun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -392,7 +392,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 571576199
-  m_SortingLayer: 5
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_Sprite: {fileID: -1072866857, guid: 76e161463c5f33f4cb9c2a1dc9be085d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

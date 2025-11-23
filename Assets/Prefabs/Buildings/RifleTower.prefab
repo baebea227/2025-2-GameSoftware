@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3591085161587426311}
   - component: {fileID: 6084777803323536969}
   - component: {fileID: 8167165620064572301}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: RifleGun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72,7 +72,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 571576199
-  m_SortingLayer: 3
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_Sprite: {fileID: 2061678394, guid: 76e161463c5f33f4cb9c2a1dc9be085d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -108,7 +108,7 @@ GameObject:
   - component: {fileID: 8748515381143129693}
   - component: {fileID: 9207900368630554825}
   - component: {fileID: 4142462454413573107}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: RifleBottom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -169,7 +169,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 571576199
-  m_SortingLayer: 3
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_Sprite: {fileID: 197234941, guid: 8cb8748b2333ad544982417d5b8bef3c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -238,7 +238,7 @@ GameObject:
   - component: {fileID: 8318136036709391164}
   - component: {fileID: 2739895372783805433}
   - component: {fileID: 4343127566694217357}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: RifleTower
   m_TagString: Building
   m_Icon: {fileID: 0}

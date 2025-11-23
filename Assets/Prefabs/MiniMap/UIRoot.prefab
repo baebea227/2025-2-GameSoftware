@@ -19,7 +19,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &213748109146078561
 RectTransform:
   m_ObjectHideFlags: 0
@@ -219,6 +219,7 @@ GameObject:
   - component: {fileID: 6877879729584185501}
   - component: {fileID: 4964363173605861127}
   - component: {fileID: 5504189505713415016}
+  - component: {fileID: 5964688942041815372}
   m_Layer: 5
   m_Name: UIRoot
   m_TagString: Untagged
@@ -310,6 +311,19 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &5964688942041815372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1093424069436320811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4097ba5b68d00184c80ffc73bd749d2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 217026685823675506}
 --- !u!1 &2248499647391116910
 GameObject:
   m_ObjectHideFlags: 0
