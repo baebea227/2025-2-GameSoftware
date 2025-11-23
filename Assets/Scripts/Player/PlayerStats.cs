@@ -5,21 +5,20 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
-
-    [Header("Base Stats")]
-    [SerializeField] private float maxHP = 100f;   // 최대 체력
-    [SerializeField] private float currentHP;     // 현재 체력
+    private float currentHP;
     [SerializeField] private int blankCount = 10;
     private bool isDamaged = false;
     public SpriteRenderer sr;
+    public Animator anim;
     private int playerLayer;
     private int zombieLayer;
+    private PlayerController controller;
+    public Weapon weapon;
 
 
     void Awake()
     {   
-        // 처음 체력은 풀피로 시작
-        currentHP = maxHP;
+        controller = GetComponent<PlayerController>();
         playerLayer = LayerMask.NameToLayer("Player");
         zombieLayer = LayerMask.NameToLayer("Enemy"); 
     }
@@ -35,15 +34,14 @@ public class PlayerStats : MonoBehaviour
     public void TakeDamage(float damage)
     {
         if(isDamaged) {return;}
-
-        currentHP -= damage;
+        Manager.HP.TakeDamage(damage);
+        currentHP = Manager.HP.GetCurrentHP();
         Debug.Log(string.Format("HP가 닳았습니다.\n 현재 HP: {0}", currentHP));
         if (currentHP <= 0)
         {
-            currentHP = 0;
             Die();
+            return;
         }
-
         StartCoroutine(invinciblity());
     }
 
@@ -71,9 +69,10 @@ public class PlayerStats : MonoBehaviour
         yield return null;
     }
 
-    public void Heal(float heal)
+    public void Heal(float healingAmount)
     {
-        currentHP = Mathf.Min(heal + currentHP, maxHP);
+        Manager.HP.Heal(healingAmount);
+        currentHP += healingAmount;
     }
 
     /***********************************************
@@ -82,7 +81,9 @@ public class PlayerStats : MonoBehaviour
     private void Die()
     {
         Debug.Log("게임 오버");
-        // 게임 restart 나 메인화면으로 같은 UI 와 연동한 기능들 추가 하면 될듯
+        controller.enabled = false;
+        weapon.enabled = false;
+        anim.SetTrigger("die");
     }
 
 }
