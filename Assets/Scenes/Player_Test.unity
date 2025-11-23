@@ -130,10 +130,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 419962998497065786, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
-      propertyPath: fireInterval
-      value: 0.5
-      objectReference: {fileID: 0}
     - target: {fileID: 1510181739277353396, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.03948929
@@ -177,10 +173,6 @@ PrefabInstance:
     - target: {fileID: 5556071438939668068, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 5748056042701075341, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
-      propertyPath: bullet_speed
-      value: 15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

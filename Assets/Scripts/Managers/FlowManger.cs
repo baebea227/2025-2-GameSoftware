@@ -86,7 +86,7 @@ public class FlowManager
 
     // 👇 적이 죽을 때 호출하는 공개 정적 메서드
     //    (FlowManager 쪽에서 “전투 종료 로직 + 이벤트 발행”을 모두 소유)
-    public static void EnemyDied()
+    public void EnemyDied()
     {
         Manager.Flow.OnEnemyDiedInternal();
     }
