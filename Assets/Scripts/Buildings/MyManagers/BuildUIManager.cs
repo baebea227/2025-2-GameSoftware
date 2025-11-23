@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class BuildUIManager : MonoBehaviour
 {
@@ -6,10 +7,13 @@ public class BuildUIManager : MonoBehaviour
     [Tooltip("타워 선택 패널")]
     public GameObject buildMenuPanel; 
 
-    // 닫기 버튼용 (건설 안 하고 그냥 닫을 때)
+    public Action OnBattleStart;
+
+    // 닫기 버튼
     public void OnCloseButtonClicked()
     {
         HideBuildMenu();
+        OnBattleStart?.Invoke();
     }
 
     public void ShowBuildMenu()
