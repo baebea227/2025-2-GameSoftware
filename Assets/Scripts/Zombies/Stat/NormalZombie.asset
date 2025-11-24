@@ -16,5 +16,5 @@ MonoBehaviour:
   speed: 1
   damage: 10
   detectionRange: 5
-  attackRange: 1
+  attackRange: 2
   rotationSpeed: 5

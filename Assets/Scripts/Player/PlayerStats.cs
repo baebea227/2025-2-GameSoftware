@@ -59,28 +59,19 @@ public class PlayerStats : MonoBehaviour
     }
 
     IEnumerator invinciblity() //무적시간 동안 깜빡임 코루틴
-    {
-        isDamaged = true;
+    { 
+        isDamaged = true; 
         Physics2D.IgnoreLayerCollision(playerLayer, zombieLayer, true);// 두 레이어의 피격을 비활성화
-
-        int currentTime = 0;
+        int currentTime = 0; 
         while(currentTime < blankCount) // 설정된 시간 만큼 깜빡깜빡 + 피격x
-        {
-            if(currentTime%2 == 0)
-                sr.color = new Color32(255,255,255,90);
-            
-            else
-                sr.color = new Color32(255,255,255,180);
-
-            yield return new WaitForSeconds(0.2f);
-            currentTime++;
-        }
-        sr.color = new Color32(255,255,255,255);
+        { 
+            if(currentTime%2 == 0) sr.color = new Color32(255,255,255,90); else sr.color = new Color32(255,255,255,180); 
+            yield return new WaitForSeconds(0.2f); currentTime++; 
+        } 
+        sr.color = new Color32(255,255,255,255); 
         Physics2D.IgnoreLayerCollision(playerLayer, zombieLayer, false); // 두 레이어의 피격을 활성화
-        isDamaged = false;
-
-        yield return null;
-    }
+        isDamaged = false; 
+        yield return null; }
 
     public void Heal(float healingAmount)
     {
