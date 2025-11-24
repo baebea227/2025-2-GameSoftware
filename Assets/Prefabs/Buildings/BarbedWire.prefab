@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7997938226954331373}
   - component: {fileID: 8010905111819058785}
   - component: {fileID: -1058160244297530135}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BarbedWire
   m_TagString: Obstacle
   m_Icon: {fileID: 0}

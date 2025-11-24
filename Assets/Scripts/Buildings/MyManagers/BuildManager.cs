@@ -10,7 +10,8 @@ public class BuildManager : MonoBehaviour
     [Header("Settings")]
     [Tooltip("설치 불가능한 장애물 레이어")]
     public LayerMask buildableLayer;
-    public LayerMask obstacleLayer; 
+    public LayerMask blockedLayer; 
+    public LayerMask obstacleLayer;
     
     private GameObject buildingPrefab;
     private GameObject previewObject;
@@ -18,6 +19,10 @@ public class BuildManager : MonoBehaviour
     private bool isBuildMode = false;
     
     private Camera mainCamera;
+
+    public bool activeRifleTower = false;
+    public bool activeFlameTower = false;
+    public bool activeBarbedWire = false;
 
     private void Awake()
     {
@@ -57,7 +62,12 @@ public class BuildManager : MonoBehaviour
 
     public void EnterBuildMode(GameObject prefab)
     {
-        int cost = prefab.GetComponent<Building>().BuildCost;
+        int cost = 0;
+        if (prefab.TryGetComponent<Building>(out var b))
+            cost = b.BuildCost;
+        else if (prefab.TryGetComponent<Obstacle>(out var o))
+            cost = o.BuildCost;
+
         if(MoneyManager.Instance.hasMoney(cost) == false) return;
 
         if (previewObject != null) Destroy(previewObject);
@@ -124,19 +134,30 @@ public class BuildManager : MonoBehaviour
         Vector3 pos = previewObject.transform.position;
         float checkRadius = 0.2f; // 감지 범위
 
-        // 조건 1: '설치 구역(Buildable)' 위에 있는가? -> 있어야 함 (Yes)
-        bool onBuildableGround = Physics2D.OverlapCircle(pos, checkRadius, buildableLayer);
+        bool onValidGround = false;
+        if(buildingPrefab.CompareTag("Obstacle"))
+        {
+            onValidGround = Physics2D.OverlapCircle(pos, checkRadius, obstacleLayer);
+        }
+        else
+        {
+            onValidGround = Physics2D.OverlapCircle(pos, checkRadius, buildableLayer);
+        }
 
-        // 조건 2: '장애물(Obstacle)'과 겹치는가? -> 없어야 함 (No)
-        bool hasObstacle = Physics2D.OverlapCircle(pos, checkRadius, obstacleLayer);
+        // 조건 2: 이미 설치한 것과 겹치는가? -> 없어야 함 (No)
+        bool hasBlocked = Physics2D.OverlapCircle(pos, checkRadius, blockedLayer);
 
-        // 결론: 땅 위에는 있고(AND) 장애물은 없을 때만 true
-        return onBuildableGround && !hasObstacle;
+        // 결론: 땅 위에는 있고(AND) 겹치지 않을 때만 true
+        return onValidGround && !hasBlocked;
     }
 
     private void PlaceTower()
     {
-        int buildCost = buildingPrefab.GetComponent<Building>().BuildCost;
+        int buildCost = 0;
+        if (buildingPrefab.TryGetComponent<Building>(out var b))
+            buildCost = b.BuildCost;
+        else if (buildingPrefab.TryGetComponent<Obstacle>(out var o))
+            buildCost = o.BuildCost;
         MoneyManager.Instance.SpendMoney(buildCost);
         Instantiate(buildingPrefab, previewObject.transform.position, Quaternion.identity);
         ExitBuildMode();
