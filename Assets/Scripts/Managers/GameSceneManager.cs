@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -14,8 +15,10 @@ public class GameSceneManager
 
     // 페이드용 (선택)
     private CanvasGroup _fadeCanvas;
-    private float _fadeDuration = 0.25f;
+    private float _fadeDuration = 0.5f;
     private bool _isTransitioning = false;
+
+    public Action OnMainSceneReady;
 
     // 외부에서 페이드용 캔버스를 넘겨줄 때 사용
     public void SetFadeCanvas(CanvasGroup canvasGroup, float duration = 0.25f)
@@ -92,6 +95,12 @@ public class GameSceneManager
             yield return Fade(1f, 0f);
 
         _isTransitioning = false;
+
+        if (OnMainSceneReady != null)
+        {
+            yield return new WaitForSeconds(1f);
+            OnMainSceneReady?.Invoke();
+        }
     }
 
     private IEnumerator Fade(float from, float to)

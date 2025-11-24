@@ -15,6 +15,6 @@ MonoBehaviour:
   buildingName: RifleTower1
   buildCost: 50
   pivotOffset: {x: 0, y: 0}
-  damage: 10
+  damage: 20
   fireRate: 1
   range: 3
