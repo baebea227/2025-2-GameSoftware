@@ -7,8 +7,6 @@ public class BuildManager : MonoBehaviour
 {
     public static BuildManager Instance { get; private set; }
 
-    [Header("Settings")]
-    [Tooltip("설치 불가능한 장애물 레이어")]
     public LayerMask buildableLayer;
     public LayerMask blockedLayer; 
     public LayerMask obstacleLayer;
@@ -21,7 +19,7 @@ public class BuildManager : MonoBehaviour
     private Camera mainCamera;
 
     public bool activeRifleTower = true;
-    public bool activeFlameTower = false;
+    public bool activeFlameTower = true;
     public bool activeBarbedWire = true;
 
     private void Awake()
