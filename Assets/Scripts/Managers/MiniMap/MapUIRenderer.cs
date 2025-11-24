@@ -259,7 +259,8 @@ public class MapUIRenderer : MonoBehaviour
 
         UpdateNodeVisuals();
 
-        // TODO: 타입에 따라 전투/건설/보스 씬 전환 로직 추가
+        Manager.Flow.SetNextNode(node.type);
+        Manager.Scene.LoadBattleScene();
     }
 
     void UpdateNodeVisuals()
