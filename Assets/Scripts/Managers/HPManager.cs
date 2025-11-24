@@ -8,7 +8,7 @@ public class HPManager
     private static float HPStat = 100f;
     private float maxHP = HPStat;
     private float currentHP = HPStat;
-
+    private float percent = 1f;
     public Action OnPlayerDie;
 
     public float GetMaxHP()
@@ -20,9 +20,15 @@ public class HPManager
         return currentHP;
     }
 
+    public float GetPercentage()
+    {
+        return percent;
+    }
+
     public void TakeDamage(float damage)
     {
         currentHP -= damage;
+        percent = currentHP / maxHP;
         if (currentHP <= 0)
         {
             currentHP = 0;
@@ -33,6 +39,7 @@ public class HPManager
     public void Heal(float healingAmount)
     {
         currentHP += healingAmount;
+        percent = currentHP / maxHP;
         if (currentHP > maxHP)
         {
             currentHP = maxHP;
@@ -41,7 +48,7 @@ public class HPManager
 
     public void MaxHPChange(float newMaxHP)
     {
-        float percent = currentHP / maxHP;
+        percent = currentHP / maxHP;
         maxHP = newMaxHP;
         currentHP = percent * maxHP;
     }
