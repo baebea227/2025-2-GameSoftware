@@ -45,9 +45,6 @@ TagManager:
   - name: Background
     uniqueID: 4072007967
     locked: 0
-  - name: Environment
-    uniqueID: 385480873
-    locked: 0
   - name: Obstacle
     uniqueID: 1661303219
     locked: 0
@@ -62,6 +59,9 @@ TagManager:
     locked: 0
   - name: Player
     uniqueID: 2030227879
+    locked: 0
+  - name: Environment
+    uniqueID: 385480873
     locked: 0
   - name: Train
     uniqueID: 4118845475
