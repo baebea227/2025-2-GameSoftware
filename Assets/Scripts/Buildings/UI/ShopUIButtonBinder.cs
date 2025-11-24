@@ -7,22 +7,31 @@ public class ShopUIButtonBinder : MonoBehaviour
     public Button flameTowerBtn;
     public Button barbedWireBtn;
 
+    BuildManager buildManager;
+    MoneyManager moneyManager;
+
     void Start()
     {
         rifleTowerBtn.onClick.AddListener(OnClickRifleTower); 
         flameTowerBtn.onClick.AddListener(OnClickFlameTower);
         barbedWireBtn.onClick.AddListener(OnClickBarbedWire);
+
+        if(BuildManager.Instance != null && MoneyManager.Instance != null)
+        {
+            buildManager = BuildManager.Instance;
+            moneyManager = MoneyManager.Instance;
+        }
+        
     }
 
     void OnClickRifleTower()
     {
         Debug.Log("[UIButtonBinder] Rifle Tower Button Clicked");
 
-        var money = MoneyManager.Instance;
-        if(money.hasMoney(100))
+        if(moneyManager.hasMoney(100))
         {
-            money.SpendMoney(100);
-            BuildManager.Instance.activeRifleTower = true;
+            moneyManager.SpendMoney(100);
+            buildManager.activeRifleTower = true;
         }
     }
 
@@ -30,11 +39,10 @@ public class ShopUIButtonBinder : MonoBehaviour
     {
         Debug.Log("[UIButtonBinder] Flame Tower Button Clicked");
 
-        var money = MoneyManager.Instance;
-        if(money.hasMoney(200))
+        if(moneyManager.hasMoney(200))
         {
-            money.SpendMoney(200);
-            BuildManager.Instance.activeFlameTower = true;
+            moneyManager.SpendMoney(200);
+            buildManager.activeFlameTower = true;
         }
     }
 
@@ -42,11 +50,10 @@ public class ShopUIButtonBinder : MonoBehaviour
     {
         Debug.Log("[UIButtonBinder] Barbed Wire Button Clicked");
         
-        var money = MoneyManager.Instance;
-        if(money.hasMoney(150))
+        if(moneyManager.hasMoney(150))
         {
-            money.SpendMoney(150);
-            BuildManager.Instance.activeBarbedWire = true;
+            moneyManager.SpendMoney(150);
+            buildManager.activeBarbedWire = true;
         }
     }
 }

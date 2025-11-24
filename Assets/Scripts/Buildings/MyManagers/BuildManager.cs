@@ -20,9 +20,9 @@ public class BuildManager : MonoBehaviour
     
     private Camera mainCamera;
 
-    public bool activeRifleTower = false;
+    public bool activeRifleTower = true;
     public bool activeFlameTower = false;
-    public bool activeBarbedWire = false;
+    public bool activeBarbedWire = true;
 
     private void Awake()
     {

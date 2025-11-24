@@ -29,6 +29,15 @@ public class BuildUIManager : MonoBehaviour
         barbedWireButton.onClick.AddListener(OnBarbedWireButtonClicked);
 
         buildManager = BuildManager.Instance;
+
+        ApplyUnlockState();
+    }
+
+    private void ApplyUnlockState()
+    {
+        rifleTowerButton.interactable = buildManager.activeRifleTower;
+        flameTowerButton.interactable = buildManager.activeFlameTower;
+        barbedWireButton.interactable = buildManager.activeBarbedWire;
     }
 
     public void OnBattleStartButtonClicked()
@@ -54,11 +63,17 @@ public class BuildUIManager : MonoBehaviour
 
     public void ShowBuildMenu()
     {
-        if(buildMenuPanel != null) buildMenuPanel.SetActive(true);
+        foreach (Transform child in transform)
+        {
+            child.gameObject.SetActive(true);
+        }
     }
 
     public void HideBuildMenu()
     {
-        if(buildMenuPanel != null) buildMenuPanel.SetActive(false);
+        foreach (Transform child in transform)
+        {
+            child.gameObject.SetActive(false);
+        }
     }
 }
