@@ -6,20 +6,17 @@ public class OpenResultPage : MonoBehaviour
 {
     [SerializeField]
     private GameObject resultRoot;
-    private void Start()
+    private void OnEnable()
     {
         if (resultRoot != null)
         {
             resultRoot.SetActive(false);
         }
-        Debug.Log("START");
-        Manager.Flow.OnBattleEnd -= Open;
         Manager.Flow.OnBattleEnd += Open;
     }
 
     private void Open()
     {
-        Debug.Log("OPEN");
         StartCoroutine(WaitAndOpen());
     }
 
@@ -33,7 +30,7 @@ public class OpenResultPage : MonoBehaviour
         yield break;
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
         Manager.Flow.OnBattleEnd -= Open;
     }

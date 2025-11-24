@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class GameSceneManager
 {
-    // ¾À ÀÌ¸§µé (ºôµå ¼¼ÆÃ¿¡ µî·ÏµÈ ÀÌ¸§°ú ÀÏÄ¡ÇØ¾ß ÇÔ)
+    // ì”¬ ì´ë¦„ë“¤ (ë¹Œë“œ ì„¸íŒ…ì— ë“±ë¡ëœ ì´ë¦„ê³¼ ì¼ì¹˜í•´ì•¼ í•¨)
     public string MapSceneName = "MapScene";
     public string BattleSceneName = "SampleScene";
     public string StoreSceneName = "ShopScene";
@@ -15,29 +15,30 @@ public class GameSceneManager
     public string RandomEventSceneName = "RandomEventScene";
     public string BossSceneName = "BossScene";
 
-    // ÆäÀÌµå °ü·Ã
-    private CanvasGroup _fadeCanvas;
+    // í˜ì´ë“œ ê´€ë ¨
+    private CanvasGroup _fadeCanvasGroup;
+    private Canvas _fadeCanvas;
     private float _fadeDuration = 0.5f;
     private bool _isTransitioning = false;
+    private bool _pendingFadeIn = false;
     private bool _fadeCreated = false;
-    private bool _pendingFadeIn = false;   // ¾À ·Îµå ÈÄ ÆäÀÌµå ÀÎ ÇØ¾ß ÇÔÀ» Ç¥½Ã
 
     public GameSceneManager()
     {
-        // ¾ÀÀÌ ¹Ù²ğ ¶§¸¶´Ù ÀÚµ¿À¸·Î È£ÃâµÊ
+        // ì”¬ì´ ë°”ë€” ë•Œë§ˆë‹¤ ìë™ìœ¼ë¡œ í˜¸ì¶œë¨
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
-    // -------------------- ¹Û¿¡¼­ ¾²´Â API --------------------
+    // -------------------- ë°–ì—ì„œ ì“°ëŠ” API --------------------
 
-    // ¿øÇÏ´Â ¾À ÀÌ¸§À¸·Î ÀÌµ¿
+    // ì›í•˜ëŠ” ì”¬ ì´ë¦„ìœ¼ë¡œ ì´ë™
     public void LoadScene(string sceneName)
     {
         if (_isTransitioning) return;
         Manager.Instance.StartCoroutine(LoadSceneRoutine(sceneName));
     }
 
-    // ÇöÀç ¾À ´Ù½Ã ·Îµå
+    // í˜„ì¬ ì”¬ ë‹¤ì‹œ ë¡œë“œ
     public void ReloadCurrentScene()
     {
         string current = SceneManager.GetActiveScene().name;
@@ -49,7 +50,7 @@ public class GameSceneManager
         LoadScene(BattleSceneName);
     }
 
-    // ³ëµå Å¸ÀÔ¿¡ µû¶ó ¾Ë¸ÂÀº ¾ÀÀ¸·Î ÀÌµ¿
+    // ë…¸ë“œ íƒ€ì…ì— ë”°ë¼ ì•Œë§ì€ ì”¬ìœ¼ë¡œ ì´ë™
     public void LoadSceneForNode(NodeType nodeType)
     {
         string target = MapSceneName;
@@ -83,62 +84,54 @@ public class GameSceneManager
         LoadScene(target);
     }
 
-    // -------------------- ³»ºÎ ±¸Çö --------------------
+    // -------------------- ë‚´ë¶€ êµ¬í˜„ --------------------
 
-    // 1´Ü°è: ÆäÀÌµå ¾Æ¿ô + ¾À ·Îµå ¿äÃ»¸¸ ´ã´ç (ÆäÀÌµå ÀÎÀº sceneLoaded¿¡¼­)
+    // 1ë‹¨ê³„: í˜ì´ë“œ ì•„ì›ƒ + ì”¬ ë¡œë“œ ìš”ì²­ë§Œ ë‹´ë‹¹ (í˜ì´ë“œ ì¸ì€ sceneLoadedì—ì„œ)
     private IEnumerator LoadSceneRoutine(string sceneName)
     {
         _isTransitioning = true;
 
         EnsureFadeCanvas();
+        RaiseFadeCanvasToTop(); // ğŸ”¥ í•­ìƒ ìµœìƒë‹¨ìœ¼ë¡œ
 
-        _fadeCanvas.gameObject.SetActive(true);
-        _fadeCanvas.alpha = 0f;
-
-        Debug.Log($"[Scene] FadeOut ½ÃÀÛ ¡æ {sceneName}");
+        _fadeCanvasGroup.gameObject.SetActive(true);
+        _fadeCanvasGroup.alpha = 0f;
 
         if (_fadeDuration > 0f)
-            yield return Fade(0f, 1f);   // È­¸é ¾îµÓ°Ô
+            yield return Fade(0f, 1f);   // í™”ë©´ ì–´ë‘¡ê²Œ
 
-        // ¾À ·Îµå ÈÄ¿¡ ÆäÀÌµå ÀÎ ÇØ¾ß ÇÑ´Ù´Â Ç¥½Ã
         _pendingFadeIn = true;
 
-        Debug.Log($"[Scene] LoadSceneAsync({sceneName})");
         SceneManager.LoadSceneAsync(sceneName);
-
-        // ¿©±â¼­ ÄÚ·çÆ¾ Á¾·á. ÆäÀÌµå ÀÎÀº OnSceneLoaded¿¡¼­ µû·Î ½ÇÇà.
+        // ì—¬ê¸°ì„œ ì½”ë£¨í‹´ ì¢…ë£Œ, FadeInì€ OnSceneLoadedì—ì„œ ì²˜ë¦¬
     }
 
-    // 2´Ü°è: ¾À ·Îµå°¡ ½ÇÁ¦·Î ³¡³µÀ» ¶§ ÀÚµ¿ È£Ãâ
+    // 2ë‹¨ê³„: ìƒˆ ì”¬ ë¡œë”© ì™„ë£Œ â†’ ìë™ FadeIn
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (!_pendingFadeIn)
-            return;  // ¿ì¸®°¡ ¿äÃ»ÇÑ ÀüÈ¯ÀÌ ¾Æ´Ñ °æ¿ì ¹«½Ã
-
-        Debug.Log($"[Scene] OnSceneLoaded({scene.name}) ¡æ FadeIn ÁØºñ");
+            return; // ìš°ë¦¬ê°€ ìš”ì²­í•œ ì „í™˜ì´ ì•„ë‹ˆë©´ ë¬´ì‹œ
 
         _pendingFadeIn = false;
 
         EnsureFadeCanvas();
-        _fadeCanvas.gameObject.SetActive(true);
-        _fadeCanvas.alpha = 1f;  // ±î¸Ä°Ô µ¤ÀÎ »óÅÂ¿¡¼­ ½ÃÀÛ
+        RaiseFadeCanvasToTop(); // ğŸ”¥ ìƒˆ ì”¬ì—ì„œë„ ë‹¤ì‹œ í•œ ë²ˆ ìµœìƒë‹¨ ë³´ì¥
+
+        _fadeCanvasGroup.gameObject.SetActive(true);
+        _fadeCanvasGroup.alpha = 1f;   // ê¹Œë§£ê²Œ ë®ì¸ ìƒíƒœì—ì„œ ì‹œì‘
 
         Manager.Instance.StartCoroutine(FadeInRoutine());
     }
 
     private IEnumerator FadeInRoutine()
     {
-        Debug.Log("[Scene] FadeIn ½ÃÀÛ");
-
         if (_fadeDuration > 0f)
-            yield return Fade(1f, 0f);   // È­¸é ¹à°Ô
+            yield return Fade(1f, 0f);   // í™”ë©´ ì„œì„œíˆ ë°ê²Œ
 
         _isTransitioning = false;
-
-        Debug.Log("[Scene] FadeIn ¿Ï·á");
     }
 
-    // °øÅë ÆäÀÌµå ÇÔ¼ö
+    // ê³µí†µ í˜ì´ë“œ í•¨ìˆ˜
     private IEnumerator Fade(float from, float to)
     {
         float elapsed = 0f;
@@ -149,51 +142,55 @@ public class GameSceneManager
             float t = Mathf.Clamp01(elapsed / _fadeDuration);
             float a = Mathf.Lerp(from, to, t);
 
-            if (_fadeCanvas != null)
+            if (_fadeCanvasGroup != null)
             {
-                _fadeCanvas.alpha = a;
-                _fadeCanvas.blocksRaycasts = a > 0.01f;
+                _fadeCanvasGroup.alpha = a;
+                _fadeCanvasGroup.blocksRaycasts = a > 0.01f;
             }
 
             yield return null;
         }
 
-        if (_fadeCanvas != null)
+        if (_fadeCanvasGroup != null)
         {
-            _fadeCanvas.alpha = to;
-            _fadeCanvas.blocksRaycasts = to > 0.01f;
+            _fadeCanvasGroup.alpha = to;
+            _fadeCanvasGroup.blocksRaycasts = to > 0.01f;
         }
     }
 
-    // ÆäÀÌµå¿ë CanvasGroupÀ» ÃÖÃÊ 1È¸ »ı¼º + DontDestroyOnLoad
+    // í˜ì´ë“œìš© CanvasGroup ìƒì„± + DontDestroyOnLoad
     private void EnsureFadeCanvas()
     {
-        if (_fadeCanvas != null) return;
+        if (_fadeCanvasGroup != null) return;
 
-        // ÀÌ¹Ì ¸¸µé¾îÁø °Ô ÀÖÀ¸¸é Àç»ç¿ë
         if (_fadeCreated)
         {
             var found = GameObject.Find("GlobalFadeCanvas");
             if (found != null)
             {
-                _fadeCanvas = found.GetComponent<CanvasGroup>();
-                if (_fadeCanvas != null) return;
+                _fadeCanvasGroup = found.GetComponent<CanvasGroup>();
+                _fadeCanvas = found.GetComponent<Canvas>();
+                if (_fadeCanvasGroup != null && _fadeCanvas != null)
+                    return;
             }
         }
 
-        // »õ·Î »ı¼º
         var root = new GameObject("GlobalFadeCanvas");
 
-        var canvas = root.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 999; // Ç×»ó ÃÖ»ó´Ü
+        // Manager ë°‘ì— ë¶™ì´ë©´ ì •ë¦¬ ì½”ë“œ ì˜í–¥ ëœ ë°›ìŒ
+        if (Manager.Instance != null)
+            root.transform.SetParent(Manager.Instance.transform, false);
+
+        _fadeCanvas = root.AddComponent<Canvas>();
+        _fadeCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        _fadeCanvas.overrideSorting = true; // ë‹¤ë¥¸ Canvas ì„¤ì • ë¬´ì‹œ
 
         root.AddComponent<CanvasScaler>();
         root.AddComponent<GraphicRaycaster>();
 
-        var cg = root.AddComponent<CanvasGroup>();
-        cg.alpha = 0f;
-        cg.blocksRaycasts = false;
+        _fadeCanvasGroup = root.AddComponent<CanvasGroup>();
+        _fadeCanvasGroup.alpha = 0f;
+        _fadeCanvasGroup.blocksRaycasts = false;
 
         var imgGO = new GameObject("FadeImage");
         imgGO.transform.SetParent(root.transform, false);
@@ -208,7 +205,30 @@ public class GameSceneManager
 
         UnityEngine.Object.DontDestroyOnLoad(root);
 
-        _fadeCanvas = cg;
         _fadeCreated = true;
+    }
+
+    // ğŸ”¥ ëª¨ë“  Canvas ì¤‘ â€œì •ë§ ë§ˆì§€ë§‰â€ì— ê·¸ë ¤ì§€ë„ë¡ ì •ë ¬ ìˆœì„œ ê°•ì œ
+    private void RaiseFadeCanvasToTop()
+    {
+        if (_fadeCanvas == null) return;
+
+        var canvases = Resources.FindObjectsOfTypeAll<Canvas>();
+        int maxOrder = int.MinValue;
+
+        foreach (var c in canvases)
+        {
+            // ì”¬ì— ìˆëŠ” UIë“¤ë§Œ ëŒ€ìƒìœ¼ë¡œ (Editor ìˆ¨ê²¨ì§„ ê²ƒ ì œì™¸)
+            if (!c.isRootCanvas) continue;
+            if (!c.gameObject.scene.IsValid()) continue;
+
+            if (c.sortingOrder > maxOrder)
+                maxOrder = c.sortingOrder;
+        }
+
+        if (maxOrder < 0) maxOrder = 0;
+
+        _fadeCanvas.overrideSorting = true;
+        _fadeCanvas.sortingOrder = maxOrder + 1;
     }
 }
