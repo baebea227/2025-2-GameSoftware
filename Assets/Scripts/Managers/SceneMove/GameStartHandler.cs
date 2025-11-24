@@ -6,6 +6,6 @@ public class GameStartHandler : MonoBehaviour
 {
     public void StartGame()
     {
-        Manager.Scene.LoadScene("SampleScene");
+        Manager.Scene.LoadSceneForNode(NodeType.Start);
     }
 }

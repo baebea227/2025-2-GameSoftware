@@ -2,7 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// �Ŵ��� �̱���
 public class Manager : MonoBehaviour
 {
     static Manager s_instance;
@@ -12,6 +11,7 @@ public class Manager : MonoBehaviour
     FlowManager _flow = new FlowManager();
     MapGenerateManager _mapGenerate = new MapGenerateManager();
     GameSceneManager _scene = new GameSceneManager();
+    HPManager _hp = new HPManager();
 
     public static Manager Instance { get { init(); return s_instance; } }
     public static PoolManager Pool { get { return Instance._pool; } }
@@ -19,6 +19,7 @@ public class Manager : MonoBehaviour
     public static FlowManager Flow { get { return Instance._flow; } }
     public static MapGenerateManager MapGenerate { get { return Instance._mapGenerate; } }
     public static GameSceneManager Scene { get { return Instance._scene; } }
+    public static HPManager HP { get { return Instance._hp; } }
 
 
     void Start()

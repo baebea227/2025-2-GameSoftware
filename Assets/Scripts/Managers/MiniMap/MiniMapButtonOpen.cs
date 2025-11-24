@@ -9,7 +9,7 @@ public class MiniMapButtonOpen : MonoBehaviour
 
     void Start()
     {
-       Manager.Flow.OnBattleEnded += OpenButton;
+       Manager.Flow.OnBattleEnd += OpenButton;
     }
 
     private void OpenButton()

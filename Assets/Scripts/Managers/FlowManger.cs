@@ -10,9 +10,13 @@ public class FlowManager
     private int remainingEnemies = 0;
     private bool waveSpawnFinished = false;
     private bool battleActive = false;
+    private NodeType nextNode = NodeType.Store;
 
     // 전투가 끝났을 때 외부(UI, 보상 시스템 등)가 구독할 수 있는 이벤트
-    public event Action OnBattleEnded;
+    public event Action OnBattleEnd;
+
+    // 추후 구현
+    public event Action OnMainSceneEnd;
 
     public void SpawnEnemies()
     {
@@ -79,7 +83,7 @@ public class FlowManager
         Debug.Log("전투 종료! 모든 적이 쓰러졌다.");
 
         // 외부로 전투 종료 이벤트 발행
-        OnBattleEnded?.Invoke();
+        OnBattleEnd?.Invoke();
 
         level++;
     }
@@ -97,5 +101,22 @@ public class FlowManager
 
         remainingEnemies = Mathf.Max(remainingEnemies - 1, 0);
         TryEndBattle();
+    }
+
+    public void SetNextNode(NodeType node)
+    {
+        nextNode = node;
+    }
+
+    public void GotoNextNode()
+    {
+        OnMainSceneEnd?.Invoke();
+        Manager.Instance.StartCoroutine(WaitAndNextScene());
+    }
+
+    private IEnumerator WaitAndNextScene()
+    {
+        yield return new WaitForSeconds(5f);
+        Manager.Scene.LoadSceneForNode(nextNode);
     }
 }

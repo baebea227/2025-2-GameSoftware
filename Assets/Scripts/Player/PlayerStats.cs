@@ -5,21 +5,30 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
-
-    [Header("Base Stats")]
-    [SerializeField] private float maxHP = 100f;   // 최대 체력
-    [SerializeField] private float currentHP;     // 현재 체력
+    private float currentHP;
     [SerializeField] private int blankCount = 10;
     private bool isDamaged = false;
     public SpriteRenderer sr;
+    public Animator anim;
     private int playerLayer;
     private int zombieLayer;
+    private PlayerController controller;
+    public Weapon weapon;
+    private PlayerHPBar hpBar;
 
 
     void Awake()
     {   
-        // 처음 체력은 풀피로 시작
-        currentHP = maxHP;
+        if (hpBar == null)
+        {
+            hpBar = FindObjectOfType<PlayerHPBar>(true); // 비활성 포함해서 검색
+            if (hpBar == null)
+            {
+                Debug.LogError("[PlayerStats] PlayerHPBar를 씬에서 찾지 못했습니다.");
+            }
+        
+        }
+        controller = GetComponent<PlayerController>();
         playerLayer = LayerMask.NameToLayer("Player");
         zombieLayer = LayerMask.NameToLayer("Enemy"); 
     }
@@ -36,14 +45,16 @@ public class PlayerStats : MonoBehaviour
     {
         if(isDamaged) {return;}
 
-        currentHP -= damage;
-        Debug.Log(string.Format("HP가 닳았습니다.\n 현재 HP: {0}", currentHP));
+        Manager.HP.TakeDamage(damage);
+        currentHP = Manager.HP.GetCurrentHP();
+        Debug.Log(Manager.HP.GetPercentage());
+        hpBar.updateHP(Manager.HP.GetPercentage());
+
         if (currentHP <= 0)
         {
-            currentHP = 0;
             Die();
+            return;
         }
-
         StartCoroutine(invinciblity());
     }
 
@@ -62,9 +73,11 @@ public class PlayerStats : MonoBehaviour
         isDamaged = false; 
         yield return null; }
 
-    public void Heal(float heal)
+    public void Heal(float healingAmount)
     {
-        currentHP = Mathf.Min(heal + currentHP, maxHP);
+        Manager.HP.Heal(healingAmount);
+        currentHP += healingAmount;
+        hpBar.updateHP(Manager.HP.GetPercentage());
     }
 
     /***********************************************
@@ -73,7 +86,9 @@ public class PlayerStats : MonoBehaviour
     private void Die()
     {
         Debug.Log("게임 오버");
-        // 게임 restart 나 메인화면으로 같은 UI 와 연동한 기능들 추가 하면 될듯
+        controller.enabled = false;
+        weapon.enabled = false;
+        anim.SetTrigger("die");
     }
 
 }
