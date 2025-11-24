@@ -8,7 +8,7 @@ public class HPManager
     private static float HPStat = 100f;
     private float maxHP = HPStat;
     private float currentHP = HPStat;
-
+    private float percent = 1f;
     public Action OnPlayerDie;
 
     public float GetMaxHP()
@@ -20,31 +20,38 @@ public class HPManager
         return currentHP;
     }
 
+    public float GetPercentage()
+    {
+        return percent;
+    }
+
     public void TakeDamage(float damage)
     {
         currentHP -= damage;
+        percent = currentHP / maxHP;
         if (currentHP <= 0)
         {
             currentHP = 0;
             OnPlayerDie?.Invoke();
         }
-        Debug.Log($"HPManager : µ¥¹ÌÁö¸¦ ÀÔ¾ú½À´Ï´Ù. Ã¼·Â {currentHP} / {maxHP}");
+        Debug.Log($"HPManager : ë°ë¯¸ì§€ë¥¼ ìž…ì—ˆìŠµë‹ˆë‹¤. ì²´ë ¥ {currentHP} / {maxHP}");
     }
 
     public void Heal(float healingAmount)
     {
         currentHP += healingAmount;
+        percent = currentHP / maxHP;
         if (currentHP > maxHP)
         {
             currentHP = maxHP;
         }
-        Debug.Log($"HPManager : Ã¼·ÂÀÌ È¸º¹µÇ¾ú½À´Ï´Ù. Ã¼·Â {currentHP} / {maxHP}");
+        Debug.Log($"HPManager : ì²´ë ¥ì´ íšŒë³µë˜ì—ˆìŠµë‹ˆë‹¤. ì²´ë ¥ {currentHP} / {maxHP}");
     }
 
     public void MaxHPChange(float newMaxHP)
     {
-        Debug.Log($"HPManager : ÃÖ´ë Ã¼·ÂÀÌ ´Ã¾î³³´Ï´Ù. {maxHP} -> {newMaxHP}");
-        float percent = currentHP / maxHP;
+
+        percent = currentHP / maxHP;
         maxHP = newMaxHP;
         currentHP = percent * maxHP;
     }

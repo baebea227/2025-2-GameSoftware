@@ -404,6 +404,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1386950355}
   - {fileID: 573852592}
   - {fileID: 1003552484}
   - {fileID: 289113025}
@@ -16909,6 +16910,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 892431002a5e0d94d95c88c856f175d0, type: 3}
+--- !u!224 &1386950355 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3087969623948715683, guid: da98b007486d61d40bbd0029278d2f93, type: 3}
+  m_PrefabInstance: {fileID: 75192221}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1436767769 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 495874879874589038, guid: 3511d10d04868b84f9a1cc8651c87f4c, type: 3}
