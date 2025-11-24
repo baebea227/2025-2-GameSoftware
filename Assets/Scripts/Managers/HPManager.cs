@@ -9,6 +9,7 @@ public class HPManager
     private float maxHP = HPStat;
     private float currentHP = HPStat;
     private float percent = 1f;
+
     public Action OnPlayerDie;
 
     public float GetMaxHP()
@@ -34,7 +35,6 @@ public class HPManager
             currentHP = 0;
             OnPlayerDie?.Invoke();
         }
-        Debug.Log($"HPManager : 데미지를 입었습니다. 체력 {currentHP} / {maxHP}");
     }
 
     public void Heal(float healingAmount)
@@ -45,13 +45,11 @@ public class HPManager
         {
             currentHP = maxHP;
         }
-        Debug.Log($"HPManager : 체력이 회복되었습니다. 체력 {currentHP} / {maxHP}");
     }
 
     public void MaxHPChange(float newMaxHP)
     {
-
-        percent = currentHP / maxHP;
+        float percent = currentHP / maxHP;
         maxHP = newMaxHP;
         currentHP = percent * maxHP;
     }
