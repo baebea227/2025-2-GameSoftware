@@ -122,6 +122,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!95 &352793892 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 4749884952182138625, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+  m_PrefabInstance: {fileID: 606351054}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &606351054
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -174,11 +179,76 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7752331880411644668, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+      propertyPath: anim
+      value: 
+      objectReference: {fileID: 352793892}
+    - target: {fileID: 7752331880411644668, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+      propertyPath: weapon
+      value: 
+      objectReference: {fileID: 1077261282}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5556071438939668068, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1034861665}
   m_SourcePrefab: {fileID: 100100000, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+--- !u!1 &1034861664 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5556071438939668068, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+  m_PrefabInstance: {fileID: 606351054}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1034861665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1034861664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b1a3b1a6d73d0b4ca512e7c9c9465ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OnTest:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1034861669}
+        m_TargetAssemblyTypeName: PlayerStats, Assembly-CSharp
+        m_MethodName: TakeDamage
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 50
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1034861669 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7752331880411644668, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+  m_PrefabInstance: {fileID: 606351054}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1034861664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c669bc82f3d8d74cb9bb6ceeb45c812, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1077261282 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5748056042701075341, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
+  m_PrefabInstance: {fileID: 606351054}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfd0166aac8d0bf4caee35baa84418d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1206873320
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -12,7 +12,7 @@ public class FlowManager
     private bool battleActive = false;
 
     // 전투가 끝났을 때 외부(UI, 보상 시스템 등)가 구독할 수 있는 이벤트
-    public event Action OnBattleEnded;
+    public event Action OnBattleEnd;
 
     public void SpawnEnemies()
     {
@@ -79,7 +79,7 @@ public class FlowManager
         Debug.Log("전투 종료! 모든 적이 쓰러졌다.");
 
         // 외부로 전투 종료 이벤트 발행
-        OnBattleEnded?.Invoke();
+        OnBattleEnd?.Invoke();
 
         level++;
     }
