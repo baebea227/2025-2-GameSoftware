@@ -200,7 +200,7 @@ GameObject:
   - component: {fileID: 8971008654474639348}
   - component: {fileID: 5359552863691120002}
   - component: {fileID: 8368337809925919297}
-  m_Layer: 11
+  m_Layer: 12
   m_Name: FlameBottom
   m_TagString: Building
   m_Icon: {fileID: 0}
@@ -330,7 +330,7 @@ GameObject:
   - component: {fileID: 2730578198116147264}
   - component: {fileID: 4248002542790114920}
   - component: {fileID: 5017132302119396971}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: FlameGun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
