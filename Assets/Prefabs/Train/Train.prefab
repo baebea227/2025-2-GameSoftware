@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6416721055317426987}
   - component: {fileID: 6686670759551896214}
-  m_Layer: 0
+  - component: {fileID: 4108003881626836845}
+  m_Layer: 10
   m_Name: TrainFlat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71,9 +72,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -176121821
+  m_SortingLayerID: -222959329
   m_SortingLayer: -3
-  m_SortingOrder: 0
+  m_SortingOrder: 3
   m_Sprite: {fileID: 21300000, guid: 62c24b8ecadfe9f4cbd947f31c966768, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -85,6 +86,51 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!61 &4108003881626836845
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4143930540771424550}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.13696694, y: 4.3345866}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 32, y: 32}
+    newSize: {x: 32, y: 32}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 16.18715, y: 4.4988165}
+  m_EdgeRadius: 0
 --- !u!1 &4696648920379320213
 GameObject:
   m_ObjectHideFlags: 0
@@ -94,7 +140,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1326313017185581234}
-  m_Layer: 0
+  - component: {fileID: 6583798554988149533}
+  - component: {fileID: 3945263931542105426}
+  m_Layer: 11
   m_Name: Train
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -118,6 +166,74 @@ Transform:
   - {fileID: 6416721055317426987}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6583798554988149533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4696648920379320213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f759a5930eadbfc4daa65fbc1dcd5599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxSpeed: 10
+  brakingWeight: 1.5
+  acceleration: 5
+--- !u!60 &3945263931542105426
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4696648920379320213}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -2.356529, y: 2.7827778}
+      - {x: 10.38833, y: 2.8247235}
+      - {x: 10.340845, y: 4.044738}
+      - {x: -5.617786, y: 3.9368222}
+      - {x: -5.5870075, y: -3.0763025}
+      - {x: 10.71437, y: -3.0479214}
+      - {x: 10.650401, y: -0.7708778}
+      - {x: -2.2838364, y: -0.8964408}
+  m_UseDelaunayMesh: 0
 --- !u!1 &6132478921618159343
 GameObject:
   m_ObjectHideFlags: 0
@@ -129,7 +245,7 @@ GameObject:
   - component: {fileID: 5886716532394390739}
   - component: {fileID: 4348683237703549111}
   - component: {fileID: 2350080005910363100}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: TrainHead
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -190,7 +306,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -176121821
-  m_SortingLayer: -3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: a82cd77ad2545024a942d48f1c580af7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -235,7 +351,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.20590591, y: 3.5044155}
+  m_Offset: {x: -0.0015091896, y: 3.5044155}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -246,7 +362,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 21.373734, y: 5.707651}
+  m_Size: {x: 20.474384, y: 5.707651}
   m_EdgeRadius: 0
 --- !u!1 &7352301025759999845
 GameObject:
@@ -258,7 +374,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2917971177191131504}
   - component: {fileID: 8868294323720426411}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: TrainFlatWheel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -318,9 +434,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -176121821
+  m_SortingLayerID: -222959329
   m_SortingLayer: -3
-  m_SortingOrder: -1
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 220c0a25499cb5d44b1bbf7df3fdf325, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

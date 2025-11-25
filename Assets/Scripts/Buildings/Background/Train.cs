@@ -1,16 +1,18 @@
 using UnityEngine;
+using System;
 using System.Collections;
 
 public class Train : MonoBehaviour
 {
-    [Header("기차 물리 설정 (이것만 조절하세요)")]
     public float maxSpeed = 15f;      // 최고 속도
+
+    public static Action OnTrainArrived;
+    public static Action OnTrainDeparted;
     
     [Range(0.1f, 5f)]
     public float brakingWeight = 1.5f; // 멈출 때 무게감 (높을수록 밀리듯이 천천히 멈춤)
     public float acceleration = 2f;   // 출발 가속력 (낮을수록 무겁게 출발)
 
-    [Header("위치 설정")]
     private float startPos = -21f;
     private float stationPos = -4f;
     private float endPos = 30f;
@@ -80,6 +82,7 @@ public class Train : MonoBehaviour
         {
             transform.position = new Vector3(stationPos, transform.position.y, transform.position.z);
             isArriving = false;
+            OnTrainArrived?.Invoke();
         }
     }
 
@@ -100,6 +103,7 @@ public class Train : MonoBehaviour
         {
             isDeparting = false;
             Debug.Log("퇴장 완료");
+            OnTrainDeparted?.Invoke();
         }
     }
 }
