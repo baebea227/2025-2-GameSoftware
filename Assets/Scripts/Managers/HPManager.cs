@@ -9,8 +9,16 @@ public class HPManager
     private float maxHP = HPStat;
     private float currentHP = HPStat;
     private float percent = 1f;
+    private bool isAlive = true;
 
-    public Action OnPlayerDie;
+    public static Action OnPlayerDie;
+
+    public void StartAgain()
+    {
+        maxHP = HPStat;
+        currentHP = HPStat;
+        isAlive = true;
+    }
 
     public float GetMaxHP()
     { 
@@ -28,13 +36,30 @@ public class HPManager
 
     public void TakeDamage(float damage)
     {
-        currentHP -= damage;
-        percent = currentHP / maxHP;
-        if (currentHP <= 0)
+        if (isAlive)
         {
-            currentHP = 0;
-            OnPlayerDie?.Invoke();
+            currentHP -= damage;
+            percent = currentHP / maxHP;
+            if (currentHP <= 0)
+            {
+                currentHP = 0;
+                isAlive = false;
+                OnPlayerDie?.Invoke();
+                GameOver();
+            }
         }
+    }
+
+    private void GameOver()
+    {
+        Manager.Instance.StartCoroutine(WaitAndGameOver());
+    }
+
+    private IEnumerator WaitAndGameOver()
+    {
+        yield return new WaitForSeconds(3f);
+        Manager.Scene.LoadGameOverScene();
+        yield break;
     }
 
     public void Heal(float healingAmount)
