@@ -13,10 +13,8 @@ public class PlayerController : MonoBehaviour
     [Header("Move")]
     [SerializeField] private float speed = 5f; //플레이어 이동속도
 
-    private float minX = -8.5f;
-    private float maxX = 8.5f;
-
     [Header("Player model Option")]
+
     private PlayerControls controls;
     public Weapon weapon;
     private Vector2 moveInput;
@@ -24,8 +22,7 @@ public class PlayerController : MonoBehaviour
     public Animator anim;
     public Animator weaponAnim;
     private bool isFire = false;
-    private Coroutine fireRoutine;
-
+     private Coroutine fireRoutine;
 
     void Awake()
     {
@@ -51,13 +48,10 @@ public class PlayerController : MonoBehaviour
     void FixedUpdate() 
     {
         Vector2 dir = moveInput; // 플레이어가 움직이는 방향을 벡터로 저장
+        
         dir = dir.normalized;
-        rd.velocity = dir * speed;
 
-        // --- 여기부터 맵 이탈 방지 ---
-        Vector2 pos = rd.position;
-        pos.x = Mathf.Clamp(pos.x, minX, maxX);
-        rd.position = pos;   // 또는 rd.MovePosition(pos);
+        rd.velocity = dir * speed;
     }
 
 
