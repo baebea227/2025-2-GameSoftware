@@ -158,4 +158,37 @@ public sealed class PoolManager
 
         // _instanceToPrefab는 유지 (풀 소속 인식용)
     }
+
+    // ───────── 추가: 씬 전환 시 전체 비활성화 ─────────
+    public void DeactivateAll()
+    {
+        EnsureRoot();
+
+        foreach (var kv in _pools)
+        {
+            var pool = kv.Value;
+
+            // 1) inactive 리스트에 있는 녀석들 (이미 비활성이나 안전성 위해 다시 확인)
+            for (int i = 0; i < pool.inactive.Count; i++)
+            {
+                var obj = pool.inactive[i];
+                if (obj && obj.activeSelf)
+                    obj.SetActive(false);
+            }
+
+            // 2) 활성 상태인 오브젝트들 찾기 (inactive에 없는 애들)
+            foreach (var pair in _instanceToPrefab)
+            {
+                var obj = pair.Key;
+
+                // 현재 prefab pool 소속인지 확인
+                if (pool == _pools[pair.Value])
+                {
+                    if (obj && obj.activeSelf)
+                        obj.SetActive(false);
+                }
+            }
+        }
+    }
+
 }
