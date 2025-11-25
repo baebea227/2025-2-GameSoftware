@@ -109,6 +109,7 @@ public class GameSceneManager
 
         _pendingFadeIn = true;
 
+        Manager.Pool.DeactivateAll();
         SceneManager.LoadSceneAsync(sceneName);
         // 여기서 코루틴 종료, FadeIn은 OnSceneLoaded에서 처리
     }
