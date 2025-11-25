@@ -157,7 +157,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   zombieStat: {fileID: 11400000, guid: dfa44b7d0564149428c2fe3e2326640d, type: 2}
-  detectionRange: 5
+  BloodFX: {fileID: 3105391117782150095, guid: d915ab4553f7ada4fb5461871c4fa706, type: 3}
+  deathBloodDecalPrefab: {fileID: 1343785283519169456, guid: e12fa0d154c41734cacbb20c484f2a03, type: 3}
 --- !u!50 &3390044067251288082
 Rigidbody2D:
   serializedVersion: 4
@@ -168,7 +169,7 @@ Rigidbody2D:
   m_GameObject: {fileID: 5362699473880908764}
   m_BodyType: 0
   m_Simulated: 1
-  m_UseFullKinematicContacts: 0
+  m_UseFullKinematicContacts: 1
   m_UseAutoMass: 0
   m_Mass: 100
   m_LinearDrag: 0
@@ -183,7 +184,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 0
 --- !u!70 &143984758973720409
 CapsuleCollider2D:

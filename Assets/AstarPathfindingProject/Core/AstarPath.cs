@@ -1585,25 +1585,25 @@ public class AstarPath : VersionedMonoBehaviour {
 	/// See: ScanAsync
 	/// </summary>
 	/// <param name="graphsToScan">The graphs to scan. If this parameter is null then all graphs will be scanned</param>
-	public void Scan (NavGraph[] graphsToScan = null) {
-		var prevProgress = new Progress();
+		public void Scan (NavGraph[] graphsToScan = null) {
+			var prevProgress = new Progress();
 
-		Profiler.BeginSample("Scan");
-		Profiler.BeginSample("Init");
-		foreach (var p in ScanAsync(graphsToScan)) {
-			if (prevProgress.description != p.description) {
-#if !NETFX_CORE && UNITY_EDITOR
-				Profiler.EndSample();
-				Profiler.BeginSample(p.description);
-				// Log progress to the console
-				System.Console.WriteLine(p.description);
-				prevProgress = p;
-#endif
+			Profiler.BeginSample("Scan");
+			Profiler.BeginSample("Init");
+			foreach (var p in ScanAsync(graphsToScan)) {
+				if (prevProgress.description != p.description) {
+	#if !NETFX_CORE && UNITY_EDITOR
+					Profiler.EndSample();
+					Profiler.BeginSample(p.description);
+					// Log progress to the console
+					System.Console.WriteLine(p.description);
+					prevProgress = p;
+	#endif
+				}
 			}
+			Profiler.EndSample();
+			Profiler.EndSample();
 		}
-		Profiler.EndSample();
-		Profiler.EndSample();
-	}
 
 	/// <summary>
 	/// Scans a particular graph asynchronously. This is a IEnumerable, you can loop through it to get the progress

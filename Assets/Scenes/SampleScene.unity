@@ -178,6 +178,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall3 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4152155250376804343, guid: 3511d10d04868b84f9a1cc8651c87f4c, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -446,6 +450,10 @@ PrefabInstance:
     - target: {fileID: 2210406800395138312, guid: 892431002a5e0d94d95c88c856f175d0, type: 3}
       propertyPath: m_Name
       value: Wall1 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2210406800395138312, guid: 892431002a5e0d94d95c88c856f175d0, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 5155272899129501163, guid: 892431002a5e0d94d95c88c856f175d0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -959,6 +967,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall2
       objectReference: {fileID: 0}
+    - target: {fileID: 8888110183050857684, guid: 5e9928e56f65f07428ce5d8f2180eac7, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -975,6 +987,10 @@ PrefabInstance:
     - target: {fileID: 2210406800395138312, guid: 892431002a5e0d94d95c88c856f175d0, type: 3}
       propertyPath: m_Name
       value: Wall1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2210406800395138312, guid: 892431002a5e0d94d95c88c856f175d0, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 5155272899129501163, guid: 892431002a5e0d94d95c88c856f175d0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1077,6 +1093,10 @@ PrefabInstance:
     - target: {fileID: 8888110183050857684, guid: 5e9928e56f65f07428ce5d8f2180eac7, type: 3}
       propertyPath: m_Name
       value: Wall2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8888110183050857684, guid: 5e9928e56f65f07428ce5d8f2180eac7, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8538,7 +8558,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 499989214}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Walls (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8839,6 +8859,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall3 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4152155250376804343, guid: 3511d10d04868b84f9a1cc8651c87f4c, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8931,7 +8955,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 778726260}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Backgrounds
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16653,6 +16677,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall2 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 8888110183050857684, guid: 5e9928e56f65f07428ce5d8f2180eac7, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16872,6 +16900,10 @@ PrefabInstance:
     - target: {fileID: 2210406800395138312, guid: 892431002a5e0d94d95c88c856f175d0, type: 3}
       propertyPath: m_Name
       value: Wall1 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2210406800395138312, guid: 892431002a5e0d94d95c88c856f175d0, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 2958874258019035370, guid: 892431002a5e0d94d95c88c856f175d0, type: 3}
       propertyPath: m_FlipY
@@ -17583,6 +17615,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall2 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 8888110183050857684, guid: 5e9928e56f65f07428ce5d8f2180eac7, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17665,7 +17701,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   version: 1
   data:
-    dataString: UEsDBBQAAAgIAABIIezVnMNWXAIAABcFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQF1VEtz2jAQ/iuMziWDeae3FgjpgcCEdnLxRUhrrEGWPJLMK8N/70q2sUsnJ5Zvv9399iF/EqFsDsxpszSCrzQH8r1DvE2+dRrnK5zpXqutuELN+RDcpZ5EA+edOqERj3yY1Rk4I9gPtZee3EOwUCLRJlvwPcy0dRbhhEoL6DLa+WiF0GeHnPGn++xDLmj1J966ovXc69zQZKAcmIZaE2taySoUkzTLgXvJDTmaVuyopClspmL0nkY+u5ZS2EoLcZc89LrNUzDgm+WCYmuhfvQ0QCAFsU+dF9qOXieJBVepMvQyFwZnVKYlP3U5uIzaQyntSGXhC/VH4yCrTLr6z9+NgjsxOnut60Y9X8Olgh3e6YVR61qTbcPzlvQwoROVB7qT8JGCetNLowvF0elM4UMLC/158/fe2iwFdmjwUmoN1nWL/OsF+SZuof3zTIpsF2Y/LIGt1GHiYf1gcDu/UHE4DlulQNTL+GPhN923r6hyvAhjHbqqNpXXt9OF8VSyCEPz7RRupo0C086Qg6LSXTaYxz0u8cH3ddQL9Q+mql756nfwEBLght/rPbg2+nRfl031aQU2XRdOCgXNArzjDQc100qVN9ZuqQ7bFiahrBW2LwT/97gIm0xG0Xg8nTCaDCeDUZdRGI4iNgUYj9mAj0i4PqGwTyo3pdBqPLg21SRXeGn1d6SzNDQP984NPS3FNdO2YQqV6C0zAGpdZrgLB4NF8GnyBRc4oC04J1RYOPmMidTsADy+J4pDp4uzMzRussQkF0ftPBKTWfhwxMTD92veGDgKOPnidbIbuf0FUEsDBBQAAAgIAABIIewcgTEbbQAAAHgAAAAJACQAbWV0YS5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0Bq1YqSy0qzszPU7JSMNEz0jM011FQSi9KLMgoBooYgjilmSkgdrRSsrm5qaGZmYV5cmKaibmxqW5yYqqJqWGyRWqqmVmycYqpUixQfUllQapfYm4qRE9AYklGWmZeSmZeup57UWaKO8hopdhaAFBLAQItABQAAAgIAABIIezVnMNWXAIAABcFAAALACQAAAAAAAAAAAAAAAAAAABncmFwaDAuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLAQItABQAAAgIAABIIewcgTEbbQAAAHgAAAAJACQAAAAAAAAAAAAAAKkCAABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFQSwUGAAAAAAIAAgC4AAAAYQMAAAAA
+    dataString: UEsDBBQAAAgIAABIIewmZYhJXQIAABgFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQF1VEtz2jAQ/iuMziWDeae3FgjpgcCEdnLxRUhrrEGWPJLMK8N/70q2sUsnJ5Zvv9399iF/EqFsDsxpszSCrzQH8r1DvE2+dRrnK5zpXqutuELN+RDcpZ5EA+edOqERj3yY1Rk4I9gPtZee3EOwUCLRJlvwPcy0dRbhhEoL6DLa+WiF0GeHnPGn++xDLmj1J966ovXc69zQZKAcmIZaE2taySoUkzTLgXvJDTmaVuyopClspmL0nkY+u5ZS2EoLcZc89LrNUzDgm+WCYmuhfvQ0QCAFsU+dF9qOXieJBVepMvQyFwZnVKYlP3U5uIzaQyntSGXhCw0Ho37QVWZd/UfoRsGdGJ291oWjni/iUsEO7/TCqHWt0bbheUt7GNGJygPdSfhIQb3ppdGF4uh0pvChhYX+vPl7722WAjs0eCm1Buu6Rf71hnwTt9D/eSZFtgvDH5bAVuow8rB/MLieX6g4XIetUiDqZfyx8Jvu22dUOV6EsQ5dVZvK69vpwngqWYSh+XYKN9NGgWlnyEFR6S4bzOMet/jg+zrqhfoXU1WvfPVDeAgJcMPv9R5cG326r8um+rQCm64LJ4WCZgHe8YaDmmmlyiNrt1SHbQuTUNYK2xeC/3tchE0mo2g8nk4YTYaTwajLKAxHEZsCjMdswEckXJ9Q2CeVm1JoNR5cm2qSK7y0+kPSWRqah4Pnhp6W4ppp2zCFSvSWGQC1LjPchYPBIvg2+YILHNAWnBMqLJx8xkRqdgAe3xPFodPF2RkaN1likoujdh6JySx8OWLi4fs1bwwcBZx88TrZjdz+AlBLAwQUAAAICAAASCHsHIExG20AAAB4AAAACQAkAG1ldGEuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAatWKkstKs7Mz1OyUjDRM9IzNNdRUEovSizIKAaKGII4pZkpIHa0UrK5uamhmZmFeXJimom5salucmKqialhskVqqplZsnGKqVIsUH1JZUGqX2JuKkRPQGJJRlpmXkpmXrqee1FmijvIaKXYWgBQSwECLQAUAAAICAAASCHsJmWISV0CAAAYBQAACwAkAAAAAAAAAAAAAAAAAAAAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFQSwECLQAUAAAICAAASCHsHIExG20AAAB4AAAACQAkAAAAAAAAAAAAAACqAgAAbWV0YS5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0BUEsFBgAAAAACAAIAuAAAAGIDAAAAAA==
     upgradeData: 
     file_cachedStartup: {fileID: 0}
     data_cachedStartup: 
@@ -17780,7 +17816,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1993427592}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Walls
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17927,6 +17963,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall3
       objectReference: {fileID: 0}
+    - target: {fileID: 4152155250376804343, guid: 3511d10d04868b84f9a1cc8651c87f4c, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17983,6 +18023,10 @@ PrefabInstance:
     - target: {fileID: 4152155250376804343, guid: 3511d10d04868b84f9a1cc8651c87f4c, type: 3}
       propertyPath: m_Name
       value: Wall3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4152155250376804343, guid: 3511d10d04868b84f9a1cc8651c87f4c, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18174,6 +18218,10 @@ PrefabInstance:
     - target: {fileID: 2210406800395138312, guid: 892431002a5e0d94d95c88c856f175d0, type: 3}
       propertyPath: m_Name
       value: Wall1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2210406800395138312, guid: 892431002a5e0d94d95c88c856f175d0, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 5155272899129501163, guid: 892431002a5e0d94d95c88c856f175d0, type: 3}
       propertyPath: m_LocalPosition.x

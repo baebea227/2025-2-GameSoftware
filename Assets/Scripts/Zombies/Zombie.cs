@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Pathfinding;
 
-[RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
+[RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D))]
 public class Zombie : MonoBehaviour
 {
     public ZombieStat zombieStat;
@@ -31,6 +31,9 @@ public class Zombie : MonoBehaviour
     private AIDestinationSetter setter;
 
     private Vector2 lastDir = Vector2.down;
+
+    public ParticleSystem BloodFX;
+    public GameObject deathBloodDecalPrefab;
 
     void OnEnable()
     {
@@ -256,7 +259,14 @@ public class Zombie : MonoBehaviour
 
         currentHealth -= dmg;
 
-        if (hpBar != null)
+        if (BloodFX != null)
+        {
+            ParticleSystem fx = Instantiate(BloodFX, transform.position, Quaternion.identity);
+            fx.Play();
+            Destroy(fx.gameObject, 0.5f); // 파티클 끝나면 제거
+        }
+
+            if (hpBar != null)
             hpBar.updateHPBar(currentHealth);
 
         if (currentHealth <= 0)
@@ -276,6 +286,17 @@ public class Zombie : MonoBehaviour
 
         if (hpBar != null)
             hpBar.removeHPBar();
+        
+        if (deathBloodDecalPrefab != null)
+        {
+            Quaternion rot = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
+            Instantiate(
+                deathBloodDecalPrefab,
+                new Vector3(transform.position.x, transform.position.y, 0.1f),
+                rot
+            );
+        }
+
         Manager.Flow.EnemyDied();
         StartCoroutine(DeathRoutine());
     }
