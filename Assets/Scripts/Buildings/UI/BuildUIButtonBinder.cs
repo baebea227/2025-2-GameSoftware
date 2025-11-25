@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using UnityEngine.UI;
+using System.Collections;
 
 public class BuildUIButtonBinder : MonoBehaviour
 {
@@ -32,7 +33,19 @@ public class BuildUIButtonBinder : MonoBehaviour
 
         buildManager = BuildManager.Instance;
 
-        ApplyUnlockState();
+        rifleTowerButton.interactable = false;
+        flameTowerButton.interactable = false;
+        barbedWireButton.interactable = false;
+    }
+
+    private void OnEnable()
+    {
+        Train.OnTrainArrived += ApplyUnlockState;
+    }
+
+    private void OnDisable()
+    {
+        Train.OnTrainArrived -= ApplyUnlockState;
     }
 
     private void ApplyUnlockState()
