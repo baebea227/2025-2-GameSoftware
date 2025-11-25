@@ -12,7 +12,7 @@ public class PlayerManager
         SceneManager.sceneLoaded += FindPlayer;
         SceneManager.sceneLoaded += SetPlayerActiveFalse;
         BuildUIButtonBinder.OnBattleStart += SetPlayerActiveTrue;
-        FlowManager.OnBattleEnd += SetPlayerActiveFalse;
+        FlowManager.OnBattleEnd += SetPlayerActiveFalseEndBattle;
     }
 
     private void FindPlayer(Scene scene, LoadSceneMode mode)
@@ -36,9 +36,9 @@ public class PlayerManager
         SetPlayerActive(true);
     }
 
-    private void SetPlayerActiveFalse()
+    private void SetPlayerActiveFalseEndBattle()
     {
-        SetPlayerActive(false);
+        Manager.Instance.StartCoroutine(WaitAndActiveFalse());
     }
 
     private void SetPlayerActiveFalse(Scene s, LoadSceneMode l)
@@ -52,5 +52,12 @@ public class PlayerManager
         {
             player.SetActive(active);
         }
+    }
+
+    private IEnumerator WaitAndActiveFalse()
+    {
+        yield return new WaitForSeconds(1f);
+        SetPlayerActive(false );
+        yield break;
     }
 }
