@@ -2,7 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// �Ŵ��� �̱���
 public class Manager : MonoBehaviour
 {
     static Manager s_instance;

@@ -7,6 +7,7 @@ public enum NodeType
     Start,
     Store,
     RandomEvent,
+    Upgrade,
     Rest,
     Boss
 }

@@ -21,7 +21,6 @@ public class ShopUIButtonBinder : MonoBehaviour
             buildManager = BuildManager.Instance;
             moneyManager = MoneyManager.Instance;
         }
-        
     }
 
     void OnClickRifleTower()

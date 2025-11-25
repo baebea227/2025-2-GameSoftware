@@ -14,206 +14,284 @@ public class Zombie : MonoBehaviour
     private float damage;
     private float currentHealth;
     private float attackRange;
-    private float rotationSpeed;
 
     private HPBarInstance hpBar;
+    private Rigidbody2D rb;
 
     private float lastAttackTime = 0f;
     private float attackCooldown = 1.0f;
 
-    private string targetTag = "Player";
-    private GameObject currentTarget;
+    private Transform targetTr;
 
-    public float detectionRange = 5f;
+    private bool isAttacking = false;
+    private bool isDead = false;
 
     private Animator animator;
-
     private AIPath aiPath;
     private AIDestinationSetter setter;
 
-    private float searchInterval = 0.3f;
-    private float lastSearchTime = 0f;
-
-    private float attackBuffer = 0.15f;
+    private Vector2 lastDir = Vector2.down;
 
     void OnEnable()
     {
-        animator = transform.Find("model").GetComponent<Animator>();
+        Transform modelTr = transform.Find("model");
 
-        if (zombieStat != null)
+        if (modelTr == null)
         {
-            health = zombieStat.Health;
-            speed = zombieStat.Speed;
-            damage = zombieStat.Damage;
-            currentHealth = health;
-            detectionRange = zombieStat.DetectionRange;
-            attackRange = zombieStat.AttackRange;
-            rotationSpeed = zombieStat.RotationSpeed;
+            animator = GetComponentInChildren<Animator>();
+            if (animator == null)
+            {
+                Debug.LogError("[Zombie] 'model' ø¿∫Í¡ß∆Æµµ æ¯∞Ì Animatorµµ æ¯Ω¿¥œ¥Ÿ.");
+                return;
+            }
         }
-
-        originalSpeed = speed;
-
-        hpBar = HPBar.makeHPBar(this, health, currentHealth);
+        else
+        {
+            animator = modelTr.GetComponent<Animator>();
+            if (animator == null)
+            {
+                animator = modelTr.GetComponentInChildren<Animator>();
+                if (animator == null)
+                {
+                    Debug.LogError("[Zombie] 'model' æ∆∑°ø° Animator∞° æ¯Ω¿¥œ¥Ÿ.");
+                    return;
+                }
+            }
+        }
 
         aiPath = GetComponent<AIPath>();
-        setter = GetComponent<AIDestinationSetter>();
-
-        if (aiPath != null)
+        if (aiPath == null)
         {
-            aiPath.maxSpeed = speed;
-            aiPath.canMove = true;
-
-            aiPath.slowWhenNotFacingTarget = false;
-            aiPath.pickNextWaypointDist = 0.2f;
-            aiPath.repathRate = 0.3f;
-
-            aiPath.endReachedDistance = attackRange;
+            Debug.LogError("[Zombie] AIPath ƒƒ∆˜≥Õ∆Æ∞° æ¯Ω¿¥œ¥Ÿ.");
+            return;
         }
+
+        setter = GetComponent<AIDestinationSetter>();
+        if (setter == null)
+        {
+            Debug.LogError("[Zombie] AIDestinationSetter ƒƒ∆˜≥Õ∆Æ∞° æ¯Ω¿¥œ¥Ÿ.");
+            return;
+        }
+
+        rb = GetComponent<Rigidbody2D>();
+        if (rb == null)
+        {
+            Debug.LogError("[Zombie] Rigidbody2D ƒƒ∆˜≥Õ∆Æ∞° æ¯Ω¿¥œ¥Ÿ.");
+            return;
+        }
+
+        rb.bodyType = RigidbodyType2D.Dynamic;
+        rb.gravityScale = 0;
+        rb.drag = 8f;
+        rb.angularDrag = 0f;
+        rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+
+        if (zombieStat == null)
+        {
+            Debug.LogError("[Zombie] zombieStat¿Ã º≥¡§µ«¡ˆ æ æ“Ω¿¥œ¥Ÿ.");
+            return;
+        }
+
+        health = zombieStat.Health;
+        currentHealth = health;
+        speed = zombieStat.Speed;
+        originalSpeed = speed;
+        damage = zombieStat.Damage;
+        attackRange = zombieStat.AttackRange;
+
+        aiPath.maxSpeed = speed;
+        aiPath.canMove = true;
+        aiPath.enableRotation = false;
+        aiPath.slowWhenNotFacingTarget = false;
+
+        isDead = false;
+        isAttacking = false;
+
+        if (hpBar != null)
+            hpBar.removeHPBar();
+
+        hpBar = HPBar.makeHPBar(this, health, currentHealth, new Vector2(0, 1f));
+
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            Vector2 dir = ((Vector2)player.transform.position - (Vector2)transform.position).normalized;
+            if (dir.sqrMagnitude > 0.01f) lastDir = dir;
+        }
+        else
+        {
+            lastDir = Vector2.down;
+        }
+
+        animator.SetFloat("MoveX", lastDir.x);
+        animator.SetFloat("MoveY", lastDir.y);
+        animator.SetBool("IsMoving", false);
     }
+
 
     void Update()
     {
-        if (Time.time - lastSearchTime >= searchInterval)
-        {
-            currentTarget = FindNearestPlayer();
-            setter.target = currentTarget != null ? currentTarget.transform : null;
-            lastSearchTime = Time.time;
-        }
+        if (isDead) return;
 
+        FindPlayer();
         UpdateAnimator();
-        HandleStoppingDistance();
+        HandleAttack();
     }
 
     void LateUpdate()
     {
+        // z√‡ ¿·±›
+        Vector3 p = transform.position;
+        transform.position = new Vector3(p.x, p.y, 0);
         transform.rotation = Quaternion.identity;
     }
 
-    private void HandleStoppingDistance()
+    private void FindPlayer()
     {
-        if (aiPath == null || setter.target == null)
-            return;
+        if (isAttacking) return;
 
-        float dist = Vector2.Distance(transform.position, setter.target.position);
+        // »§Ω√ ƒƒ∆˜≥Õ∆Æ ¥©∂Ù/√ ±‚»≠ º¯º≠ ≤ø¿Ã∏È ø©±‚º≠ ¿Á»Æ∫∏
+        if (setter == null) setter = GetComponent<AIDestinationSetter>();
+        if (aiPath == null) aiPath = GetComponent<AIPath>();
 
-        bool inAttackRange = dist <= (attackRange + attackBuffer);
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        targetTr = p != null ? p.transform : null;
 
-        if (inAttackRange)
-        {
-            aiPath.canMove = false;
-            TryAttack();
-        }
-        else
-        {
-            aiPath.canMove = true;
-        }
+        // setter æ¯¿∏∏È ±◊≥… ≈∏∞Ÿ∏∏ ∞ªΩ≈«œ∞Ì ≥° (NRE πÊ¡ˆ)
+        if (setter != null)
+            setter.target = targetTr;
     }
 
     private void UpdateAnimator()
     {
         if (animator == null || aiPath == null) return;
 
-        if (animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack"))
+        if (isAttacking)
+        {
+            animator.SetBool("IsMoving", false);
             return;
+        }
 
-        Vector2 vel = aiPath.desiredVelocity;
+        Vector2 vel = aiPath.velocity;
+        bool moving = vel.sqrMagnitude > 0.01f;
+        animator.SetBool("IsMoving", moving);
 
-        bool isMoving = vel.sqrMagnitude > 0.02f;
-        animator.SetBool("IsMoving", isMoving);
-
-        if (isMoving)
+        if (moving)
         {
-            animator.SetFloat("MoveX", vel.normalized.x);
-            animator.SetFloat("MoveY", vel.normalized.y);
+            lastDir = vel.normalized;
+        }
+        else if (targetTr != null)
+        {
+            Vector2 dir = ((Vector2)targetTr.position - (Vector2)transform.position).normalized;
+            if (dir.sqrMagnitude > 0.01f) lastDir = dir;
+        }
+
+        animator.SetFloat("MoveX", lastDir.x);
+        animator.SetFloat("MoveY", lastDir.y);
+    }
+
+    private void HandleAttack()
+    {
+        if (isDead || targetTr == null || isAttacking) return;
+
+        float dist = Vector2.Distance(transform.position, targetTr.position);
+
+        if (dist <= attackRange && Time.time >= lastAttackTime + attackCooldown)
+        {
+            StartCoroutine(AttackRoutine());
         }
     }
 
-    private GameObject FindNearestPlayer()
+    private IEnumerator AttackRoutine()
     {
-        GameObject[] players;
-
-        try { players = GameObject.FindGameObjectsWithTag(targetTag); }
-        catch { return null; }
-
-        float minDist = Mathf.Infinity;
-        GameObject nearest = null;
-
-        foreach (var player in players)
+        // ≈∏∞Ÿ ªÁ∂Û¡≥¿∏∏È ∞¯∞› Ω√¿€µµ æ» «‘
+        if (targetTr == null)
         {
-            float dist = Vector2.Distance(transform.position, player.transform.position);
-            if (dist < minDist)
-            {
-                minDist = dist;
-                nearest = player;
-            }
+            isAttacking = false;
+            yield break;
         }
 
-        return nearest;
+        isAttacking = true;
+        aiPath.canMove = false;
+
+        // ∞¯∞› πÊ«‚ ∞ËªÍ
+        if (targetTr != null)
+        {
+            Vector2 dir = ((Vector2)targetTr.position - (Vector2)transform.position).normalized;
+            if (dir.sqrMagnitude > 0.01f) lastDir = dir;
+        }
+
+        animator.SetFloat("MoveX", lastDir.x);
+        animator.SetFloat("MoveY", lastDir.y);
+        animator.SetTrigger("Attack");
+
+        // ∞¯∞› ∏º« ¡ﬂ targetTr∞° null µ«∏È ¡æ∑·
+        yield return new WaitForSeconds(0.25f);
+        if (isDead || targetTr == null)
+        {
+            isAttacking = false;
+            yield break;
+        }
+
+        // µ•πÃ¡ˆ ¿˚øÎ
+        PlayerStats p = targetTr.GetComponent<PlayerStats>();
+        if (p != null)
+            p.TakeDamage(damage);
+
+        // »ƒµÙ∑π¿Ã
+        yield return new WaitForSeconds(0.35f);
+
+        isAttacking = false;
+        lastAttackTime = Time.time;
+
+        if (!isDead)
+            aiPath.canMove = true;
     }
 
-    // Ï≤†Ï°∞Î¨º Îì±ÏóêÏÑú Ìò∏Ï∂ú ‚Äî Í∞êÏÜç Ï†ÅÏö©
-    public void SetSlowed(float slowFactor)
+
+    public void TakeDamage(float dmg)
     {
-        float newSpeed = originalSpeed * Mathf.Clamp(slowFactor, 0f, 1f);
+        if (isDead) return;
 
-        speed = newSpeed;
+        currentHealth -= dmg;
 
-        if (aiPath != null)
-            aiPath.maxSpeed = newSpeed;
-    }
+        if (hpBar != null)
+            hpBar.updateHPBar(currentHealth);
 
-    // ÏõêÎûò ÏÜçÎèÑÎ°ú Î≥µÍµ¨ (Ï≤†Ï°∞Î¨º Î≤óÏñ¥ÎÇ† Îïå Ìò∏Ï∂ú)
-    public void ResetSpeed()
-    {
-        speed = originalSpeed;
-
-        if (aiPath != null)
-            aiPath.maxSpeed = originalSpeed;
-    }
-
-    public void TakeDamage(float damage)
-    {
-        currentHealth -= damage;
-        if (hpBar != null) hpBar.updateHPBar(currentHealth);
-        if (currentHealth <= 0) Die();
+        if (currentHealth <= 0)
+            Die();
     }
 
     private void Die()
     {
+        if (isDead) return;
+
+        isDead = true;
+        isAttacking = false;
+        aiPath.canMove = false;
+
+        animator.SetBool("IsMoving", false);
         animator.SetTrigger("Die");
+
+        if (hpBar != null)
+            hpBar.removeHPBar();
         Manager.Flow.EnemyDied();
-        Manager.Pool.Despawn(this.gameObject);
-        if (hpBar != null) hpBar.removeHPBar();
+        StartCoroutine(DeathRoutine());
     }
 
-    private void TryAttack()
+    private IEnumerator DeathRoutine()
     {
-        if (setter.target == null) return;
-
-        float dist = Vector2.Distance(transform.position, setter.target.position);
-
-        if (dist <= attackRange + attackBuffer && Time.time >= lastAttackTime + attackCooldown)
-        {
-            animator.SetTrigger("Attack");
-            lastAttackTime = Time.time;
-        }
+        yield return new WaitForSeconds(0.8f);
+        Manager.Pool.Despawn(gameObject);
     }
 
-    public void ApplyAttackDamage()
+    public void SetSlowed(float slowFactor)
     {
-        if (setter.target == null) return;
+        float newSpeed = originalSpeed * Mathf.Clamp(slowFactor, 0f, 1f);
+        speed = newSpeed;
 
-        var playerStats = setter.target.GetComponent<PlayerStats>();
-        if (playerStats != null)
-            playerStats.TakeDamage(damage);
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, detectionRange);
-
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, attackRange);
+        if (aiPath != null && !isDead)
+            aiPath.maxSpeed = newSpeed;
     }
 }
