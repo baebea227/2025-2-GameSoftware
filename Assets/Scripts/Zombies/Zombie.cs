@@ -34,20 +34,65 @@ public class Zombie : MonoBehaviour
 
     void OnEnable()
     {
-        animator = transform.Find("model").GetComponent<Animator>();
-        aiPath = GetComponent<AIPath>();
-        setter = GetComponent<AIDestinationSetter>();
-        rb = GetComponent<Rigidbody2D>();
+        Transform modelTr = transform.Find("model");
 
-        // Rigidbody 세팅이 잘못되어 있으면 슬라이딩 발생하므로 여기서 강제 세팅
+        if (modelTr == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+            if (animator == null)
+            {
+                Debug.LogError("[Zombie] 'model' 오브젝트도 없고 Animator도 없습니다.");
+                return;
+            }
+        }
+        else
+        {
+            animator = modelTr.GetComponent<Animator>();
+            if (animator == null)
+            {
+                animator = modelTr.GetComponentInChildren<Animator>();
+                if (animator == null)
+                {
+                    Debug.LogError("[Zombie] 'model' 아래에 Animator가 없습니다.");
+                    return;
+                }
+            }
+        }
+
+        aiPath = GetComponent<AIPath>();
+        if (aiPath == null)
+        {
+            Debug.LogError("[Zombie] AIPath 컴포넌트가 없습니다.");
+            return;
+        }
+
+        setter = GetComponent<AIDestinationSetter>();
+        if (setter == null)
+        {
+            Debug.LogError("[Zombie] AIDestinationSetter 컴포넌트가 없습니다.");
+            return;
+        }
+
+        rb = GetComponent<Rigidbody2D>();
+        if (rb == null)
+        {
+            Debug.LogError("[Zombie] Rigidbody2D 컴포넌트가 없습니다.");
+            return;
+        }
+
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.gravityScale = 0;
-        rb.drag = 8f;              // 미끄러짐 완전 방지
+        rb.drag = 8f;
         rb.angularDrag = 0f;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
 
-        // --- 스탯 ---
+        if (zombieStat == null)
+        {
+            Debug.LogError("[Zombie] zombieStat이 설정되지 않았습니다.");
+            return;
+        }
+
         health = zombieStat.Health;
         currentHealth = health;
         speed = zombieStat.Speed;
@@ -55,7 +100,6 @@ public class Zombie : MonoBehaviour
         damage = zombieStat.Damage;
         attackRange = zombieStat.AttackRange;
 
-        // --- AIPath 세팅 ---
         aiPath.maxSpeed = speed;
         aiPath.canMove = true;
         aiPath.enableRotation = false;
@@ -69,19 +113,22 @@ public class Zombie : MonoBehaviour
 
         hpBar = HPBar.makeHPBar(this, health, currentHealth, new Vector2(0, 1f));
 
-        // 초기 방향 설정
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
         {
             Vector2 dir = ((Vector2)player.transform.position - (Vector2)transform.position).normalized;
             if (dir.sqrMagnitude > 0.01f) lastDir = dir;
         }
-        else lastDir = Vector2.down;
+        else
+        {
+            lastDir = Vector2.down;
+        }
 
         animator.SetFloat("MoveX", lastDir.x);
         animator.SetFloat("MoveY", lastDir.y);
         animator.SetBool("IsMoving", false);
     }
+
 
     void Update()
     {
@@ -104,9 +151,16 @@ public class Zombie : MonoBehaviour
     {
         if (isAttacking) return;
 
+        // 혹시 컴포넌트 누락/초기화 순서 꼬이면 여기서 재확보
+        if (setter == null) setter = GetComponent<AIDestinationSetter>();
+        if (aiPath == null) aiPath = GetComponent<AIPath>();
+
         GameObject p = GameObject.FindGameObjectWithTag("Player");
         targetTr = p != null ? p.transform : null;
-        setter.target = targetTr;
+
+        // setter 없으면 그냥 타겟만 갱신하고 끝 (NRE 방지)
+        if (setter != null)
+            setter.target = targetTr;
     }
 
     private void UpdateAnimator()
@@ -151,33 +205,50 @@ public class Zombie : MonoBehaviour
 
     private IEnumerator AttackRoutine()
     {
+        // 타겟 사라졌으면 공격 시작도 안 함
+        if (targetTr == null)
+        {
+            isAttacking = false;
+            yield break;
+        }
+
         isAttacking = true;
         aiPath.canMove = false;
 
-        // 공격 방향
-        Vector2 dir = ((Vector2)targetTr.position - (Vector2)transform.position).normalized;
-        if (dir.sqrMagnitude > 0.01f) lastDir = dir;
+        // 공격 방향 계산
+        if (targetTr != null)
+        {
+            Vector2 dir = ((Vector2)targetTr.position - (Vector2)transform.position).normalized;
+            if (dir.sqrMagnitude > 0.01f) lastDir = dir;
+        }
 
         animator.SetFloat("MoveX", lastDir.x);
         animator.SetFloat("MoveY", lastDir.y);
         animator.SetTrigger("Attack");
 
+        // 공격 모션 중 targetTr가 null 되면 종료
         yield return new WaitForSeconds(0.25f);
-
-        if (!isDead && targetTr != null)
+        if (isDead || targetTr == null)
         {
-            PlayerStats p = targetTr.GetComponent<PlayerStats>();
-            if (p != null)
-                p.TakeDamage(damage);
+            isAttacking = false;
+            yield break;
         }
 
+        // 데미지 적용
+        PlayerStats p = targetTr.GetComponent<PlayerStats>();
+        if (p != null)
+            p.TakeDamage(damage);
+
+        // 후딜레이
         yield return new WaitForSeconds(0.35f);
 
         isAttacking = false;
         lastAttackTime = Time.time;
 
-        if (!isDead) aiPath.canMove = true;
+        if (!isDead)
+            aiPath.canMove = true;
     }
+
 
     public void TakeDamage(float dmg)
     {
@@ -205,7 +276,7 @@ public class Zombie : MonoBehaviour
 
         if (hpBar != null)
             hpBar.removeHPBar();
-
+        Manager.Flow.EnemyDied();
         StartCoroutine(DeathRoutine());
     }
 
