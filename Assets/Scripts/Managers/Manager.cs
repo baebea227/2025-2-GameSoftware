@@ -12,6 +12,7 @@ public class Manager : MonoBehaviour
     MapGenerateManager _mapGenerate = new MapGenerateManager();
     GameSceneManager _scene = new GameSceneManager();
     HPManager _hp = new HPManager();
+    PlayerManager _player = new PlayerManager();
 
     public static Manager Instance { get { init(); return s_instance; } }
     public static PoolManager Pool { get { return Instance._pool; } }
@@ -20,6 +21,7 @@ public class Manager : MonoBehaviour
     public static MapGenerateManager MapGenerate { get { return Instance._mapGenerate; } }
     public static GameSceneManager Scene { get { return Instance._scene; } }
     public static HPManager HP { get { return Instance._hp; } }
+    public static PlayerManager Player { get { return Instance._player; } }
 
 
     void Start()

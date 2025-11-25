@@ -7,5 +7,6 @@ public class ResultButtonHandler : MonoBehaviour
     public void OnClicked()
     {
         Manager.Flow.GotoNextNode();
+        Manager.Flow.CheckResult();
     }
 }
