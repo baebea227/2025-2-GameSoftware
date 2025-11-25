@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: dc7168e8d6215a645bd482b235003d4d
   - enabled: 1
+    path: Assets/Scenes/MapScene.unity
+    guid: 5a8de7b4cff9c5c4b9894637df43f0ca
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
@@ -20,4 +23,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ShopScene.unity
     guid: 3a2f0b23a54ef2c4cb35e4830a40335a
+  - enabled: 1
+    path: Assets/Scenes/GameOverScene.unity
+    guid: 600bcf533f42b264888f56b36580fbc3
+  - enabled: 1
+    path: Assets/Scenes/VictoryScene.unity
+    guid: 76332e9731bec6c49a181d4b59c6e0c0
   m_configObjects: {}

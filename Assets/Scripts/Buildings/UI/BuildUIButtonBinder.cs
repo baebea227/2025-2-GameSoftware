@@ -1,14 +1,15 @@
 using UnityEngine;
 using System;
 using UnityEngine.UI;
+using System.Collections;
 
-public class BuildUIManager : MonoBehaviour
+public class BuildUIButtonBinder : MonoBehaviour
 {
     [Header("UI References")]
     [Tooltip("타워 선택 패널")]
     public GameObject buildMenuPanel; 
 
-    public Action OnBattleStart;
+    public static Action OnBattleStart;
 
     public Button onBattleStartButton;
     public Button rifleTowerButton;
@@ -18,6 +19,8 @@ public class BuildUIManager : MonoBehaviour
     public GameObject rifleTowerPrefab;
     public GameObject flameTowerPrefab;
     public GameObject barbedWirePrefab;
+
+    public GameObject HPBar;
 
     BuildManager buildManager;
     
@@ -30,7 +33,19 @@ public class BuildUIManager : MonoBehaviour
 
         buildManager = BuildManager.Instance;
 
-        ApplyUnlockState();
+        rifleTowerButton.interactable = false;
+        flameTowerButton.interactable = false;
+        barbedWireButton.interactable = false;
+    }
+
+    private void OnEnable()
+    {
+        Train.OnTrainArrived += ApplyUnlockState;
+    }
+
+    private void OnDisable()
+    {
+        Train.OnTrainArrived -= ApplyUnlockState;
     }
 
     private void ApplyUnlockState()
@@ -73,7 +88,8 @@ public class BuildUIManager : MonoBehaviour
     {
         foreach (Transform child in transform)
         {
-            child.gameObject.SetActive(false);
+            if(child != HPBar.transform)
+                child.gameObject.SetActive(false);
         }
     }
 }
