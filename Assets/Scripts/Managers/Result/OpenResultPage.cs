@@ -12,7 +12,7 @@ public class OpenResultPage : MonoBehaviour
         {
             resultRoot.SetActive(false);
         }
-        Manager.Flow.OnBattleEnd += Open;
+        FlowManager.OnBattleEnd += Open;
     }
 
     private void Open()
@@ -32,6 +32,6 @@ public class OpenResultPage : MonoBehaviour
 
     private void OnDisable()
     {
-        Manager.Flow.OnBattleEnd -= Open;
+        FlowManager.OnBattleEnd -= Open;
     }
 }
