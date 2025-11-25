@@ -13,7 +13,7 @@ public class GameSceneManager
     public string RestSceneName = "RestScene";
     public string UpgradeSceneName = "UpgradeScene";
     public string RandomEventSceneName = "RandomEventScene";
-    public string BossSceneName = "BossScene";
+    public string BossSceneName = "VictoryScene";
 
     // 페이드 관련
     private CanvasGroup _fadeCanvasGroup;
@@ -38,6 +38,11 @@ public class GameSceneManager
     {
         if (_isTransitioning) return;
         Manager.Instance.StartCoroutine(LoadSceneRoutine(sceneName));
+    }
+
+    public void LoadGameOverScene()
+    {
+        LoadScene("GameOverScene");
     }
 
     // 현재 씬 다시 로드
