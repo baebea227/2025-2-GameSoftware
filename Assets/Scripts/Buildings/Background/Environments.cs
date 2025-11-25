@@ -6,7 +6,7 @@ public class RandomSpawner : MonoBehaviour
     public Transform[] spawnPoints;
     public float randomRange = 1.0f;
 
-    void Start()
+    void OnEnable()
     {
         SpawnRandomPrefabs();
     }

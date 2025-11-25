@@ -435,6 +435,7 @@ MonoBehaviour:
   rifleTowerPrefab: {fileID: 5647702750460580878, guid: 0e861d23d28c24f4db75c9c16691b147, type: 3}
   flameTowerPrefab: {fileID: 2288916949432080883, guid: 1f794bec537204b40a5452ad2a567ff2, type: 3}
   barbedWirePrefab: {fileID: 647616199942824736, guid: 8f3683bf02b5de94da44f8b88ca4b459, type: 3}
+  HPBar: {fileID: 1128640554}
 --- !u!1001 &168611193
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16750,6 +16751,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4805669641316629694, guid: 5e9928e56f65f07428ce5d8f2180eac7, type: 3}
   m_PrefabInstance: {fileID: 1119122313}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1128640554 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1351031597018691102, guid: da98b007486d61d40bbd0029278d2f93, type: 3}
+  m_PrefabInstance: {fileID: 1683909693}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1132808826 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5155272899129501163, guid: 892431002a5e0d94d95c88c856f175d0, type: 3}
@@ -17999,7 +18005,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1326313017185581234, guid: c1900198c38511242a13f15680cc2908, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4
+      value: -30
       objectReference: {fileID: 0}
     - target: {fileID: 1326313017185581234, guid: c1900198c38511242a13f15680cc2908, type: 3}
       propertyPath: m_LocalPosition.y

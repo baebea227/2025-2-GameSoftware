@@ -13,7 +13,7 @@ public class Train : MonoBehaviour
     [Header("위치 설정")]
     private float startPos = -21f;
     private float stationPos = -4f;
-    private float endPos = 12f;
+    private float endPos = 30f;
 
     private float currentVelocity = 0f; // SmoothDamp용 참조 변수
     private float currentSpeed = 0f;    // 출발용 속도 변수
@@ -23,14 +23,14 @@ public class Train : MonoBehaviour
 
     void OnEnable()
     {
-        //SceneTransition.OnSceneReady += StartArrive;
-        //FlowManager.OnMainSceneEnd += StartDepart;
+        GameSceneManager.OnMainSceneReady += StartArrive;
+        FlowManager.OnMainSceneEnd += StartDepart;
     }
 
     void OnDisable() 
     {
-        //SceneTransition.OnSceneReady -= StartArrive;
-        //FlowManager.OnMainSceneEnd -= StartDepart;
+        GameSceneManager.OnMainSceneReady -= StartArrive;
+        FlowManager.OnMainSceneEnd -= StartDepart;
     }
 
     void StartArrive()
