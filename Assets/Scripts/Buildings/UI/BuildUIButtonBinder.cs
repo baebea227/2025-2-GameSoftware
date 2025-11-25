@@ -19,6 +19,8 @@ public class BuildUIManager : MonoBehaviour
     public GameObject flameTowerPrefab;
     public GameObject barbedWirePrefab;
 
+    public GameObject HPBar;
+
     BuildManager buildManager;
     
     void Start()
@@ -73,7 +75,8 @@ public class BuildUIManager : MonoBehaviour
     {
         foreach (Transform child in transform)
         {
-            child.gameObject.SetActive(false);
+            if(child != HPBar.transform)
+                child.gameObject.SetActive(false);
         }
     }
 }

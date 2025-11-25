@@ -13,7 +13,7 @@ public class Train : MonoBehaviour
     [Header("위치 설정")]
     private float startPos = -21f;
     private float stationPos = -4f;
-    private float endPos = 12f;
+    private float endPos = 30f;
 
     private float currentVelocity = 0f; // SmoothDamp용 참조 변수
     private float currentSpeed = 0f;    // 출발용 속도 변수
@@ -21,29 +21,31 @@ public class Train : MonoBehaviour
     private bool isArriving = false;
     private bool isDeparting = false;
 
-    void Start()
+    void OnEnable()
     {
-        // 시작 위치로 이동
-        transform.position = new Vector3(startPos, -0.5f, 0f);
-        StartCoroutine(TrainSequence()); // 테스트용 *****************************
+        GameSceneManager.OnMainSceneReady += StartArrive;
+        FlowManager.OnMainSceneEnd += StartDepart;
     }
 
-    // 테스트용****************************
-    IEnumerator TrainSequence()
+    void OnDisable() 
     {
-        // --- 1. 진입 (빠른 속도로 들어와서 무겁게 제동) ---
+        GameSceneManager.OnMainSceneReady -= StartArrive;
+        FlowManager.OnMainSceneEnd -= StartDepart;
+    }
+
+    void StartArrive()
+    {
+        transform.position = new Vector3(startPos, -0.5f, 0f);
         isArriving = true;
-        currentVelocity = maxSpeed; // 이미 최고 속도로 달리는 상태로 진입 가정
-        
-        // 도착할 때까지 대기
-        yield return new WaitUntil(() => isArriving == false);
+        isDeparting = false;
+        currentVelocity = maxSpeed;
+    }
 
-        // --- 2. 정차 ---
-        yield return new WaitForSeconds(3f);
-
-        // --- 3. 출발 (무겁게 가속) ---
+    void StartDepart()
+    {
+        isArriving = false;
         isDeparting = true;
-        currentSpeed = 0f; // 정지 상태에서 시작
+        currentSpeed = 0f;
     }
 
     void Update()
