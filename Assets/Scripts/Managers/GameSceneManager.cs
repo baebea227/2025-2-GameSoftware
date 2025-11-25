@@ -23,6 +23,8 @@ public class GameSceneManager
     private bool _pendingFadeIn = false;
     private bool _fadeCreated = false;
 
+    public static Action OnMainSceneReady;
+
     public GameSceneManager()
     {
         // 씬이 바뀔 때마다 자동으로 호출됨
@@ -121,7 +123,17 @@ public class GameSceneManager
         _fadeCanvasGroup.alpha = 1f;   // 까맣게 덮인 상태에서 시작
 
         Manager.Instance.StartCoroutine(FadeInRoutine());
+
+        Manager.Instance.StartCoroutine(InvokeMainReadyDelayed());
     }
+
+    private IEnumerator InvokeMainReadyDelayed()
+    {
+        yield return new WaitForSeconds(1f);
+
+        OnMainSceneReady?.Invoke();
+    }
+
 
     private IEnumerator FadeInRoutine()
     {

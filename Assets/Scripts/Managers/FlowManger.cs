@@ -13,10 +13,10 @@ public class FlowManager
     private NodeType nextNode = NodeType.Store;
 
     // 전투가 끝났을 때 외부(UI, 보상 시스템 등)가 구독할 수 있는 이벤트
-    public event Action OnBattleEnd;
+    public static event Action OnBattleEnd;
 
-    // 추후 구현
-    public event Action OnMainSceneEnd;
+    // 보상 창 확인 이후 발생
+    public static event Action OnMainSceneEnd;
 
     public void SpawnEnemies()
     {
@@ -70,6 +70,11 @@ public class FlowManager
         {
             yield return null;
         }
+    }
+
+    public void CheckResult()
+    {
+        OnMainSceneEnd?.Invoke();
     }
 
     private void TryEndBattle()
