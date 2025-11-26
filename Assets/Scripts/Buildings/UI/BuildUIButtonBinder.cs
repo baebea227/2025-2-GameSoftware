@@ -33,6 +33,7 @@ public class BuildUIButtonBinder : MonoBehaviour
 
         buildManager = BuildManager.Instance;
 
+        onBattleStartButton.interactable = false;
         rifleTowerButton.interactable = false;
         flameTowerButton.interactable = false;
         barbedWireButton.interactable = false;
@@ -50,6 +51,7 @@ public class BuildUIButtonBinder : MonoBehaviour
 
     private void ApplyUnlockState()
     {
+        onBattleStartButton.interactable = true;
         rifleTowerButton.interactable = buildManager.activeRifleTower;
         flameTowerButton.interactable = buildManager.activeFlameTower;
         barbedWireButton.interactable = buildManager.activeBarbedWire;
