@@ -14,20 +14,10 @@ public class PlayerStats : MonoBehaviour
     private int zombieLayer;
     private PlayerController controller;
     public Weapon weapon;
-    private PlayerHPBar hpBar;
 
 
     void Awake()
     {   
-        if (hpBar == null)
-        {
-            hpBar = FindObjectOfType<PlayerHPBar>(true); // 비활성 포함해서 검색
-            if (hpBar == null)
-            {
-                Debug.LogError("[PlayerStats] PlayerHPBar를 씬에서 찾지 못했습니다.");
-            }
-        
-        }
         controller = GetComponent<PlayerController>();
         playerLayer = LayerMask.NameToLayer("Player");
         zombieLayer = LayerMask.NameToLayer("Enemy"); 
@@ -47,8 +37,6 @@ public class PlayerStats : MonoBehaviour
 
         Manager.HP.TakeDamage(damage);
         currentHP = Manager.HP.GetCurrentHP();
-        Debug.Log(Manager.HP.GetPercentage());
-        hpBar.updateHP(Manager.HP.GetPercentage());
 
         if (currentHP <= 0)
         {
@@ -77,7 +65,6 @@ public class PlayerStats : MonoBehaviour
     {
         Manager.HP.Heal(healingAmount);
         currentHP += healingAmount;
-        hpBar.updateHP(Manager.HP.GetPercentage());
     }
 
     /***********************************************
