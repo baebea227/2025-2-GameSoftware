@@ -3,14 +3,14 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Stats/Zombie Stat")]
 public class ZombieStat : ScriptableObject
 {
-    [SerializeField] private int health = 100;
-    public int Health => health;
+    [SerializeField] private float health = 100;
+    public float Health => health;
 
-    [SerializeField] private int speed = 1;
-    public int Speed => speed;
+    [SerializeField] private float speed = 1;
+    public float Speed => speed;
 
-    [SerializeField] private int damage = 10;
-    public int Damage => damage;
+    [SerializeField] private float damage = 10;
+    public float Damage => damage;
 
     // Å½Áö ¹üÀ§
     [SerializeField] private float detectionRange = 5f;

@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class BloodStainFade : MonoBehaviour
 {
-    public float lifeTime = 20f;
-    public float fadeDuration = 3f;
+    public float lifeTime = 0f;
+    public float fadeDuration = 5f;
 
     private SpriteRenderer sr;
     private float timer;
