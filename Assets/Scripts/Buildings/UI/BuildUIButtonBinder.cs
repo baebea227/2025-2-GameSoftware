@@ -8,6 +8,7 @@ public class BuildUIButtonBinder : MonoBehaviour
     [Header("UI References")]
     [Tooltip("타워 선택 패널")]
     public GameObject buildMenuPanel; 
+    public GameObject buildTextPanel;
 
     public static Action OnBattleStart;
 
@@ -55,6 +56,13 @@ public class BuildUIButtonBinder : MonoBehaviour
         rifleTowerButton.interactable = buildManager.activeRifleTower;
         flameTowerButton.interactable = buildManager.activeFlameTower;
         barbedWireButton.interactable = buildManager.activeBarbedWire;
+
+        ShowBuildText();
+    }
+
+    public void ShowBuildText()
+    {
+        buildTextPanel.SetActive(true);
     }
 
     public void OnBattleStartButtonClicked()
@@ -66,16 +74,19 @@ public class BuildUIButtonBinder : MonoBehaviour
     public void OnRifleTowerButtonClicked()
     {
         buildManager.EnterBuildMode(rifleTowerPrefab);
+        buildTextPanel.SetActive(false);
     }
 
     public void OnFlameTowerButtonClicked()
     {
         buildManager.EnterBuildMode(flameTowerPrefab);
+        buildTextPanel.SetActive(false);
     }
 
     public void OnBarbedWireButtonClicked()
     {
         buildManager.EnterBuildMode(barbedWirePrefab);
+        buildTextPanel.SetActive(false);
     }
 
     public void ShowBuildMenu()
