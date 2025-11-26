@@ -7,11 +7,14 @@ using UnityEngine.UI;
 public class PlayerHPBar : MonoBehaviour
 {  
     private float percent = 1f;
-
-    public void updateHP(float newPercent)
+    public void Start()
     {
-        gameObject.GetComponent<Image>().fillAmount = newPercent;
-        percent = newPercent;
-        Debug.Log("HP bar percent:"+ percent);
+        percent = Manager.HP.GetPercentage();
+    }
+
+    public void Update()
+    {
+        percent = Manager.HP.GetPercentage();
+        gameObject.GetComponent<Image>().fillAmount = percent;
     }
 }

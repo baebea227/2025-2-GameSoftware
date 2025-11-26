@@ -4,6 +4,7 @@ public class UpgradeManager : MonoBehaviour
 {
     public static UpgradeManager Instance;
 
+    [Header("Data References")]
     public RifleTowerData rifleTowerData;
     public FlameTowerData flameTowerData;
     public BarbedWireData barbedWireData;
@@ -20,30 +21,77 @@ public class UpgradeManager : MonoBehaviour
 
     public void ApplyUpgrade(UpgradeDefinition data)
     {
-        switch (data.type)
+        // 타겟(타워/장애물 종류)에 따라 전용 처리 함수로 분기
+        switch (data.target)
         {
-            case UpgradeType.PlayerDamage:
-                Debug.Log($"[UpgradeManager] 플레이어 데미지 {data.valueIncrease} 만큼 증가");
+            case UpgradeTarget.RifleTower:
+                ApplyToRifleTower(data);
                 break;
 
-            case UpgradeType.PlayerAttackSpeed:
-                Debug.Log($"[UpgradeManager] 플레이어 공격 속도 {data.valueIncrease} 만큼 증가");
+            case UpgradeTarget.FlameTower:
+                ApplyToFlameTower(data);
                 break;
 
-            case UpgradeType.PlayerMoveSpeed:
-                Debug.Log($"[UpgradeManager] 플레이어 이동 속도 {data.valueIncrease} 만큼 증가");
+            case UpgradeTarget.BarbedWire:
+                ApplyToBarbedWire(data);
                 break;
+        }
 
-            case UpgradeType.TowerDamage:
-                rifleTowerData.damage += (int)data.valueIncrease;
+        Debug.Log($"[UpgradeManager] {data.target} >> {data.stat} 강화 완료! ({data.valueIncrease})");
+    }
+
+    // 1. 라이플 타워 전용 처리
+    private void ApplyToRifleTower(UpgradeDefinition data)
+    {
+        switch (data.stat)
+        {
+            case UpgradeStat.Damage:
+                rifleTowerData.damage *= (int)data.valueIncrease;
                 break;
-
-            case UpgradeType.TowerRange:
-                rifleTowerData.range += data.valueIncrease;
+            case UpgradeStat.AttackSpeed:
+                rifleTowerData.fireRate *= data.valueIncrease;
                 break;
+            case UpgradeStat.Range:
+                rifleTowerData.range *= data.valueIncrease;
+                break;
+            case UpgradeStat.BuildCost:
+                rifleTowerData.buildCost = Mathf.Max(0, rifleTowerData.buildCost - (int)data.valueIncrease);
+                break;
+        }
+    }
 
-            case UpgradeType.TowerAttackSpeed:
-                rifleTowerData.fireRate += data.valueIncrease;
+    // 2. 화염 타워 전용 처리
+    private void ApplyToFlameTower(UpgradeDefinition data)
+    {
+        switch (data.stat)
+        {
+            case UpgradeStat.Damage:
+                flameTowerData.damage *= (int)data.valueIncrease;
+                break;
+            case UpgradeStat.AttackSpeed:
+                flameTowerData.fireRate *= data.valueIncrease;
+                break;
+            case UpgradeStat.Range:
+                flameTowerData.range *= data.valueIncrease;
+                break;
+            case UpgradeStat.BuildCost:
+                flameTowerData.buildCost = Mathf.Max(0, flameTowerData.buildCost - (int)data.valueIncrease);
+                break;
+        }
+    }
+
+    // 3. 철조망 전용 처리
+    private void ApplyToBarbedWire(UpgradeDefinition data)
+    {
+        switch (data.stat)
+        {
+            case UpgradeStat.BuildCost:
+                barbedWireData.buildCost = Mathf.Max(0, barbedWireData.buildCost - (int)data.valueIncrease);
+                break;
+            
+            // 철조망은 사거리나 공속 개념이 없으므로 해당 케이스 생략 (또는 경고 로그)
+            default:
+                Debug.LogWarning($"[UpgradeManager] 철조망에는 {data.stat} 스탯이 없습니다.");
                 break;
         }
     }

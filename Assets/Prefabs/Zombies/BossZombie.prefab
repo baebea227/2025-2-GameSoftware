@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1208075155657809658}
-  - component: {fileID: 3053447664768933172}
+  - component: {fileID: 6547917646486066639}
   - component: {fileID: -7144091419798181073}
   - component: {fileID: 1338709233789692325}
   - component: {fileID: 8281515308251608360}
@@ -38,7 +38,7 @@ Transform:
   - {fileID: 2366323972434057075}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3053447664768933172
+--- !u!114 &6547917646486066639
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -51,7 +51,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   zombieStat: {fileID: 11400000, guid: a0793ba5d7e9e4d46b8dc08a06f3244d, type: 2}
-  BloodFX: {fileID: 0}
+  isBoss: 1
+  BloodFX: {fileID: 3105391117782150095, guid: d915ab4553f7ada4fb5461871c4fa706, type: 3}
   deathBloodDecalPrefab: {fileID: 0}
 --- !u!50 &-7144091419798181073
 Rigidbody2D:
@@ -65,7 +66,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 100
   m_LinearDrag: 0
   m_AngularDrag: 0.05
   m_GravityScale: 0
@@ -112,8 +113,8 @@ CapsuleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.5, y: 1}
+  m_Offset: {x: 0, y: 0.8}
+  m_Size: {x: 1, y: 1.5}
   m_Direction: 0
 --- !u!114 &8281515308251608360
 MonoBehaviour:
@@ -226,7 +227,7 @@ Transform:
   m_GameObject: {fileID: 4146507970485016410}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.45, y: -0.12, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -242,7 +243,7 @@ Animator:
   m_GameObject: {fileID: 4146507970485016410}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: cf3fd2b3cabcb45429ecc0c1873b0875, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -294,14 +295,14 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -586814998, guid: ccdbb4bc148812d46b040f0ea6f90d24, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.8125, y: 0.75}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
