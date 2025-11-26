@@ -97,3 +97,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e69c58f602ebf104e958b90c49798f59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  lifeTime: 3
+  fadeDuration: 3
