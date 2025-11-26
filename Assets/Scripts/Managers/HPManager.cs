@@ -13,6 +13,10 @@ public class HPManager
 
     public static Action OnPlayerDie;
 
+    public HPManager() {
+        FlowManager.OnStartNewGame += StartAgain;
+    }
+
     public void StartAgain()
     {
         maxHP = HPStat;
