@@ -20,7 +20,7 @@ public class BuildManager : MonoBehaviour
     private Camera mainCamera;
 
     public bool activeRifleTower = true;
-    public bool activeFlameTower = true;
+    public bool activeFlameTower = false;
     public bool activeBarbedWire = true;
 
     public class BuiltTowerInfo

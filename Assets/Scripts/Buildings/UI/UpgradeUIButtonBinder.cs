@@ -18,5 +18,6 @@ public class UpgradeButton : MonoBehaviour
     void OnClick()
     {
         UpgradeManager.Instance.ApplyUpgrade(data);
+        button.interactable = false;
     }
 }
