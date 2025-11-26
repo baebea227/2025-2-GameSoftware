@@ -1,13 +1,14 @@
 using UnityEngine;
 using System;
 using UnityEngine.UI;
-using System.Collections;
+using TMPro;
 
 public class BuildUIButtonBinder : MonoBehaviour
 {
     [Header("UI References")]
     [Tooltip("타워 선택 패널")]
     public GameObject buildMenuPanel; 
+    public GameObject buildTextPanel;
 
     public static Action OnBattleStart;
 
@@ -19,6 +20,10 @@ public class BuildUIButtonBinder : MonoBehaviour
     public GameObject rifleTowerPrefab;
     public GameObject flameTowerPrefab;
     public GameObject barbedWirePrefab;
+
+    public TextMeshProUGUI rifleTowerText;
+    public TextMeshProUGUI flameTowerText;
+    public TextMeshProUGUI barbedWireText;
 
     public GameObject HPBar;
 
@@ -33,9 +38,14 @@ public class BuildUIButtonBinder : MonoBehaviour
 
         buildManager = BuildManager.Instance;
 
+        onBattleStartButton.interactable = false;
         rifleTowerButton.interactable = false;
         flameTowerButton.interactable = false;
         barbedWireButton.interactable = false;
+
+        rifleTowerText.text = $"{rifleTowerPrefab.GetComponent<Building>().BuildCost}";
+        flameTowerText.text = $"{flameTowerPrefab.GetComponent<Building>().BuildCost}";
+        barbedWireText.text = $"{barbedWirePrefab.GetComponent<Obstacle>().BuildCost}";
     }
 
     private void OnEnable()
@@ -50,9 +60,17 @@ public class BuildUIButtonBinder : MonoBehaviour
 
     private void ApplyUnlockState()
     {
+        onBattleStartButton.interactable = true;
         rifleTowerButton.interactable = buildManager.activeRifleTower;
         flameTowerButton.interactable = buildManager.activeFlameTower;
         barbedWireButton.interactable = buildManager.activeBarbedWire;
+
+        ShowBuildText();
+    }
+
+    public void ShowBuildText()
+    {
+        buildTextPanel.SetActive(true);
     }
 
     public void OnBattleStartButtonClicked()
@@ -64,16 +82,19 @@ public class BuildUIButtonBinder : MonoBehaviour
     public void OnRifleTowerButtonClicked()
     {
         buildManager.EnterBuildMode(rifleTowerPrefab);
+        buildTextPanel.SetActive(false);
     }
 
     public void OnFlameTowerButtonClicked()
     {
         buildManager.EnterBuildMode(flameTowerPrefab);
+        buildTextPanel.SetActive(false);
     }
 
     public void OnBarbedWireButtonClicked()
     {
         buildManager.EnterBuildMode(barbedWirePrefab);
+        buildTextPanel.SetActive(false);
     }
 
     public void ShowBuildMenu()

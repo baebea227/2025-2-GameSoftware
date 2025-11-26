@@ -4,14 +4,10 @@ using System.Collections;
 
 public class Train : MonoBehaviour
 {
-    public float maxSpeed = 15f;      // 최고 속도
-
-    public static Action OnTrainArrived;
-    public static Action OnTrainDeparted;
+    private float maxSpeed = 10f;      // 최고 속도
     
-    [Range(0.1f, 5f)]
-    public float brakingWeight = 1.5f; // 멈출 때 무게감 (높을수록 밀리듯이 천천히 멈춤)
-    public float acceleration = 2f;   // 출발 가속력 (낮을수록 무겁게 출발)
+    private float brakingWeight = 1.5f; // 멈출 때 무게감 (높을수록 밀리듯이 천천히 멈춤)
+    private float acceleration = 5f;   // 출발 가속력 (낮을수록 무겁게 출발)
 
     private float startPos = -21f;
     private float stationPos = -4f;
@@ -22,6 +18,9 @@ public class Train : MonoBehaviour
     
     private bool isArriving = false;
     private bool isDeparting = false;
+    
+    public static Action OnTrainArrived;
+    public static Action OnTrainDeparted;
 
     void OnEnable()
     {

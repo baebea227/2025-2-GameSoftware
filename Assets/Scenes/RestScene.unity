@@ -760,7 +760,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1326313017185581234, guid: c1900198c38511242a13f15680cc2908, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.5
+      value: -30
       objectReference: {fileID: 0}
     - target: {fileID: 1326313017185581234, guid: c1900198c38511242a13f15680cc2908, type: 3}
       propertyPath: m_LocalPosition.y
@@ -851,9 +851,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f759a5930eadbfc4daa65fbc1dcd5599, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxSpeed: 15
-  brakingWeight: 1.5
-  acceleration: 2
 --- !u!61 &503592645
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -910,10 +907,6 @@ PrefabInstance:
     - target: {fileID: 1093424069436320811, guid: 0a4e112109aa38c42bdff6aa99178c37, type: 3}
       propertyPath: m_Name
       value: UIMiniMapRoot
-      objectReference: {fileID: 0}
-    - target: {fileID: 7442322440670298754, guid: 0a4e112109aa38c42bdff6aa99178c37, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7541465595545343351, guid: 0a4e112109aa38c42bdff6aa99178c37, type: 3}
       propertyPath: m_Pivot.x
@@ -2076,7 +2069,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -222959329
-  m_SortingLayer: -3
+  m_SortingLayer: -7
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -9519,7 +9512,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -222959329
-  m_SortingLayer: -3
+  m_SortingLayer: -7
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}

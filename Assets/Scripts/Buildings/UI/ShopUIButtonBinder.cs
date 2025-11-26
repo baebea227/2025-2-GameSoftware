@@ -21,6 +21,13 @@ public class ShopUIButtonBinder : MonoBehaviour
             buildManager = BuildManager.Instance;
             moneyManager = MoneyManager.Instance;
         }
+
+        if(buildManager.activeRifleTower)
+            rifleTowerBtn.interactable = false;
+        if(buildManager.activeFlameTower)
+            flameTowerBtn.interactable = false;
+        if(buildManager.activeBarbedWire)
+            barbedWireBtn.interactable = false;
     }
 
     void OnClickRifleTower()
@@ -31,6 +38,7 @@ public class ShopUIButtonBinder : MonoBehaviour
         {
             moneyManager.SpendMoney(100);
             buildManager.activeRifleTower = true;
+            rifleTowerBtn.interactable = false;
         }
     }
 
@@ -42,6 +50,7 @@ public class ShopUIButtonBinder : MonoBehaviour
         {
             moneyManager.SpendMoney(200);
             buildManager.activeFlameTower = true;
+            flameTowerBtn.interactable = false;
         }
     }
 
@@ -53,6 +62,7 @@ public class ShopUIButtonBinder : MonoBehaviour
         {
             moneyManager.SpendMoney(150);
             buildManager.activeBarbedWire = true;
+            barbedWireBtn.interactable = false;
         }
     }
 }

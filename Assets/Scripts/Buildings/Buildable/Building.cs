@@ -6,7 +6,6 @@ public abstract class Building : MonoBehaviour
 
     public string Name => data.buildingName;
     public int BuildCost => data.buildCost;
-    public Vector2 pivotOffset => data.pivotOffset;
 
     protected SpriteRenderer spriteRenderer;
 

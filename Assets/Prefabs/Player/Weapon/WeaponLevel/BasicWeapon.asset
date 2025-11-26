@@ -16,4 +16,4 @@ MonoBehaviour:
   radius: 0.7
   bullet_speed: 10
   fireInterval: 0.5
-  damage: 10
+  damage: 50

@@ -73,7 +73,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -222959329
-  m_SortingLayer: -3
+  m_SortingLayer: -6
   m_SortingOrder: 3
   m_Sprite: {fileID: 21300000, guid: 62c24b8ecadfe9f4cbd947f31c966768, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -144,7 +144,7 @@ GameObject:
   - component: {fileID: 3945263931542105426}
   m_Layer: 11
   m_Name: Train
-  m_TagString: Untagged
+  m_TagString: Train
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -178,9 +178,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f759a5930eadbfc4daa65fbc1dcd5599, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxSpeed: 10
-  brakingWeight: 1.5
-  acceleration: 5
 --- !u!60 &3945263931542105426
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -225,14 +222,17 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -2.356529, y: 2.7827778}
-      - {x: 10.38833, y: 2.8247235}
-      - {x: 10.340845, y: 4.044738}
-      - {x: -5.617786, y: 3.9368222}
-      - {x: -5.5870075, y: -3.0763025}
-      - {x: 10.71437, y: -3.0479214}
-      - {x: 10.650401, y: -0.7708778}
-      - {x: -2.2838364, y: -0.8964408}
+    - - {x: -2.0511556, y: 1.027656}
+      - {x: -2.1119354, y: 2.8643088}
+      - {x: 11.600964, y: 2.7611597}
+      - {x: 11.662382, y: 1.7717696}
+      - {x: 12.535315, y: 1.7648201}
+      - {x: 12.542185, y: 4.071915}
+      - {x: -4.313288, y: 4.018353}
+      - {x: -4.255334, y: -3.021948}
+      - {x: 12.3721695, y: -2.9935675}
+      - {x: 12.416907, y: -0.7708778}
+      - {x: -2.0392427, y: -0.84208685}
   m_UseDelaunayMesh: 0
 --- !u!1 &6132478921618159343
 GameObject:
@@ -245,7 +245,7 @@ GameObject:
   - component: {fileID: 5886716532394390739}
   - component: {fileID: 4348683237703549111}
   - component: {fileID: 2350080005910363100}
-  m_Layer: 8
+  m_Layer: 12
   m_Name: TrainHead
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -306,7 +306,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -176121821
-  m_SortingLayer: 4
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: a82cd77ad2545024a942d48f1c580af7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -374,7 +374,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2917971177191131504}
   - component: {fileID: 8868294323720426411}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: TrainFlatWheel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -435,7 +435,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -222959329
-  m_SortingLayer: -3
+  m_SortingLayer: -6
   m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 220c0a25499cb5d44b1bbf7df3fdf325, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
