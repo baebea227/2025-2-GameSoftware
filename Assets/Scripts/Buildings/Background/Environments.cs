@@ -51,7 +51,7 @@ public class RandomSpawner : MonoBehaviour
             if (IsValidPosition(pos, minDistance))
             {
                 Quaternion rot = rotatePrefab
-                    ? Quaternion.Euler(0, 0, Random.Range(-45f, 45f))
+                    ? Quaternion.Euler(0, 0, Random.Range(-30f, 30f))
                     : Quaternion.identity;
 
                 GameObject obj = Instantiate(prefab, pos, rot);

@@ -6,18 +6,22 @@ public class AutoOpenMap : MonoBehaviour
 {
     [SerializeField]
     private GameObject minimap;
-    private void Start()
+
+    private void OnEnable()
     {
-        StartCoroutine(WaitAndOpen());
+        Train.OnTrainArrived += OpenMap;
     }
 
-    private IEnumerator WaitAndOpen()
+    private void OnDisable()
     {
-        yield return new WaitForSeconds(3f);
+        Train.OnTrainArrived -= OpenMap;
+    }
+
+    private void OpenMap()
+    {
         if (minimap != null)
         {
             minimap.SetActive(true);
         }
-        yield break;
     }
 }

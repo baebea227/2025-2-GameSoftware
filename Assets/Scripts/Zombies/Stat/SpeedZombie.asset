@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SpeedZombie
   m_EditorClassIdentifier: 
   health: 80
-  speed: 3
+  speed: 5
   damage: 10
   detectionRange: 5
   attackRange: 1
