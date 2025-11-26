@@ -10,6 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1819002003026404739}
   - component: {fileID: 7048771961482658319}
+  - component: {fileID: 1530544342853140079}
+  - component: {fileID: 3905696475926060946}
+  - component: {fileID: 8219521921954163276}
   m_Layer: 0
   m_Name: A_
   m_TagString: Untagged
@@ -46,7 +49,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   version: 1
   data:
-    dataString: UEsDBBQAAAgIAABIIew31uONXAIAABcFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQF1VMly4jAQ/RVK5yEFJIZkbjNAyBySUCFTufgipDZWIUsuLWEr/n3Uso0dpnKief26+/Uin4hQtgTmtFkYwZ81B/KzR9AmP3qt8wn2dKPVShyh4XwI7nIk0ch5o07ogA8xzOoCnBHsl9pIJA8C6JXItCnmfANTbZ0NcEalheAy2mG0CtCpR/bhp/+AIYdgjSZoHYP1MOidg8lAOTAttSE2tIrlFZO0KIGj5JY8atjD0U0SiSq0U3MGNwnm11IKW6sh7lDGbldlDgawXS5oaC4qwF5zEJvcYepu7GuWWXC1KkMPM2HCjKqk5LeuBldQu62kfVLpscwoGUdRVdLn//z9YXRnRhdPTd3hAGu4XLDtGz0wal1nsl149lW4Vzsqt3Qt4SMH9aIXRnvFg9MZj6HewmjW/r20Ns2BbVu8ktqATV1ffr8gbOIc299PpSjWcfJ3FbCSOs47rh9M2M2foDgeh611BxRl/LXwTjfdK6odj8JYF1w1XaG+tfYGqWQeh4bteDfVRoHpZihBUekOy5DHXS/xyvd91CPFB1NXr33NO7gKiXDLHwyuXEu9u6zL5nr3DDZ/9U4KBe0C0PESBjXVSlU31m2pCVt5k1HWCdt4wb8eF2GTSTIcj+8njGZ3k9ukzyjcJUN2DzAes1uekHh9QoU+qVxWQuvxhLWpNrkKl9Z8R3oLQ8t479zQ3UIcC21bplCZXjEDoF6rDBfhYEKR8DD5nIswoBU4J1RcODmlRGq2BZ5eEqWx0/neGZq2WVJSik/tEEnJNH44UoLw5ZqXBj4F7LB4k+xMzv8AUEsDBBQAAAgIAABIIewcgTEbbQAAAHgAAAAJACQAbWV0YS5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0Bq1YqSy0qzszPU7JSMNEz0jM011FQSi9KLMgoBooYgjilmSkgdrRSsrm5qaGZmYV5cmKaibmxqW5yYqqJqWGyRWqqmVmycYqpUixQfUllQapfYm4qRE9AYklGWmZeSmZeup57UWaKO8hopdhaAFBLAQItABQAAAgIAABIIew31uONXAIAABcFAAALACQAAAAAAAAAAAAAAAAAAABncmFwaDAuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLAQItABQAAAgIAABIIewcgTEbbQAAAHgAAAAJACQAAAAAAAAAAAAAAKkCAABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFQSwUGAAAAAAIAAgC4AAAAYQMAAAAA
+    dataString: UEsDBBQAAAgIAABIIezwyVnUZgIAACQFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQF1VE1z2jAQ/SuMzk1GhjSE3lqHkB6SMKGdXHwR0hprkCWPJAdIhv/elfxZZnJCvH27+/Zp5U8itauAe2NXVoonI4D8mJBwJt8mQ/ARjmxn9EZ+QMd5k8IXgcQi55V5aRBPQpozJXgr+U+9U4FMEay1zI0tl2IHqXHeIZwz5QBD1viQrRH6nJAj/lwtQsoJT9N5OH3gaUEnZzxy0B7sQO2IHY1eU0oX8+l8Pr+NCbXmipUViKB+yJt2ick00jTO1TLodZiCG6Wka2URf6ri2CmrXI1DIUFIhmNGLcn1dwQKkLvCtyb06S957sC3Ci073UuLfjV1yS/TmFgyt2+0vTNVh043dNHob6o+fU3IrSkf+9Y0tPGF5PtXduLM+ZHRY/h+pD66dGBqz7YK3grQz2ZlTa0FBr2tQ2rtYHo//O2nSwvg+wFvxF6AdfX1dV0lk/M5GnBMlSy30f6bBtgoE02PywAWL+g3Co6r4toSiAYVfx38YbvxTrWBB2mdx1A7pQ7ytqa2gUqW0bMwTe1TYzVEuBVdgWbKn9ZYxl/e4kVs1PYi8sDC62mbt7HuUVykRHjgU3oRWptDf1muMIcncMVL7ZXUMIgOgWf0KTVaN0s29qRL29Q2Z3yUtqul+H+5iFjklN/NbuF2JihNplfJli5u+GIGCeTA53ck7p7UOCdT60Zoaw/emh6Ka9yz7qMyWVlWxYUXlh1W8qM0I8ulzs2GWwD90lTohYPFJvg4xVJINGgD3ksd75t8ZkQZvgeR9YWyOOny6C3LhioZqeS78QHJSBq/IhkJcL/LawvvEg6heVfsTM7/AFBLAwQUAAAICAAASCHsB94uFm0AAAB4AAAACQAkAG1ldGEuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAatWKkstKs7Mz1OyUjDRM9IzNNdRUEovSizIKAaKGII4pZkpIHa0UoplmkGyhbFZqplxioGBoZGuYZKBpUmypXGqYWpaarK5hVIsUH1JZUGqX2JuKkRPQGJJRlpmXkpmXrqee1FmijvIaKXYWgBQSwECLQAUAAAICAAASCHs8MlZ1GYCAAAkBQAACwAkAAAAAAAAAAAAAAAAAAAAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFQSwECLQAUAAAICAAASCHsB94uFm0AAAB4AAAACQAkAAAAAAAAAAAAAACzAgAAbWV0YS5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0BUEsFBgAAAAACAAIAuAAAAGsDAAAAAA==
     upgradeData: 
     file_cachedStartup: {fileID: 0}
     data_cachedStartup: 
@@ -75,10 +78,10 @@ MonoBehaviour:
     _AreaColors:
     - {r: 0, g: 0, b: 0, a: 0}
   tagNames: []
-  heuristic: 2
+  heuristic: 1
   heuristicScale: 1
   threadCount: 1
-  maxFrameTime: 1
+  maxFrameTime: 10
   batchGraphUpdates: 0
   graphUpdateBatchingInterval: 0.2
   euclideanEmbedding:
@@ -86,4 +89,66 @@ MonoBehaviour:
     seed: 0
     pivotPointRoot: {fileID: 0}
     spreadOutCount: 1
-  showGraphs: 1
+  showGraphs: 0
+--- !u!114 &1530544342853140079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 718499405673968630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa9569dc56a58384c8f692d52ab89e65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &3905696475926060946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 718499405673968630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 373b52eb9bf8c40f785bb6947a1aee66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 1
+  drawGizmos: 1
+  detailedGizmos: 0
+  startEndModifier:
+    addPoints: 0
+    exactStartPoint: 3
+    exactEndPoint: 3
+    useRaycasting: 0
+    mask:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    useGraphRaycasting: 0
+  traversableTags: -1
+  tagPenalties: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  graphMask:
+    value: -1
+--- !u!114 &8219521921954163276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 718499405673968630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a34d769a1e4ac7b0b30e433aa443c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 1
+  smoothType: 0
+  subdivisions: 2
+  iterations: 7
+  strength: 0.4
+  uniformLength: 1
+  maxSegmentLength: 0.7
+  bezierTangentLength: 0.4
+  offset: 0.2
+  factor: 0.1
