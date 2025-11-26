@@ -911,10 +911,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: UIMiniMapRoot
       objectReference: {fileID: 0}
-    - target: {fileID: 7442322440670298754, guid: 0a4e112109aa38c42bdff6aa99178c37, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7541465595545343351, guid: 0a4e112109aa38c42bdff6aa99178c37, type: 3}
       propertyPath: m_Pivot.x
       value: 0
