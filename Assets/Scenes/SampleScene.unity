@@ -17288,6 +17288,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac310f0b566c54b4e9b723a9ad0dc5b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  moneyPanelPrefab: {fileID: 3607090599871345390, guid: 8c157ed0b6e1c7445b7775f9bcd71418, type: 3}
 --- !u!114 &1599062519
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17698,7 +17699,7 @@ GameObject:
   - component: {fileID: 1937223192}
   - component: {fileID: 1937223191}
   m_Layer: 5
-  m_Name: Panel
+  m_Name: BuilTextPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
