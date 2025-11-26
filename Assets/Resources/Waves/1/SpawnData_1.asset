@@ -21,7 +21,3 @@ MonoBehaviour:
     enemyCount: 2
     totalSpawnTime: 5
     latency: 3
-  - enemyPrefab: {fileID: 6252638961363343122, guid: 37e607ecc96626849a7c1b0bce663aa6, type: 3}
-    enemyCount: 2
-    totalSpawnTime: 5
-    latency: 3

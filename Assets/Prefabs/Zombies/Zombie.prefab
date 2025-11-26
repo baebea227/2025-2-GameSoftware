@@ -157,6 +157,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   zombieStat: {fileID: 11400000, guid: dfa44b7d0564149428c2fe3e2326640d, type: 2}
+  isBoss: 0
   BloodFX: {fileID: 3105391117782150095, guid: d915ab4553f7ada4fb5461871c4fa706, type: 3}
   deathBloodDecalPrefab: {fileID: 1343785283519169456, guid: e12fa0d154c41734cacbb20c484f2a03, type: 3}
 --- !u!50 &3390044067251288082
@@ -289,7 +290,7 @@ MonoBehaviour:
   endReachedDistance: 0.2
   alwaysDrawGizmos: 0
   slowWhenNotFacingTarget: 1
-  whenCloseToDestination: 0
+  whenCloseToDestination: 1
   constrainInsideGraph: 0
 --- !u!114 &5956257643471817579
 MonoBehaviour:
