@@ -444,8 +444,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1180667396}
-        m_TargetAssemblyTypeName: GameStartHandler, Assembly-CSharp
-        m_MethodName: StartGame
+        m_TargetAssemblyTypeName: GameEndHandler, Assembly-CSharp
+        m_MethodName: EndGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -502,7 +502,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1180667391}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0ec676f0bf37aa4081383d48c6f649c, type: 3}
+  m_Script: {fileID: 11500000, guid: 272d29750cbbfcc478fcebdaacf274a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1596006369
