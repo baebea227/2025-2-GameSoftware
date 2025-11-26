@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
+using System.Collections.Generic;
 
 public class BuildManager : MonoBehaviour
 {
@@ -19,14 +20,47 @@ public class BuildManager : MonoBehaviour
     private Camera mainCamera;
 
     public bool activeRifleTower = true;
-    public bool activeFlameTower = true;
+    public bool activeFlameTower = false;
     public bool activeBarbedWire = true;
+
+    public class BuiltTowerInfo
+    {
+        public GameObject towerPrefab;
+        public Vector3 posOnTrain;
+    }
+
+    private List<BuiltTowerInfo> builtTowers = new List<BuiltTowerInfo>();
 
     private void Awake()
     {
         if (Instance == null) { Instance = this; DontDestroyOnLoad(gameObject); }
         else { Destroy(gameObject); }
         mainCamera = Camera.main;
+    }
+
+    void OnEnable()
+    {
+        GameSceneManager.OnMainSceneReady += RebuildTowers;
+    }
+
+    void OnDisable() 
+    {
+        GameSceneManager.OnMainSceneReady -= RebuildTowers;
+    }
+
+    void RebuildTowers()
+    {
+        GameObject trainObj = GameObject.FindWithTag("Train");
+
+        if(trainObj == null) return;
+
+        foreach(var info in builtTowers)
+        {
+            GameObject newTower = Instantiate(info.towerPrefab);
+            newTower.transform.SetParent(trainObj.transform);
+
+            newTower.transform.localPosition = info.posOnTrain;
+        }
     }
 
     private void Update()
@@ -153,11 +187,26 @@ public class BuildManager : MonoBehaviour
     {
         int buildCost = 0;
         if (buildingPrefab.TryGetComponent<Building>(out var b))
+        {
             buildCost = b.BuildCost;
+            MoneyManager.Instance.SpendMoney(buildCost);
+            GameObject newObject = Instantiate(buildingPrefab, previewObject.transform.position, Quaternion.identity);
+
+            // 기차 위에 유지
+            newObject.transform.SetParent(GameObject.FindWithTag("Train").transform);
+            BuiltTowerInfo info = new BuiltTowerInfo();
+            info.towerPrefab = buildingPrefab;
+            info.posOnTrain = newObject.transform.localPosition;
+
+            builtTowers.Add(info);
+        }
         else if (buildingPrefab.TryGetComponent<Obstacle>(out var o))
+        {
             buildCost = o.BuildCost;
-        MoneyManager.Instance.SpendMoney(buildCost);
-        Instantiate(buildingPrefab, previewObject.transform.position, Quaternion.identity);
+            MoneyManager.Instance.SpendMoney(buildCost);
+            GameObject newObject = Instantiate(buildingPrefab, previewObject.transform.position, Quaternion.identity);
+        }       
+
         ExitBuildMode();
     }
 
