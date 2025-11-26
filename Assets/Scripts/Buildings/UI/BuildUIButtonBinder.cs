@@ -1,7 +1,7 @@
 using UnityEngine;
 using System;
 using UnityEngine.UI;
-using System.Collections;
+using TMPro;
 
 public class BuildUIButtonBinder : MonoBehaviour
 {
@@ -21,6 +21,10 @@ public class BuildUIButtonBinder : MonoBehaviour
     public GameObject flameTowerPrefab;
     public GameObject barbedWirePrefab;
 
+    public TextMeshProUGUI rifleTowerText;
+    public TextMeshProUGUI flameTowerText;
+    public TextMeshProUGUI barbedWireText;
+
     public GameObject HPBar;
 
     BuildManager buildManager;
@@ -38,6 +42,10 @@ public class BuildUIButtonBinder : MonoBehaviour
         rifleTowerButton.interactable = false;
         flameTowerButton.interactable = false;
         barbedWireButton.interactable = false;
+
+        rifleTowerText.text = $"{rifleTowerPrefab.GetComponent<Building>().BuildCost}";
+        flameTowerText.text = $"{flameTowerPrefab.GetComponent<Building>().BuildCost}";
+        barbedWireText.text = $"{barbedWirePrefab.GetComponent<Obstacle>().BuildCost}";
     }
 
     private void OnEnable()
