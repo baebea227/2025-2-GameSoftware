@@ -60,6 +60,11 @@ public class MapGenerateManager
     //         공개 API
     // ------------------------
 
+    public MapGenerateManager()
+    {
+        FlowManager.OnStartNewGame += StartNewRun;
+    }
+
     /// <summary>
     /// 새로운 런 시작 → 랜덤 맵 생성
     /// </summary>
