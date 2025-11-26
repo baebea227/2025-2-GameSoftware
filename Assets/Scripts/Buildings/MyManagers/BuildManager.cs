@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class BuildManager : MonoBehaviour
 {
@@ -41,11 +42,18 @@ public class BuildManager : MonoBehaviour
     void OnEnable()
     {
         GameSceneManager.OnMainSceneReady += RebuildTowers;
+        FlowManager.OnStartNewGame += ResetTowers;
     }
 
     void OnDisable() 
     {
         GameSceneManager.OnMainSceneReady -= RebuildTowers;
+        FlowManager.OnStartNewGame -= ResetTowers;
+    }
+
+    private void ResetTowers()
+    {
+        builtTowers.Clear();
     }
 
     void RebuildTowers()

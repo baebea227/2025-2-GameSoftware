@@ -22,6 +22,22 @@ public class MoneyManager : MonoBehaviour
         }
     }
 
+    public void OnEnable()
+    {
+        FlowManager.OnStartNewGame += ResetMoney;
+    }
+
+    public void OnDisable()
+    {
+        FlowManager.OnStartNewGame -= ResetMoney;
+    }
+
+    private void ResetMoney()
+    {
+        Money = 500;
+        OnMoneyChanged?.Invoke();
+    }
+
     public void AddMoney(int amount)
     {
         Money += amount;
