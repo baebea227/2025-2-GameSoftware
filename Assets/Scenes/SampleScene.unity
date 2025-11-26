@@ -454,6 +454,9 @@ MonoBehaviour:
   rifleTowerPrefab: {fileID: 5647702750460580878, guid: 0e861d23d28c24f4db75c9c16691b147, type: 3}
   flameTowerPrefab: {fileID: 2288916949432080883, guid: 1f794bec537204b40a5452ad2a567ff2, type: 3}
   barbedWirePrefab: {fileID: 647616199942824736, guid: 8f3683bf02b5de94da44f8b88ca4b459, type: 3}
+  rifleTowerText: {fileID: 259313532}
+  flameTowerText: {fileID: 1638275242}
+  barbedWireText: {fileID: 1455713795}
   HPBar: {fileID: 1128640554}
 --- !u!1001 &168611193
 PrefabInstance:
@@ -925,7 +928,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 50
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b4296a9a662696b4597fa3180eaa3d4a, type: 2}
   m_sharedMaterial: {fileID: 1681762702970915125, guid: b4296a9a662696b4597fa3180eaa3d4a, type: 2}
@@ -17202,7 +17205,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 50
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b4296a9a662696b4597fa3180eaa3d4a, type: 2}
   m_sharedMaterial: {fileID: 1681762702970915125, guid: b4296a9a662696b4597fa3180eaa3d4a, type: 2}
@@ -17389,7 +17392,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 2048
   activeRifleTower: 1
-  activeFlameTower: 1
+  activeFlameTower: 0
   activeBarbedWire: 1
 --- !u!4 &1599062520
 Transform:
@@ -17463,7 +17466,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 100
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b4296a9a662696b4597fa3180eaa3d4a, type: 2}
   m_sharedMaterial: {fileID: 1681762702970915125, guid: b4296a9a662696b4597fa3180eaa3d4a, type: 2}
