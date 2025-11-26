@@ -1273,7 +1273,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -222959329
-  m_SortingLayer: -3
+  m_SortingLayer: -6
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -8647,8 +8647,6 @@ MonoBehaviour:
   - {fileID: 4598383616073493050, guid: 0efff96447298a44b8f0e1b32b119e1c, type: 3}
   - {fileID: 3007185074753697298, guid: c59eabc006aedce4a8605b8ae0173def, type: 3}
   - {fileID: 8423314015625805006, guid: 00c5bf259584e814588828a1fcd04bc5, type: 3}
-  - {fileID: 1728606108224463541, guid: b4f5e934e13bb894f952b05803c04600, type: 3}
-  - {fileID: 2590089902730194366, guid: f2466de8cda531642a13c2a0bc9ddf83, type: 3}
   - {fileID: 5969078702035541735, guid: 148d967d3704fa44f9ad884019ed6c16, type: 3}
   - {fileID: 8460088622904247128, guid: 42a97394890a2b148a3fdec5a3c40bbf, type: 3}
   - {fileID: 7205865324664721586, guid: c173a1b923809da4bbd901da8106187e, type: 3}
@@ -8662,8 +8660,8 @@ MonoBehaviour:
   - {fileID: 2094944213209306188, guid: 51a209f5df8509c43a3fa6c00531eb8b, type: 3}
   - {fileID: 8322949903227868274, guid: 1a3cce5fdbdacf34f9de01ca58665a69, type: 3}
   areas:
-  - center: {x: 0, y: 3}
-    size: {x: 17, y: 1}
+  - center: {x: 0, y: 2.9}
+    size: {x: 17, y: 0.8}
   - center: {x: 0, y: -3}
     size: {x: 17, y: 1.6}
   minDistance: 2
@@ -9303,7 +9301,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -222959329
-  m_SortingLayer: -3
+  m_SortingLayer: -6
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -17107,7 +17105,7 @@ MonoBehaviour:
     m_Bits: 1024
   blockedLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4096
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 2048

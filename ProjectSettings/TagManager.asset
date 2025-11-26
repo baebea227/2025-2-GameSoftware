@@ -8,6 +8,7 @@ TagManager:
   - Border
   - Building
   - Obstacle
+  - Train
   layers:
   - Default
   - TransparentFX
@@ -42,17 +43,11 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: Background
-    uniqueID: 4072007967
-    locked: 0
   - name: Obstacle
     uniqueID: 1661303219
     locked: 0
-  - name: Building
-    uniqueID: 571576199
-    locked: 0
-  - name: Default
-    uniqueID: 0
+  - name: Background
+    uniqueID: 4072007967
     locked: 0
   - name: Enemy
     uniqueID: 1022955635
@@ -65,4 +60,10 @@ TagManager:
     locked: 0
   - name: Train
     uniqueID: 4118845475
+    locked: 0
+  - name: Building
+    uniqueID: 571576199
+    locked: 0
+  - name: Default
+    uniqueID: 0
     locked: 0
