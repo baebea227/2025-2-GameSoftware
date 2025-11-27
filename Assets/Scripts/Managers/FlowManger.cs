@@ -18,6 +18,13 @@ public class FlowManager
     // 보상 창 확인 이후 발생
     public static event Action OnMainSceneEnd;
 
+    public static event Action OnStartNewGame;
+
+    public void StartNewGame()
+    {
+        OnStartNewGame?.Invoke();
+    }
+
     public void SpawnEnemies()
     {
         SpawnData data = LoadSpawnData(level);

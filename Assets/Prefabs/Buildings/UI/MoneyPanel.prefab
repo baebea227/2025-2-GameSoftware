@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 7560208445212915521}
   - component: {fileID: 3546581085889860734}
   - component: {fileID: 5602510353491264381}
+  - component: {fileID: 5465256590859510984}
   m_Layer: 5
   m_Name: MoneyPanel
   m_TagString: Untagged
@@ -152,6 +153,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5465256590859510984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3607090599871345390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5079f7933c27ba479f8393c3672891b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6916681732541583521
 GameObject:
   m_ObjectHideFlags: 0
