@@ -404,6 +404,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffde8f386c11d3049816cf019f5086bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isShopMode: 0
   upgradePanel: {fileID: 43554111}
   allUpgradePool:
   - target: 0
@@ -446,11 +447,6 @@ MonoBehaviour:
     type: 1
     valueIncrease: 20
     shopCost: 0
-  - target: 2
-    stat: 3
-    type: 1
-    valueIncrease: 10
-    shopCost: 0
   iconDatabase:
   - target: 0
     icon: {fileID: 1057478880, guid: 9c84738fc39915146a4afba757262e3a, type: 3}
@@ -464,16 +460,34 @@ MonoBehaviour:
     infoText: {fileID: 1847522831}
     costGroup: {fileID: 0}
     costText: {fileID: 0}
+    assignedData:
+      target: 0
+      stat: 0
+      type: 0
+      valueIncrease: 0
+      shopCost: 0
   - button: {fileID: 1623226590}
     targetIconImage: {fileID: 1573269670}
     infoText: {fileID: 2061707655}
     costGroup: {fileID: 0}
     costText: {fileID: 0}
+    assignedData:
+      target: 0
+      stat: 0
+      type: 0
+      valueIncrease: 0
+      shopCost: 0
   - button: {fileID: 713329309}
     targetIconImage: {fileID: 1224652986}
     infoText: {fileID: 769743979}
     costGroup: {fileID: 0}
     costText: {fileID: 0}
+    assignedData:
+      target: 0
+      stat: 0
+      type: 0
+      valueIncrease: 0
+      shopCost: 0
 --- !u!114 &460941793
 MonoBehaviour:
   m_ObjectHideFlags: 0

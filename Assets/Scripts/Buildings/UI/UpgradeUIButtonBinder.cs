@@ -6,6 +6,10 @@ using System.Linq;
 
 public class UpgradeUIButtonBinder : MonoBehaviour
 {
+    [Header("Mode Settings")]
+    [Tooltip("체크하면 상점 모드 (중복 구매 가능, 돈 체크), 끄면 레벨업 모드 (하나 고르면 끝)")]
+    public bool isShopMode = false; // 🔥 핵심 변수
+
     [Header("Panel Reference")]
     public GameObject upgradePanel; 
 
@@ -31,11 +35,10 @@ public class UpgradeUIButtonBinder : MonoBehaviour
         public Button button;
         public Image targetIconImage;
         public TextMeshProUGUI infoText;
-        
-        // 🔥 [추가] 가격 표시용 UI 그룹 (비용이 0일 때 통째로 끄기 위함)
-        // 이 오브젝트 자식으로 '코인 이미지'와 '가격 텍스트'를 넣어두세요.
         public GameObject costGroup; 
         public TextMeshProUGUI costText; 
+        
+        [HideInInspector] public UpgradeDefinition assignedData; // 현재 슬롯에 할당된 데이터 기억용
     }
 
     void OnEnable()
@@ -60,7 +63,9 @@ public class UpgradeUIButtonBinder : MonoBehaviour
 
     void UpdateSlotUI(UpgradeSlot slot, UpgradeDefinition data)
     {
-        // 1. 아이콘 설정 (기존 동일)
+        slot.assignedData = data; // 🔥 데이터 저장 (나중에 Refresh 할 때 씀)
+
+        // 1. 아이콘 설정
         Sprite icon = GetSpriteForTarget(data.target);
         if (icon != null)
         {
@@ -69,7 +74,7 @@ public class UpgradeUIButtonBinder : MonoBehaviour
         }
         else slot.targetIconImage.enabled = false;
 
-        // 2. 텍스트 설정 (기존 동일)
+        // 2. 텍스트 설정
         string statName = GetStatNameKR(data.stat);
         string targetName = GetTargetNameKR(data.target);
         string valueStr = "";
@@ -91,85 +96,105 @@ public class UpgradeUIButtonBinder : MonoBehaviour
 
         slot.infoText.text = $"[{targetName}]\n{statName}\n<size=150%>{valueStr}</size> {suffix}";
 
-        // ------------------------------------------------------------------
-        // 🔥 [핵심 수정] 상점 비용 처리 로직
-        // ------------------------------------------------------------------
-        
-        bool isAffordable = true; // 살 수 있는가?
-
-        // 비용이 0보다 크면 상점 모드
+        // 3. 가격 UI 설정
         if (data.shopCost > 0)
         {
             if (slot.costGroup != null)
             {
-                slot.costGroup.SetActive(true); // 코인+가격 UI 켜기
-                slot.costText.text = $"{data.shopCost} $"; // 가격 표시
-            }
-
-            // 돈이 부족하면 버튼 비활성화 (MoneyManager가 있다고 가정)
-            if (MoneyManager.Instance.hasMoney(data.shopCost) == false)
-            {
-                isAffordable = false;
-                // (선택) 돈 없을 때 텍스트 빨간색으로?
-                //if (slot.costText != null) slot.costText.color = Color.red; 
-            }
-            else
-            {
-                // if (slot.costText != null) slot.costText.color = Color.white;
+                slot.costGroup.SetActive(true);
+                slot.costText.text = $"{data.shopCost} $";
             }
         }
         else
         {
-            // 비용이 0이면 무료(레벨업 보상) -> 가격 UI 끄기
-            if (slot.costGroup != null)
-            {
-                slot.costGroup.SetActive(false);
-            }
+            if (slot.costGroup != null) slot.costGroup.SetActive(false);
         }
 
-        // 3. 버튼 리스너 연결
+        // 4. 버튼 리스너 연결
         slot.button.onClick.RemoveAllListeners();
-        
-        if (isAffordable)
+        // 🔥 수정됨: 클릭 시 데이터뿐만 아니라 '슬롯' 정보도 같이 넘김
+        slot.button.onClick.AddListener(() => OnUpgradeSelected(slot, data));
+
+        // 5. 초기 버튼 상태 설정 (돈 체크)
+        UpdateSingleSlotState(slot); 
+    }
+
+    // 슬롯 하나의 상태(돈 부족 여부)를 갱신하는 함수
+    void UpdateSingleSlotState(UpgradeSlot slot)
+    {
+        if (slot.assignedData == null) return;
+        if (!slot.button.gameObject.activeSelf) return; // 이미 꺼진 버튼은 패스
+
+        // 상점 모드이고 가격이 있을 때만 돈 체크
+        if (isShopMode && slot.assignedData.shopCost > 0)
         {
-            slot.button.interactable = true;
-            slot.button.onClick.AddListener(() => OnUpgradeSelected(data));
+            bool hasEnoughMoney = MoneyManager.Instance.hasMoney(slot.assignedData.shopCost);
+            slot.button.interactable = hasEnoughMoney;
+
+            if (slot.costText != null)
+                slot.costText.color = hasEnoughMoney ? Color.white : Color.red;
         }
         else
         {
-            slot.button.interactable = false; // 돈 없으면 클릭 불가
+            // 상점 모드가 아니거나 무료면 항상 활성
+            slot.button.interactable = true;
         }
     }
 
-    void OnUpgradeSelected(UpgradeDefinition selectedData)
+    // 🔥 핵심 수정: 슬롯(UI)과 데이터(Data)를 모두 받음
+    void OnUpgradeSelected(UpgradeSlot clickedSlot, UpgradeDefinition data)
     {
-        // 🔥 [추가] 상점이라면 돈 차감
-        if (selectedData.shopCost > 0)
+        // [상점 모드 로직]
+        if (isShopMode)
         {
-            // 더블 체크 (UI 갱신 텀 사이에 돈을 썼을 수도 있으니)
-            if (!MoneyManager.Instance.hasMoney(selectedData.shopCost)) return;
+            // 1. 돈 체크 및 차감
+            if (data.shopCost > 0)
+            {
+                if (!MoneyManager.Instance.hasMoney(data.shopCost)) return;
+                MoneyManager.Instance.SpendMoney(data.shopCost);
+            }
 
-            MoneyManager.Instance.SpendMoney(selectedData.shopCost);
-            Debug.Log($"[Shop] {selectedData.shopCost}원 지불 완료");
+            // 2. 업그레이드 적용
+            UpgradeManager.Instance.ApplyUpgrade(data);
+
+            // 3. 🔥 클릭한 버튼만 비활성화 (Sold Out 처리) -> 구매 완료된 느낌
+            clickedSlot.button.interactable = false;
+            // 필요하다면 버튼 자체를 숨기거나 "구매 완료" 텍스트로 바꿀 수도 있음
+            // clickedSlot.button.gameObject.SetActive(false); 
+
+            // 4. 🔥 남은 돈에 맞춰 다른 버튼들의 상태(색깔/활성여부) 갱신
+            RefreshAllSlotsState();
         }
+        // [일반 레벨업 로직]
+        else
+        {
+            // 1. 업그레이드 적용
+            UpgradeManager.Instance.ApplyUpgrade(data);
 
-        // 1. 매니저에게 적용 요청
-        UpgradeManager.Instance.ApplyUpgrade(selectedData);
+            // 2. 🔥 모든 버튼 비활성화 (하나만 고를 수 있음)
+            foreach (var slot in uiSlots)
+            {
+                if (slot.button != null) slot.button.interactable = false;
+            }
 
-        Debug.Log($"선택됨: {selectedData.target} - {selectedData.stat}");
+            Debug.Log("레벨업 보상 선택 완료. 패널을 닫습니다.");
+             // Invoke("ClosePanel", 0.5f); // 필요 시 자동 닫기
+        }
+    }
 
-        // 2. 버튼 비활성화 (중복 구매 방지)
+    // 구매 후 모든 버튼의 상태(돈 부족 여부)를 다시 검사
+    void RefreshAllSlotsState()
+    {
         foreach (var slot in uiSlots)
         {
-            if (slot.button != null) slot.button.interactable = false;
+            // 이미 구매해서 비활성화된 버튼은 건드리지 않음
+            if (slot.button.interactable == false) continue;
+
+            UpdateSingleSlotState(slot);
         }
-        
-        // (상점이라면 구매 후에도 패널을 닫지 않고, 
-        //  새로운 상품을 보여주거나 닫기 버튼을 따로 누르게 할 수도 있음.
-        //  여기서는 일단 선택 시 비활성화 로직 유지)
     }
 
-    // (유틸리티 함수들은 기존과 동일하므로 생략)
+    // ... (유틸리티 함수 생략: GetSpriteForTarget, GetTargetNameKR, GetStatNameKR) ...
     private Sprite GetSpriteForTarget(UpgradeTarget target) 
     { 
         var data = iconDatabase.Find(x => x.target == target);
@@ -185,8 +210,6 @@ public class UpgradeUIButtonBinder : MonoBehaviour
             default: return target.ToString();
         }
     }
-
-    // 스탯 Enum을 한글로 변환
     private string GetStatNameKR(UpgradeStat stat)
     {
         switch (stat)
