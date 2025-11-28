@@ -1,9 +1,14 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
+using System.Collections;
+using UnityEngine.UIElements.Experimental;
 
 public class MoneyPanel : MonoBehaviour
 {
     private TextMeshProUGUI moneyText;
+    private int currentValue;
+    private Coroutine animRoutine;
 
     private void Awake()
     {
@@ -13,8 +18,9 @@ public class MoneyPanel : MonoBehaviour
     private void OnEnable()
     {
         MoneyManager.OnMoneyChanged += UpdateMoneyText;
-        FlowManager.OnBattleEnd += ShowMoneyPanel;
-        FlowManager.OnMainSceneEnd += HideMoneyPanel;
+        BuildUIButtonBinder.OnBattleStart += HidePanel;
+        FlowManager.OnBattleEnd += ShowPanel;
+        FlowManager.OnMainSceneEnd += HidePanel;
 
         UpdateMoneyText();
     }
@@ -22,26 +28,68 @@ public class MoneyPanel : MonoBehaviour
     private void OnDisable()
     {
         MoneyManager.OnMoneyChanged -= UpdateMoneyText;
-        FlowManager.OnBattleEnd -= ShowMoneyPanel;
-        FlowManager.OnMainSceneEnd -= HideMoneyPanel;
+        BuildUIButtonBinder.OnBattleStart -= HidePanel;
+        FlowManager.OnBattleEnd -= ShowPanel;
+        FlowManager.OnMainSceneEnd -= HidePanel;
     }
 
-    public void ShowMoneyPanel()
+    public void HidePanel()
     {
-        gameObject.SetActive(true);
+        foreach (var img in GetComponentsInChildren<Image>(true))
+            img.enabled = false;
+
+        foreach (var txt in GetComponentsInChildren<TextMeshProUGUI>(true))
+            txt.enabled = false;
+    }
+
+    public void ShowPanel()
+    {
+        StartCoroutine(ShowAfterDelay());
+    }
+
+    private IEnumerator ShowAfterDelay()
+    {
+        yield return new WaitForSeconds(1f);
+
+        foreach (var img in GetComponentsInChildren<Image>(true))
+            img.enabled = true;
+
+        foreach (var txt in GetComponentsInChildren<TextMeshProUGUI>(true))
+            txt.enabled = true;
+
         UpdateMoneyText();
-    }
-
-    public void HideMoneyPanel()
-    {
-        gameObject.SetActive(false);
     }
 
     public void UpdateMoneyText()
     {
-        if (moneyText != null)
+        if (!moneyText.enabled)
+            return;
+
+        int newValue = MoneyManager.Instance.Money;
+
+        if (animRoutine != null)
+            StopCoroutine(animRoutine);
+
+        animRoutine = StartCoroutine(AnimateMoney(currentValue, newValue));
+
+        currentValue = newValue;
+    }
+
+    private IEnumerator AnimateMoney(int from, int to)
+    {
+        yield return new WaitForSeconds(0.3f);
+        float time = 0f;
+        float duration = 0.8f;
+
+        while (time < duration)
         {
-            moneyText.text = MoneyManager.Instance.Money.ToString();
+            time += Time.deltaTime;
+            float t = time / duration;
+            int val = (int)Mathf.Lerp(from, to, t);
+            moneyText.text = val.ToString() + " $";
+            yield return null;
         }
+
+        moneyText.text = to.ToString() + " $";
     }
 }

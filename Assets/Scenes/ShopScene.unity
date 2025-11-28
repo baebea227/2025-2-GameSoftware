@@ -745,7 +745,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7560208445212915521, guid: 8c157ed0b6e1c7445b7775f9bcd71418, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 300
+      value: 400
       objectReference: {fileID: 0}
     - target: {fileID: 7560208445212915521, guid: 8c157ed0b6e1c7445b7775f9bcd71418, type: 3}
       propertyPath: m_SizeDelta.y
