@@ -1,36 +1,34 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
-using System;
 
 public class BuildManager : MonoBehaviour
 {
     public static BuildManager Instance { get; private set; }
-
     public static Action OnExitBuildMode;
 
+    [Header("Settings")]
     public LayerMask buildableLayer;
     public LayerMask blockedLayer; 
     public LayerMask obstacleLayer;
-    
-    private GameObject buildingPrefab;
+
+    // 현재 건설 중인 타워 정보
+    private GameObject currentPrefab;
     private GameObject previewObject;
+    private UpgradeTarget currentBuildType; // 🔥 현재 짓고 있는 게 뭔지 기억
 
     private bool isBuildMode = false;
-    
     private Camera mainCamera;
 
-    public bool activeRifleTower = true;
-    public bool activeFlameTower = false;
-    public bool activeBarbedWire = true;
-
+    // 타워 복구용 데이터
+    [System.Serializable]
     public class BuiltTowerInfo
     {
         public GameObject towerPrefab;
         public Vector3 posOnTrain;
     }
-
     private List<BuiltTowerInfo> builtTowers = new List<BuiltTowerInfo>();
 
     private void Awake()
@@ -43,106 +41,141 @@ public class BuildManager : MonoBehaviour
     void OnEnable()
     {
         GameSceneManager.OnMainSceneReady += RebuildTowers;
-        FlowManager.OnStartNewGame += ResetTowers;
+        // FlowManager가 없다면 주석 처리 하세요
+        // FlowManager.OnStartNewGame += ResetTowers; 
     }
 
     void OnDisable() 
     {
         GameSceneManager.OnMainSceneReady -= RebuildTowers;
-        FlowManager.OnStartNewGame -= ResetTowers;
+        // FlowManager.OnStartNewGame -= ResetTowers;
     }
 
-    private void ResetTowers()
+    // ---------------------- 건설 모드 진입 ----------------------
+
+    // 🔥 변경됨: 프리팹과 함께 '어떤 타워인지(Enum)'를 받아야 함
+    public void EnterBuildMode(GameObject prefab, UpgradeTarget type)
     {
-        builtTowers.Clear();
-    }
+        // 1. 현재 업그레이드 매니저에서 비용 가져오기
+        int cost = UpgradeManager.Instance.GetCurrentBuildCost(type);
 
-    void RebuildTowers()
-    {
-        GameObject trainObj = GameObject.FindWithTag("Train");
-
-        if(trainObj == null) return;
-
-        foreach(var info in builtTowers)
+        // 2. 돈 확인
+        if (MoneyManager.Instance.hasMoney(cost) == false) 
         {
-            GameObject newTower = Instantiate(info.towerPrefab);
-            newTower.transform.SetParent(trainObj.transform);
+            Debug.Log("돈이 부족합니다!");
+            return;
+        }
 
-            newTower.transform.localPosition = info.posOnTrain;
+        // 3. 초기화
+        if (previewObject != null) Destroy(previewObject);
+
+        currentPrefab = prefab;
+        currentBuildType = type; // 타입 저장
+        isBuildMode = true;
+
+        // 4. 프리뷰 생성
+        CreatePreview();
+        UpdatePreviewPosition();
+
+        // 입력 딜레이 (클릭하자마자 설치되는 것 방지)
+        StopAllCoroutines();
+        StartCoroutine(BuildModeDelay());
+    }
+
+    private void CreatePreview()
+    {
+        previewObject = Instantiate(currentPrefab);
+
+        // 기능 비활성화 (스크립트, 콜라이더 등)
+        foreach (var col in previewObject.GetComponentsInChildren<Collider2D>()) col.enabled = false;
+        foreach (var script in previewObject.GetComponentsInChildren<MonoBehaviour>()) script.enabled = false;
+
+        // 반투명 처리
+        foreach (var sr in previewObject.GetComponentsInChildren<SpriteRenderer>())
+        {
+            Color c = sr.color;
+            c.a = 0.5f;
+            sr.color = c;
         }
     }
 
+    // ---------------------- 메인 루프 ----------------------
+
     private void Update()
     {
-        if(!isBuildMode) return;
+        if (!isBuildMode) return;
 
         UpdatePreviewPosition();
         UpdatePreviewColor();
 
-        // [좌클릭 감지] 설치 시도
+        // 좌클릭: 설치 시도
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             TryPlaceTower();
         }
 
-        // [우클릭 감지] 취소
+        // 우클릭: 취소
         if (Mouse.current.rightButton.wasPressedThisFrame)
         {
-            Debug.Log("[BuildManager] 우클릭 감지됨 -> 건설 취소");
             ExitBuildMode();
         }
     }
 
     private void TryPlaceTower()
     {
-        if (CanBuild()) 
+        if (CanBuild())
         {
             PlaceTower();
         }
     }
 
-    public void EnterBuildMode(GameObject prefab)
+    private void PlaceTower()
     {
-        int cost = 0;
-        if (prefab.TryGetComponent<Building>(out var b))
-            cost = b.BuildCost;
-        else if (prefab.TryGetComponent<Obstacle>(out var o))
-            cost = o.BuildCost;
+        // 1. 다시 한 번 정확한 비용 가져오기
+        int cost = UpgradeManager.Instance.GetCurrentBuildCost(currentBuildType);
 
-        if(MoneyManager.Instance.hasMoney(cost) == false) return;
+        // 2. 돈 차감
+        MoneyManager.Instance.SpendMoney(cost);
 
-        if (previewObject != null) Destroy(previewObject);
+        // 3. 실제 생성
+        GameObject newTower = Instantiate(currentPrefab, previewObject.transform.position, Quaternion.identity);
 
-        buildingPrefab = prefab;
-        isBuildMode = true;
-
-        CreatePreview();
-        UpdatePreviewPosition();
-
-        StopAllCoroutines();
-        StartCoroutine(BuildModeDelay());
-    }
-
-    private IEnumerator BuildModeDelay()
-    {
-        yield return null;
-        yield return new WaitUntil(() => !Mouse.current.leftButton.isPressed);
-    }
-
-    private void CreatePreview()
-    {
-        previewObject = Instantiate(buildingPrefab);
-
-        // 프리뷰 오브젝트 비활성화
-        foreach(var col in previewObject.GetComponentsInChildren<Collider2D>()) col.enabled = false;
-        foreach(var script in previewObject.GetComponentsInChildren<MonoBehaviour>()) script.enabled = false;
-
-        // 프리뷰 오브젝트 반투명 처리
-        foreach (var sr in previewObject.GetComponentsInChildren<SpriteRenderer>()) {
-             Color c = sr.color;
-             c.a = 0.5f;
-             sr.color = c;
+        // 4. 기차에 부착 (Train 태그가 있다고 가정)
+        GameObject train = GameObject.FindWithTag("Train");
+        if (train != null)
+        {
+            newTower.transform.SetParent(train.transform);
+            
+            // 5. 복구 리스트에 저장
+            builtTowers.Add(new BuiltTowerInfo 
+            { 
+                towerPrefab = currentPrefab, 
+                posOnTrain = newTower.transform.localPosition 
+            });
         }
+
+        Debug.Log($"{currentBuildType} 설치 완료! 비용: {cost}");
+        
+        // 건설 후 모드 종료 (연속 건설을 원하면 이 줄만 지우면 됨)
+        ExitBuildMode();
+    }
+
+    // ---------------------- 유틸리티 ----------------------
+
+    private bool CanBuild()
+    {
+        if (previewObject == null) return false;
+
+        Vector3 pos = previewObject.transform.position;
+        float checkRadius = 0.2f;
+
+        // 장애물인지 타워인지에 따라 설치 가능 땅이 다름 (필요시 로직 유지)
+        LayerMask targetLayer = (currentPrefab.CompareTag("Obstacle")) ? obstacleLayer : buildableLayer;
+
+        bool onValidGround = Physics2D.OverlapCircle(pos, checkRadius, targetLayer);
+        bool isBlocked = Physics2D.OverlapCircle(pos, checkRadius, blockedLayer);
+
+        return onValidGround && !isBlocked;
     }
 
     private void UpdatePreviewPosition()
@@ -150,89 +183,56 @@ public class BuildManager : MonoBehaviour
         if (mainCamera == null) mainCamera = Camera.main;
         if (previewObject == null) return;
 
-        Vector2 mousePos = Mouse.current.position.ReadValue();
-        Vector3 screenPos = mousePos;
-        screenPos.z = 10f; 
-        Vector3 worldPos = mainCamera.ScreenToWorldPoint(screenPos);
-        worldPos.z = 0f;
-
-        previewObject.transform.position = worldPos;
+        Vector3 mousePos = mainCamera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        mousePos.z = 0f;
+        previewObject.transform.position = mousePos;
     }
 
     private void UpdatePreviewColor()
     {
         if (previewObject == null) return;
         Color targetColor = CanBuild() ? Color.green : Color.red;
-        foreach (var sr in previewObject.GetComponentsInChildren<SpriteRenderer>()) {
+
+        foreach (var sr in previewObject.GetComponentsInChildren<SpriteRenderer>())
+        {
             Color c = sr.color;
             c.r = targetColor.r; c.g = targetColor.g; c.b = targetColor.b;
             sr.color = c;
         }
     }
 
-    private bool CanBuild()
+    private IEnumerator BuildModeDelay()
     {
-        Vector3 pos = previewObject.transform.position;
-        float checkRadius = 0.2f; // 감지 범위
-
-        bool onValidGround = false;
-        if(buildingPrefab.CompareTag("Obstacle"))
-        {
-            onValidGround = Physics2D.OverlapCircle(pos, checkRadius, obstacleLayer);
-        }
-        else
-        {
-            onValidGround = Physics2D.OverlapCircle(pos, checkRadius, buildableLayer);
-        }
-
-        // 조건 2: 이미 설치한 것과 겹치는가? -> 없어야 함 (No)
-        bool hasBlocked = Physics2D.OverlapCircle(pos, checkRadius, blockedLayer);
-
-        // 결론: 땅 위에는 있고(AND) 겹치지 않을 때만 true
-        return onValidGround && !hasBlocked;
-    }
-
-    private void PlaceTower()
-    {
-        int buildCost = 0;
-        if (buildingPrefab.TryGetComponent<Building>(out var b))
-        {
-            buildCost = b.BuildCost;
-            MoneyManager.Instance.SpendMoney(buildCost);
-            GameObject newObject = Instantiate(buildingPrefab, previewObject.transform.position, Quaternion.identity);
-
-            // 기차 위에 유지
-            newObject.transform.SetParent(GameObject.FindWithTag("Train").transform);
-            BuiltTowerInfo info = new BuiltTowerInfo();
-            info.towerPrefab = buildingPrefab;
-            info.posOnTrain = newObject.transform.localPosition;
-
-            builtTowers.Add(info);
-        }
-        else if (buildingPrefab.TryGetComponent<Obstacle>(out var o))
-        {
-            buildCost = o.BuildCost;
-            MoneyManager.Instance.SpendMoney(buildCost);
-            GameObject newObject = Instantiate(buildingPrefab, previewObject.transform.position, Quaternion.identity);
-        }       
-
-        ExitBuildMode();
+        // UI 버튼 누른 클릭이 바로 맵 터치로 인식되지 않게 대기
+        yield return null; 
+        yield return new WaitUntil(() => !Mouse.current.leftButton.isPressed);
     }
 
     public void ExitBuildMode()
     {
-        if(previewObject != null) Destroy(previewObject);
+        if (previewObject != null) Destroy(previewObject);
         previewObject = null;
         isBuildMode = false;
         OnExitBuildMode?.Invoke();
     }
 
-    // 디버그용: 설치 가능 범위 시각화
-    private void OnDrawGizmos()
-    {
-        if (previewObject == null) return;
+    // ---------------------- 씬 복구 로직 ----------------------
 
-        Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(previewObject.transform.position, 0.2f); 
+    private void ResetTowers()
+    {
+        builtTowers.Clear();
+    }
+
+    private void RebuildTowers()
+    {
+        GameObject trainObj = GameObject.FindWithTag("Train");
+        if (trainObj == null) return;
+
+        foreach (var info in builtTowers)
+        {
+            GameObject newTower = Instantiate(info.towerPrefab);
+            newTower.transform.SetParent(trainObj.transform);
+            newTower.transform.localPosition = info.posOnTrain;
+        }
     }
 }

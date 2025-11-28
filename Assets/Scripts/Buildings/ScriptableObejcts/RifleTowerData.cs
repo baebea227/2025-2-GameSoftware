@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "RifleTowerData", menuName = "Tower/RifleTowerData")]
 public class RifleTowerData : BuildingData
 {
-    public int damage;
+    public float damage;
     public float fireRate;
     public float range;
 }
