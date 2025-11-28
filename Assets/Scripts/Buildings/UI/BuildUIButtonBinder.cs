@@ -26,6 +26,7 @@ public class BuildUIButtonBinder : MonoBehaviour
     public TextMeshProUGUI barbedWireText;
 
     public GameObject HPBar;
+    public GameObject MoneyPanel;
 
     BuildManager buildManager;
     
@@ -43,9 +44,9 @@ public class BuildUIButtonBinder : MonoBehaviour
         flameTowerButton.interactable = false;
         barbedWireButton.interactable = false;
 
-        rifleTowerText.text = $"{rifleTowerPrefab.GetComponent<Building>().BuildCost}";
-        flameTowerText.text = $"{flameTowerPrefab.GetComponent<Building>().BuildCost}";
-        barbedWireText.text = $"{barbedWirePrefab.GetComponent<Obstacle>().BuildCost}";
+        rifleTowerText.text = $"{rifleTowerPrefab.GetComponent<Building>().BuildCost} $";
+        flameTowerText.text = $"{flameTowerPrefab.GetComponent<Building>().BuildCost} $";
+        barbedWireText.text = $"{barbedWirePrefab.GetComponent<Obstacle>().BuildCost} $";
     }
 
     private void OnEnable()
@@ -109,8 +110,8 @@ public class BuildUIButtonBinder : MonoBehaviour
     {
         foreach (Transform child in transform)
         {
-            if(child != HPBar.transform)
-                child.gameObject.SetActive(false);
+            if(child == HPBar.transform || child == MoneyPanel.transform) continue;
+            child.gameObject.SetActive(false);
         }
     }
 }
