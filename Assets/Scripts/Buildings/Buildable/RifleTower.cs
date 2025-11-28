@@ -4,8 +4,6 @@ using UnityEngine.UIElements;
 
 public class RifleTower : Building
 {
-    private RifleTowerData towerData;
-
     private float fireCooldown = 0f;
     private CircleCollider2D rangeCollider;
     private List<Zombie> zombiesInRange = new List<Zombie>();
@@ -19,16 +17,16 @@ public class RifleTower : Building
     private RotateGun rotateGun;
     private SpriteRenderer rotateGunSpriteRenderer;
 
+    private TowerRuntimeStats Stats => UpgradeManager.Instance.currentRifleStats;
+
     protected override void Awake()
     {
         base.Awake();
         isLoaded = true;
 
-        towerData = data as RifleTowerData;
-
         rangeCollider = GetComponent<CircleCollider2D>();
         rangeCollider.isTrigger = true;
-        rangeCollider.radius = towerData.range;
+        rangeCollider.radius = Stats.range;
         rotateGun = GetComponentInChildren<RotateGun>();
         rotateGunSpriteRenderer = rotateGun.GetComponent<SpriteRenderer>();
         rotateGunSpriteRenderer.sprite = loadedSprite;
@@ -60,7 +58,7 @@ public class RifleTower : Building
                 rotateGunSpriteRenderer.sprite = unLoadedSprite;
                 
                 Attack(target);
-                fireCooldown = 1f / towerData.fireRate;
+                fireCooldown = 1f / Stats.fireRate;
             }
         }
 
@@ -84,8 +82,8 @@ public class RifleTower : Building
         RifleArrow arrow = arrowObj.GetComponent<RifleArrow>();
         arrow.Setup(target.transform.position);
 
-        target.TakeDamage(towerData.damage);
-        Debug.Log($"[RifleTower] {target.name}에게 {towerData.damage} 데미지");
+        target.TakeDamage(Stats.damage);
+        Debug.Log($"[RifleTower] {target.name}에게 {Stats.damage} 데미지");
     }
 
     /// 범위 내에서 가장 가까운 좀비를 타겟으로 선택
