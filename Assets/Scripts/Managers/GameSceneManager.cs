@@ -195,10 +195,6 @@ public class GameSceneManager
 
         var root = new GameObject("GlobalFadeCanvas");
 
-        // Manager 밑에 붙이면 정리 코드 영향 덜 받음
-        if (Manager.Instance != null)
-            root.transform.SetParent(Manager.Instance.transform, false);
-
         _fadeCanvas = root.AddComponent<Canvas>();
         _fadeCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
         _fadeCanvas.overrideSorting = true; // 다른 Canvas 설정 무시

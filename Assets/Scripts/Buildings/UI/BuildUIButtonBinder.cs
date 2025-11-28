@@ -9,6 +9,7 @@ public class BuildUIButtonBinder : MonoBehaviour
     [Tooltip("타워 선택 패널")]
     public GameObject buildMenuPanel; 
     public GameObject buildTextPanel;
+    public GameObject buildHelpPanel;
 
     public static Action OnBattleStart;
 
@@ -52,11 +53,13 @@ public class BuildUIButtonBinder : MonoBehaviour
     private void OnEnable()
     {
         Train.OnTrainArrived += ApplyUnlockState;
+        BuildManager.OnExitBuildMode += HideHelpPanel;
     }
 
     private void OnDisable()
     {
         Train.OnTrainArrived -= ApplyUnlockState;
+        BuildManager.OnExitBuildMode -= HideHelpPanel;
     }
 
     private void ApplyUnlockState()
@@ -84,18 +87,21 @@ public class BuildUIButtonBinder : MonoBehaviour
     {
         buildManager.EnterBuildMode(rifleTowerPrefab);
         buildTextPanel.SetActive(false);
+        buildHelpPanel.SetActive(true);
     }
 
     public void OnFlameTowerButtonClicked()
     {
         buildManager.EnterBuildMode(flameTowerPrefab);
         buildTextPanel.SetActive(false);
+        buildHelpPanel.SetActive(true);
     }
 
     public void OnBarbedWireButtonClicked()
     {
         buildManager.EnterBuildMode(barbedWirePrefab);
         buildTextPanel.SetActive(false);
+        buildHelpPanel.SetActive(true);
     }
 
     public void ShowBuildMenu()
@@ -113,5 +119,10 @@ public class BuildUIButtonBinder : MonoBehaviour
             if(child == HPBar.transform || child == MoneyPanel.transform) continue;
             child.gameObject.SetActive(false);
         }
+    }
+
+    public void HideHelpPanel()
+    {
+        buildHelpPanel.SetActive(false);
     }
 }

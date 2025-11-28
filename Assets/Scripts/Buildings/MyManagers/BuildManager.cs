@@ -1,13 +1,14 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.EventSystems;
 using System.Collections.Generic;
-using Unity.VisualScripting;
+using System;
 
 public class BuildManager : MonoBehaviour
 {
     public static BuildManager Instance { get; private set; }
+
+    public static Action OnExitBuildMode;
 
     public LayerMask buildableLayer;
     public LayerMask blockedLayer; 
@@ -223,6 +224,7 @@ public class BuildManager : MonoBehaviour
         if(previewObject != null) Destroy(previewObject);
         previewObject = null;
         isBuildMode = false;
+        OnExitBuildMode?.Invoke();
     }
 
     // 디버그용: 설치 가능 범위 시각화
