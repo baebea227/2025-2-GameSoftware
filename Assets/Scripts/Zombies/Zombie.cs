@@ -280,37 +280,37 @@ public class Zombie : MonoBehaviour
             Die();
     }
 
-    private void Die()
-    {
-        if (isDead) return;
-
-        isDead = true;
-        isAttacking = false;
-        aiPath.canMove = false;
-
-        animator.SetBool("IsMoving", false);
-
-        if (!isBoss)
-            animator.SetTrigger("Die");
-        else
-            animator.Play("Death_Right");
-
-        if (hpBar != null)
-            hpBar.removeHPBar();
-
-        if (deathBloodDecalPrefab != null)
+        private void Die()
         {
-            Quaternion rot = Quaternion.Euler(0, 0, Random.Range(0f, 360f));
-            Instantiate(
-                deathBloodDecalPrefab,
-                new Vector3(transform.position.x, transform.position.y, 0.1f),
-                rot
-            );
-        }
+            if (isDead) return;
 
-        Manager.Flow.EnemyDied();
-        StartCoroutine(DeathRoutine());
-    }
+            isDead = true;
+            isAttacking = false;
+            aiPath.canMove = false;
+
+            animator.SetBool("IsMoving", false);
+
+            if (!isBoss)
+                animator.SetTrigger("Die");
+            else
+                animator.Play("Death_Right");
+
+            if (hpBar != null)
+                hpBar.removeHPBar();
+
+            if (deathBloodDecalPrefab != null)
+            {
+                Quaternion rot = Quaternion.Euler(0, 0, Random.Range(0f, 360f));
+                Instantiate(
+                    deathBloodDecalPrefab,
+                    new Vector3(transform.position.x, transform.position.y, 0.1f),
+                    rot
+                );
+            }
+
+            Manager.Flow.EnemyDied();
+            StartCoroutine(DeathRoutine());
+        }
 
     private IEnumerator DeathRoutine()
     {
