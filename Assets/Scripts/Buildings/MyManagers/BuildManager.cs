@@ -41,14 +41,13 @@ public class BuildManager : MonoBehaviour
     void OnEnable()
     {
         GameSceneManager.OnMainSceneReady += RebuildTowers;
-        // FlowManager가 없다면 주석 처리 하세요
-        // FlowManager.OnStartNewGame += ResetTowers; 
+        FlowManager.OnStartNewGame += ResetTowers; 
     }
 
     void OnDisable() 
     {
         GameSceneManager.OnMainSceneReady -= RebuildTowers;
-        // FlowManager.OnStartNewGame -= ResetTowers;
+        FlowManager.OnStartNewGame -= ResetTowers;
     }
 
     // ---------------------- 건설 모드 진입 ----------------------
@@ -173,7 +172,7 @@ public class BuildManager : MonoBehaviour
         float checkRadius = 0.2f;
 
         // 장애물인지 타워인지에 따라 설치 가능 땅이 다름 (필요시 로직 유지)
-        LayerMask targetLayer = (currentPrefab.CompareTag("Obstacle")) ? obstacleLayer : buildableLayer;
+        LayerMask targetLayer = currentPrefab.CompareTag("Obstacle") ? obstacleLayer : buildableLayer;
 
         bool onValidGround = Physics2D.OverlapCircle(pos, checkRadius, targetLayer);
         bool isBlocked = Physics2D.OverlapCircle(pos, checkRadius, blockedLayer);
