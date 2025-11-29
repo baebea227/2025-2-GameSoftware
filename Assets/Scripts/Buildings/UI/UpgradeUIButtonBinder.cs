@@ -2,7 +2,8 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Linq; 
+using System.Linq;
+using Unity.Collections;
 
 public class UpgradeUIButtonBinder : MonoBehaviour
 {
@@ -53,8 +54,17 @@ public class UpgradeUIButtonBinder : MonoBehaviour
     public void SetupRandomUpgrades()
     {
         if (allUpgradePool.Count < uiSlots.Count) return;
+        
+        var validPool = allUpgradePool.Where(data => 
+        {
+            if (data.stat != UpgradeStat.BuildCost) return true;
 
-        var selectedUpgrades = allUpgradePool
+            float currentCost = UpgradeManager.Instance.GetCurrentBuildCost(data.target);
+
+            return currentCost >= 30; 
+        }).ToList();
+
+        var selectedUpgrades = validPool
                                 .OrderBy(x => System.Guid.NewGuid())
                                 .Take(uiSlots.Count)
                                 .ToList();

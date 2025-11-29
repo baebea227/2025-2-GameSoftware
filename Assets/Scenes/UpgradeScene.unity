@@ -446,7 +446,7 @@ MonoBehaviour:
   - target: 1
     stat: 3
     type: 1
-    valueIncrease: 20
+    valueIncrease: 15
     shopCost: 0
   iconDatabase:
   - target: 0

@@ -569,41 +569,41 @@ MonoBehaviour:
     stat: 1
     type: 0
     valueIncrease: 1.5
-    shopCost: 100
+    shopCost: 80
   - target: 0
     stat: 2
     type: 0
-    valueIncrease: 2
-    shopCost: 150
+    valueIncrease: 1.5
+    shopCost: 125
   - target: 0
     stat: 3
     type: 1
     valueIncrease: 15
-    shopCost: 175
+    shopCost: 150
   - target: 1
     stat: 2
     type: 0
-    valueIncrease: 2
-    shopCost: 150
+    valueIncrease: 1.5
+    shopCost: 125
   - target: 1
     stat: 3
     type: 1
-    valueIncrease: 35
-    shopCost: 175
+    valueIncrease: 25
+    shopCost: 150
   - target: 2
     stat: 3
     type: 1
     valueIncrease: 15
-    shopCost: 100
+    shopCost: 80
   - target: 0
     stat: 0
     type: 1
-    valueIncrease: 20
-    shopCost: 100
+    valueIncrease: 15
+    shopCost: 125
   - target: 1
     stat: 0
     type: 0
-    valueIncrease: 2
+    valueIncrease: 1.75
     shopCost: 150
   iconDatabase:
   - target: 0
