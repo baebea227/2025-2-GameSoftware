@@ -4,23 +4,29 @@ using System.Collections;
 
 public class Train : MonoBehaviour
 {
-    private float maxSpeed = 10f;      // 최고 속도
-    
-    private float brakingWeight = 1.5f; // 멈출 때 무게감 (높을수록 밀리듯이 천천히 멈춤)
-    private float acceleration = 5f;   // 출발 가속력 (낮을수록 무겁게 출발)
+    [Header("Train Settings")]
+    [Range(0f, 1f)]
+    private float maxVolume = 0.2f;
+
+    private float maxSpeed = 10f;
+    private float brakingWeight = 1.5f;
+    private float acceleration = 5f;
 
     private float startPos = -21f;
     private float stationPos = -4f;
     private float endPos = 30f;
 
-    private float currentVelocity = 0f; // SmoothDamp용 참조 변수
-    private float currentSpeed = 0f;    // 출발용 속도 변수
+    private float currentVelocity = 0f;
+    private float currentSpeed = 0f;
     
     private bool isArriving = false;
     private bool isDeparting = false;
-    
+
     public static Action OnTrainArrived;
     public static Action OnTrainDeparted;
+
+    public AudioSource trainArriveSource;
+    public AudioSource trainDepartSource;
 
     void OnEnable()
     {
@@ -40,6 +46,15 @@ public class Train : MonoBehaviour
         isArriving = true;
         isDeparting = false;
         currentVelocity = maxSpeed;
+
+        if (trainArriveSource != null)
+        {
+            trainArriveSource.loop = true;
+            trainArriveSource.pitch = 1f;
+            
+            // [수정] 0 에서 maxVolume 으로 페이드 인
+            StartCoroutine(FadeSound(trainArriveSource, 0f, maxVolume, 2f));
+        }
     }
 
     void StartDepart()
@@ -47,62 +62,87 @@ public class Train : MonoBehaviour
         isArriving = false;
         isDeparting = true;
         currentSpeed = 0f;
+
+        if (trainDepartSource != null)
+        {
+            trainDepartSource.loop = true;
+            trainDepartSource.pitch = 0.5f;
+            
+            // [수정] maxVolume 에서 0 으로 페이드 아웃
+            StartCoroutine(FadeSound(trainDepartSource, maxVolume, 0f, 4f));
+        }
     }
 
     void Update()
     {
-        if (isArriving)
-        {
-            ArrivePhysics();
-        }
-        else if (isDeparting)
-        {
-            DepartPhysics();
-        }
+        if (isArriving) ArrivePhysics();
+        else if (isDeparting) DepartPhysics();
     }
 
-    // [도착]: SmoothDamp를 사용하여 "관성"을 구현
-    // 목표 지점에 스프링처럼 부드럽게 달라붙는 방식
     void ArrivePhysics()
     {
-        // 현재 위치에서 목표 위치(stationPos)로 부드럽게 이동
-        // brakingWeight가 클수록 목표 지점에 도달하는 시간이 길어짐 (무거워 보임)
-        float newX = Mathf.SmoothDamp(
-            transform.position.x, 
-            stationPos, 
-            ref currentVelocity, 
-            brakingWeight
-        );
-
+        float newX = Mathf.SmoothDamp(transform.position.x, stationPos, ref currentVelocity, brakingWeight);
         transform.position = new Vector3(newX, transform.position.y, transform.position.z);
 
-        // 목표 지점에 거의 도달했으면 강제로 고정하고 종료
+        if (trainArriveSource != null && trainArriveSource.isPlaying)
+        {
+            float speedRatio = Mathf.Clamp01(Mathf.Abs(currentVelocity) / maxSpeed);
+            trainArriveSource.pitch = Mathf.Lerp(0.5f, 1.2f, speedRatio); 
+        }
+
         if (Mathf.Abs(transform.position.x - stationPos) < 0.05f)
         {
             transform.position = new Vector3(stationPos, transform.position.y, transform.position.z);
             isArriving = false;
+            
+            if (trainArriveSource != null) trainArriveSource.Stop();
             OnTrainArrived?.Invoke();
         }
     }
 
-    // [출발]: 가속도를 누적하여 "탄력"을 구현
     void DepartPhysics()
     {
-        // 시간 흐름에 따라 속도가 점점 붙음 (v = v0 + at)
         currentSpeed += acceleration * Time.deltaTime;
-
-        // 최고 속도 제한
         currentSpeed = Mathf.Min(currentSpeed, maxSpeed);
-
-        // 이동
         transform.Translate(Vector3.right * currentSpeed * Time.deltaTime);
 
-        // 화면 밖으로 나가면 종료
+        if (trainDepartSource != null && trainDepartSource.isPlaying)
+        {
+            float speedRatio = currentSpeed / maxSpeed;
+            trainDepartSource.pitch = Mathf.Lerp(0.6f, 1.1f, speedRatio);
+        }
+
         if (transform.position.x >= endPos)
         {
             isDeparting = false;
+            
+            if (trainDepartSource != null) trainDepartSource.Stop();
+            
             Debug.Log("퇴장 완료");
             OnTrainDeparted?.Invoke();
+        }
+    }
+
+    IEnumerator FadeSound(AudioSource source, float startVol, float endVol, float duration)
+    {
+        source.volume = startVol;
+        
+        if (!source.isPlaying) source.Play();
+
+        float timer = 0f;
+        while (timer < duration)
+        {
+            timer += Time.deltaTime;
+            source.volume = Mathf.Lerp(startVol, endVol, timer / duration);
+            yield return null;
+        }
+
+        source.volume = endVol;
+
+        // 목표 볼륨이 0이면 정지
+        if (Mathf.Approximately(endVol, 0f))
+        {
+            source.Stop();
         }
     }
 }

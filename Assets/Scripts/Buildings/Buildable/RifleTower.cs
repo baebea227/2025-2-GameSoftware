@@ -19,6 +19,9 @@ public class RifleTower : Building
 
     private TowerRuntimeStats Stats => UpgradeManager.Instance.currentRifleStats;
 
+    public AudioSource rifleSource;
+    public AudioClip attackSound;
+
     protected override void Awake()
     {
         base.Awake();
@@ -58,6 +61,9 @@ public class RifleTower : Building
                 rotateGunSpriteRenderer.sprite = unLoadedSprite;
                 
                 Attack(target);
+
+                rifleSource.PlayOneShot(attackSound, 0.05f);
+
                 fireCooldown = 1f / Stats.fireRate;
             }
         }

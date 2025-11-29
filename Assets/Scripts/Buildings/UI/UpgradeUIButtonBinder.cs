@@ -41,6 +41,10 @@ public class UpgradeUIButtonBinder : MonoBehaviour
         [HideInInspector] public UpgradeDefinition assignedData; // 현재 슬롯에 할당된 데이터 기억용
     }
 
+    public AudioSource buttonSource;
+    public AudioClip shopButtonSound;
+    public AudioClip upgradeButtonSound;
+
     void OnEnable()
     {
         SetupRandomUpgrades();
@@ -157,6 +161,8 @@ public class UpgradeUIButtonBinder : MonoBehaviour
             // 2. 업그레이드 적용
             UpgradeManager.Instance.ApplyUpgrade(data);
 
+            buttonSource.PlayOneShot(shopButtonSound, 0.3f);
+
             // 3. 🔥 클릭한 버튼만 비활성화 (Sold Out 처리) -> 구매 완료된 느낌
             clickedSlot.button.interactable = false;
             // 필요하다면 버튼 자체를 숨기거나 "구매 완료" 텍스트로 바꿀 수도 있음
@@ -170,6 +176,8 @@ public class UpgradeUIButtonBinder : MonoBehaviour
         {
             // 1. 업그레이드 적용
             UpgradeManager.Instance.ApplyUpgrade(data);
+
+            buttonSource.PlayOneShot(upgradeButtonSound, 0.3f);
 
             // 2. 🔥 모든 버튼 비활성화 (하나만 고를 수 있음)
             foreach (var slot in uiSlots)
