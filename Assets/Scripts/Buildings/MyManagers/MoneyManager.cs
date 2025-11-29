@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using System.Collections;
 
 public class MoneyManager : MonoBehaviour
 {
@@ -8,6 +9,10 @@ public class MoneyManager : MonoBehaviour
     public static Action OnMoneyChanged;
 
     public int Money { get; private set; }
+
+    public AudioSource moneyAudioSource;
+    public AudioClip moneyIncreaseSound;
+    public AudioClip moneyDecreaseSound;
 
     private void Awake()
     {
@@ -36,6 +41,12 @@ public class MoneyManager : MonoBehaviour
 
     private void ResultMoney()
     {
+        StartCoroutine(DelayAddMoney());
+    }
+
+    private IEnumerator DelayAddMoney()
+    {
+        yield return new WaitForSeconds(1f);
         AddMoney(200);
     }
 
@@ -48,6 +59,7 @@ public class MoneyManager : MonoBehaviour
     public void AddMoney(int amount)
     {
         Money += amount;
+        moneyAudioSource.PlayOneShot(moneyIncreaseSound, 0.15f);
         OnMoneyChanged?.Invoke();
     }
 
@@ -62,6 +74,7 @@ public class MoneyManager : MonoBehaviour
         if (Money >= amount)
         {
             Money -= amount;
+            moneyAudioSource.PlayOneShot(moneyDecreaseSound, 0.15f);
             OnMoneyChanged?.Invoke();
         }
         else
