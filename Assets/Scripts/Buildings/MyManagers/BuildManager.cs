@@ -23,8 +23,9 @@ public class BuildManager : MonoBehaviour
     private Camera mainCamera;
 
     [Header("Sounds")]
-    public AudioClip buildSuccessSound; // 인스펙터에서 타워 건설 소리(WAV) 연결
-    public AudioClip buildFailSound;    // 실패 소리 연결
+    public AudioSource buildAudioSource;
+    public AudioClip buildSuccessSound;
+    public AudioClip buildFailSound;
 
     // 타워 복구용 데이터
     [System.Serializable]
@@ -130,6 +131,10 @@ public class BuildManager : MonoBehaviour
         {
             PlaceTower();
         }
+        else
+        {
+            buildAudioSource.PlayOneShot(buildFailSound, 0.5f);
+        }
     }
 
     private void PlaceTower()
@@ -162,7 +167,7 @@ public class BuildManager : MonoBehaviour
 
         Debug.Log($"{currentBuildType} 설치 완료! 비용: {cost}");
 
-        SoundManager.Instance.PlaySFX(buildSuccessSound);
+        buildAudioSource.PlayOneShot(buildSuccessSound, 0.2f);
         
         // 건설 후 모드 종료 (연속 건설을 원하면 이 줄만 지우면 됨)
         ExitBuildMode();

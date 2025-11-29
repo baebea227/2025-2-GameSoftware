@@ -156,10 +156,6 @@ public class BuildUIButtonBinder : MonoBehaviour
         if(buildHelpPanel != null) 
         {
             buildHelpPanel.SetActive(false);
-            
-            // 건설 취소/완료 시 다시 텍스트 패널을 보여줄지 결정 (기획에 따라 다름)
-            // 보통 건설 모드가 끝나면 다시 타워 선택 텍스트가 보여야 한다면 아래 주석 해제
-            // ShowBuildText(); 
         }
     }
 }
