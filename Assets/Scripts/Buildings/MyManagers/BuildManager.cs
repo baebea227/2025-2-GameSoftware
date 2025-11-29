@@ -141,17 +141,20 @@ public class BuildManager : MonoBehaviour
         GameObject newTower = Instantiate(currentPrefab, previewObject.transform.position, Quaternion.identity);
 
         // 4. 기차에 부착 (Train 태그가 있다고 가정)
-        GameObject train = GameObject.FindWithTag("Train");
-        if (train != null)
+        // "Obstacle" 태그가 아닐 때만 -> 기차에 붙이고 & 복구 리스트에 저장
+        if (!currentPrefab.CompareTag("Obstacle"))
         {
-            newTower.transform.SetParent(train.transform);
-            
-            // 5. 복구 리스트에 저장
-            builtTowers.Add(new BuiltTowerInfo 
-            { 
-                towerPrefab = currentPrefab, 
-                posOnTrain = newTower.transform.localPosition 
-            });
+            GameObject train = GameObject.FindWithTag("Train");
+            if (train != null)
+            {
+                newTower.transform.SetParent(train.transform);
+                
+                builtTowers.Add(new BuiltTowerInfo 
+                { 
+                    towerPrefab = currentPrefab, 
+                    posOnTrain = newTower.transform.localPosition
+                });
+            }
         }
 
         Debug.Log($"{currentBuildType} 설치 완료! 비용: {cost}");
