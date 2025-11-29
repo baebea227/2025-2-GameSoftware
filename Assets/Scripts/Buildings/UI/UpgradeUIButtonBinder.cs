@@ -2,70 +2,223 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Linq; 
 
 public class UpgradeUIButtonBinder : MonoBehaviour
 {
-    // 버튼과 텍스트, 데이터를 묶어서 관리하기 위한 클래스
+    [Header("Mode Settings")]
+    [Tooltip("체크하면 상점 모드 (중복 구매 가능, 돈 체크), 끄면 레벨업 모드 (하나 고르면 끝)")]
+    public bool isShopMode = false; // 🔥 핵심 변수
+
+    [Header("Panel Reference")]
+    public GameObject upgradePanel; 
+
+    [Header("Data Source")]
+    public List<UpgradeDefinition> allUpgradePool;
+
+    [Header("UI Icons")]
+    public List<TargetIconData> iconDatabase;
+
+    [Header("UI Slots")]
+    public List<UpgradeSlot> uiSlots;
+
+    [System.Serializable]
+    public class TargetIconData
+    {
+        public UpgradeTarget target;
+        public Sprite icon;
+    }
+
     [System.Serializable]
     public class UpgradeSlot
     {
         public Button button;
-        public TextMeshProUGUI label;
-        public UpgradeDefinition data; // 인스펙터에서 미리 할당하거나, 코드로 주입 가능
+        public Image targetIconImage;
+        public TextMeshProUGUI infoText;
+        public GameObject costGroup; 
+        public TextMeshProUGUI costText; 
+        
+        [HideInInspector] public UpgradeDefinition assignedData; // 현재 슬롯에 할당된 데이터 기억용
     }
 
-    // 인스펙터에서 3개의 버튼 슬롯을 등록하세요
-    public List<UpgradeSlot> slots;
-
-    void Start()
+    void OnEnable()
     {
-        // 시작 시 각 버튼에 이벤트 연결
-        foreach (var slot in slots)
+        SetupRandomUpgrades();
+    }
+
+    public void SetupRandomUpgrades()
+    {
+        if (allUpgradePool.Count < uiSlots.Count) return;
+
+        var selectedUpgrades = allUpgradePool
+                                .OrderBy(x => System.Guid.NewGuid())
+                                .Take(uiSlots.Count)
+                                .ToList();
+
+        for (int i = 0; i < uiSlots.Count; i++)
         {
-            InitializeSlot(slot);
+            UpdateSlotUI(uiSlots[i], selectedUpgrades[i]);
         }
     }
 
-    void InitializeSlot(UpgradeSlot slot)
+    void UpdateSlotUI(UpgradeSlot slot, UpgradeDefinition data)
     {
-        if (slot.data == null) return;
+        slot.assignedData = data; // 🔥 데이터 저장 (나중에 Refresh 할 때 씀)
 
-        // 1. 스탯 종류에 따라 꼬리표(suffix)와 기호(sign) 결정
+        // 1. 아이콘 설정
+        Sprite icon = GetSpriteForTarget(data.target);
+        if (icon != null)
+        {
+            slot.targetIconImage.sprite = icon;
+            slot.targetIconImage.enabled = true;
+        }
+        else slot.targetIconImage.enabled = false;
+
+        // 2. 텍스트 설정
+        string statName = GetStatNameKR(data.stat);
+        string targetName = GetTargetNameKR(data.target);
+        string valueStr = "";
         string suffix = "";
 
-        switch (slot.data.stat)
+        if (data.type == UpgradeCalculationType.Multiplier)
         {
-            case UpgradeStat.Damage:
-            case UpgradeStat.AttackSpeed:
-            case UpgradeStat.Range:
-                suffix = "배 증가";
-                break;
-
-            case UpgradeStat.BuildCost:
-                suffix = "감소";
-                break;
+            valueStr = $"x {data.valueIncrease}";
+            suffix = "배"; 
         }
-        // 2. 텍스트 적용
-        // 예시 출력: "Damage (+5 증가)", "AttackSpeed (x1.1배 증가)", "BuildCost (-10 감소)"
-        slot.label.text = $"{slot.data.stat}\n{slot.data.valueIncrease} {suffix}";
-        
-        // 버튼 초기화
-        slot.button.interactable = true;
-        slot.button.onClick.RemoveAllListeners(); // 기존 리스너 제거 (중복 방지)
-        
-        // 클릭 이벤트 연결 (람다식 사용)
-        slot.button.onClick.AddListener(() => OnClick(slot.data));
+        else 
+        {
+            if (data.stat == UpgradeStat.BuildCost) valueStr = $"-{data.valueIncrease}";
+            else valueStr = $"+{data.valueIncrease}";
+        }
+
+        if (data.stat == UpgradeStat.BuildCost) suffix += " 감소";
+        else suffix += " 증가";
+
+        slot.infoText.text = $"[{targetName}]\n{statName}\n<size=150%>{valueStr}</size> {suffix}";
+
+        // 3. 가격 UI 설정
+        if (data.shopCost > 0)
+        {
+            if (slot.costGroup != null)
+            {
+                slot.costGroup.SetActive(true);
+                slot.costText.text = $"{data.shopCost} $";
+            }
+        }
+        else
+        {
+            if (slot.costGroup != null) slot.costGroup.SetActive(false);
+        }
+
+        // 4. 버튼 리스너 연결
+        slot.button.onClick.RemoveAllListeners();
+        // 🔥 수정됨: 클릭 시 데이터뿐만 아니라 '슬롯' 정보도 같이 넘김
+        slot.button.onClick.AddListener(() => OnUpgradeSelected(slot, data));
+
+        // 5. 초기 버튼 상태 설정 (돈 체크)
+        UpdateSingleSlotState(slot); 
     }
 
-    void OnClick(UpgradeDefinition selectedData)
+    // 슬롯 하나의 상태(돈 부족 여부)를 갱신하는 함수
+    void UpdateSingleSlotState(UpgradeSlot slot)
     {
-        // 1. 업그레이드 적용
-        UpgradeManager.Instance.ApplyUpgrade(selectedData);
+        if (slot.assignedData == null) return;
+        if (!slot.button.gameObject.activeSelf) return; // 이미 꺼진 버튼은 패스
 
-        // 2. 모든 버튼 비활성화 (중복 선택 방지)
-        foreach (var slot in slots)
+        // 상점 모드이고 가격이 있을 때만 돈 체크
+        if (isShopMode && slot.assignedData.shopCost > 0)
         {
-            slot.button.interactable = false;
+            bool hasEnoughMoney = MoneyManager.Instance.hasMoney(slot.assignedData.shopCost);
+            slot.button.interactable = hasEnoughMoney;
+
+            if (slot.costText != null)
+                slot.costText.color = hasEnoughMoney ? Color.white : Color.red;
+        }
+        else
+        {
+            // 상점 모드가 아니거나 무료면 항상 활성
+            slot.button.interactable = true;
+        }
+    }
+
+    // 🔥 핵심 수정: 슬롯(UI)과 데이터(Data)를 모두 받음
+    void OnUpgradeSelected(UpgradeSlot clickedSlot, UpgradeDefinition data)
+    {
+        // [상점 모드 로직]
+        if (isShopMode)
+        {
+            // 1. 돈 체크 및 차감
+            if (data.shopCost > 0)
+            {
+                if (!MoneyManager.Instance.hasMoney(data.shopCost)) return;
+                MoneyManager.Instance.SpendMoney(data.shopCost);
+            }
+
+            // 2. 업그레이드 적용
+            UpgradeManager.Instance.ApplyUpgrade(data);
+
+            // 3. 🔥 클릭한 버튼만 비활성화 (Sold Out 처리) -> 구매 완료된 느낌
+            clickedSlot.button.interactable = false;
+            // 필요하다면 버튼 자체를 숨기거나 "구매 완료" 텍스트로 바꿀 수도 있음
+            // clickedSlot.button.gameObject.SetActive(false); 
+
+            // 4. 🔥 남은 돈에 맞춰 다른 버튼들의 상태(색깔/활성여부) 갱신
+            RefreshAllSlotsState();
+        }
+        // [일반 레벨업 로직]
+        else
+        {
+            // 1. 업그레이드 적용
+            UpgradeManager.Instance.ApplyUpgrade(data);
+
+            // 2. 🔥 모든 버튼 비활성화 (하나만 고를 수 있음)
+            foreach (var slot in uiSlots)
+            {
+                if (slot.button != null) slot.button.interactable = false;
+            }
+
+            Debug.Log("레벨업 보상 선택 완료. 패널을 닫습니다.");
+             // Invoke("ClosePanel", 0.5f); // 필요 시 자동 닫기
+        }
+    }
+
+    // 구매 후 모든 버튼의 상태(돈 부족 여부)를 다시 검사
+    void RefreshAllSlotsState()
+    {
+        foreach (var slot in uiSlots)
+        {
+            // 이미 구매해서 비활성화된 버튼은 건드리지 않음
+            if (slot.button.interactable == false) continue;
+
+            UpdateSingleSlotState(slot);
+        }
+    }
+
+    // ... (유틸리티 함수 생략: GetSpriteForTarget, GetTargetNameKR, GetStatNameKR) ...
+    private Sprite GetSpriteForTarget(UpgradeTarget target) 
+    { 
+        var data = iconDatabase.Find(x => x.target == target);
+        return data != null ? data.icon : null;
+    }
+    private string GetTargetNameKR(UpgradeTarget target)
+    {
+        switch (target)
+        {
+            case UpgradeTarget.RifleTower: return "라이플타워";
+            case UpgradeTarget.FlameTower: return "화염방사기";
+            case UpgradeTarget.BarbedWire: return "철조망";
+            default: return target.ToString();
+        }
+    }
+    private string GetStatNameKR(UpgradeStat stat)
+    {
+        switch (stat)
+        {
+            case UpgradeStat.Damage: return "공격력";
+            case UpgradeStat.AttackSpeed: return "공격 속도";
+            case UpgradeStat.Range: return "사거리";
+            case UpgradeStat.BuildCost: return "건설 비용";
+            default: return stat.ToString();
         }
     }
 }

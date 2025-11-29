@@ -7,7 +7,7 @@ public class MoneyManager : MonoBehaviour
 
     public static Action OnMoneyChanged;
 
-    public int Money { get; private set; } = 500;
+    public int Money { get; private set; }
 
     private void Awake()
     {
@@ -25,16 +25,23 @@ public class MoneyManager : MonoBehaviour
     public void OnEnable()
     {
         FlowManager.OnStartNewGame += ResetMoney;
+        FlowManager.OnBattleEnd += ResultMoney;
     }
 
     public void OnDisable()
     {
         FlowManager.OnStartNewGame -= ResetMoney;
+        FlowManager.OnBattleEnd -= ResultMoney;
+    }
+
+    private void ResultMoney()
+    {
+        AddMoney(200);
     }
 
     private void ResetMoney()
     {
-        Money = 500;
+        Money = 200;
         OnMoneyChanged?.Invoke();
     }
 

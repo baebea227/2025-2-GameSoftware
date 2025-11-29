@@ -4,8 +4,6 @@ using UnityEngine.UIElements;
 
 public class FlameTower : Building
 {
-    private FlameTowerData towerData;
-
     private float fireCooldown = 0f;
     private CircleCollider2D rangeCollider;
     private List<Zombie> zombiesInRange = new List<Zombie>();
@@ -15,14 +13,16 @@ public class FlameTower : Building
 
     private Animator flameAnimator;
 
+    private TowerRuntimeStats Stats => UpgradeManager.Instance.currentFlameStats;
+    private float coneAngle = 80;
+
     protected override void Awake()
     {
         base.Awake();
-        towerData = data as FlameTowerData;
 
         rangeCollider = GetComponent<CircleCollider2D>();
         rangeCollider.isTrigger = true;
-        rangeCollider.radius = towerData.range;
+        rangeCollider.radius = Stats.range;
 
         flameAnimator = GetComponentInChildren<Animator>();
 
@@ -47,9 +47,9 @@ public class FlameTower : Building
         {            
             if (target != null)
             {
-                List<Zombie> targets = GetZombiesInCone(target, towerData.coneAngle);
+                List<Zombie> targets = GetZombiesInCone(target, coneAngle);
                 SplashAttack(targets);
-                fireCooldown = 1f / towerData.fireRate;
+                fireCooldown = 1f / Stats.fireRate;
             }
         }
 
@@ -68,8 +68,8 @@ public class FlameTower : Building
     {
         foreach (var zombie in targets)
         {
-            zombie.TakeDamage(towerData.damage);
-            Debug.Log($"[FlameTower] {zombie.name}에게 {towerData.damage} 데미지");
+            zombie.TakeDamage(Stats.damage);
+            Debug.Log($"[FlameTower] {zombie.name}에게 {Stats.damage} 데미지");
         }
     }
 
