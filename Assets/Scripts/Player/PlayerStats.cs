@@ -12,12 +12,15 @@ public class PlayerStats : MonoBehaviour
     public Animator anim;
     private int playerLayer;
     private int zombieLayer;
+    private Rigidbody2D rd;
     private PlayerController controller;
     public Weapon weapon;
 
 
+
     void Awake()
     {   
+        rd = GetComponent<Rigidbody2D>();
         controller = GetComponent<PlayerController>();
         playerLayer = LayerMask.NameToLayer("Player");
         zombieLayer = LayerMask.NameToLayer("Enemy"); 
@@ -75,6 +78,7 @@ public class PlayerStats : MonoBehaviour
         Debug.Log("게임 오버");
         controller.enabled = false;
         weapon.enabled = false;
+        rd.bodyType = RigidbodyType2D.Static;
         anim.SetTrigger("die");
     }
 

@@ -1,15 +1,13 @@
 using UnityEngine;
-using TMPro;
+using System;
 
 public class MoneyManager : MonoBehaviour
 {
     public static MoneyManager Instance { get; private set; }
 
-    public GameObject moneyPanelPrefab;
-    private TextMeshProUGUI moneyText;
-    private GameObject moneyPanelInstance;
+    public static Action OnMoneyChanged;
 
-    public int Money { get; private set; } = 500;
+    public int Money { get; private set; }
 
     private void Awake()
     {
@@ -26,30 +24,31 @@ public class MoneyManager : MonoBehaviour
 
     public void OnEnable()
     {
-        GameSceneManager.OnMainSceneReady += OpenMoneyPanel;
+        FlowManager.OnStartNewGame += ResetMoney;
+        FlowManager.OnBattleEnd += ResultMoney;
     }
 
     public void OnDisable()
     {
-        GameSceneManager.OnMainSceneReady -= OpenMoneyPanel;
+        FlowManager.OnStartNewGame -= ResetMoney;
+        FlowManager.OnBattleEnd -= ResultMoney;
     }
 
-    public void OpenMoneyPanel()
+    private void ResultMoney()
     {
-        if (moneyPanelPrefab != null)
-        {
-            moneyPanelInstance = Instantiate(moneyPanelPrefab);
-            moneyPanelInstance.transform.SetParent(GameObject.Find("Canvas").transform, false);
+        AddMoney(200);
+    }
 
-            moneyText = moneyPanelInstance.GetComponentInChildren<TextMeshProUGUI>();
-            UpdateMoneyText();
-        }
+    private void ResetMoney()
+    {
+        Money = 200;
+        OnMoneyChanged?.Invoke();
     }
 
     public void AddMoney(int amount)
     {
         Money += amount;
-        UpdateMoneyText();
+        OnMoneyChanged?.Invoke();
     }
 
     public bool hasMoney(int amount)
@@ -63,19 +62,11 @@ public class MoneyManager : MonoBehaviour
         if (Money >= amount)
         {
             Money -= amount;
+            OnMoneyChanged?.Invoke();
         }
         else
         {
             Debug.LogWarning("[MoneyManager] 재화가 부족합니다. (현재 재화: " + Money + ", 필요 재화: " + amount + ")");
-        }
-        UpdateMoneyText();
-    }
-
-    private void UpdateMoneyText()
-    {
-        if (moneyText != null)
-        {
-            moneyText.text = Money.ToString();
         }
     }
 }
