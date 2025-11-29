@@ -53,7 +53,7 @@ public class Train : MonoBehaviour
             trainArriveSource.pitch = 1f;
             
             // [수정] 0 에서 maxVolume 으로 페이드 인
-            StartCoroutine(FadeSound(trainArriveSource, 0f, maxVolume, 1f));
+            StartCoroutine(PlayArriveSoundSequence());
         }
     }
 
@@ -144,5 +144,12 @@ public class Train : MonoBehaviour
         {
             source.Stop();
         }
+    }
+
+    IEnumerator PlayArriveSoundSequence()
+    {
+        yield return StartCoroutine(FadeSound(trainArriveSource, 0f, maxVolume, 1f));
+        yield return new WaitForSeconds(2f);
+        yield return StartCoroutine(FadeSound(trainArriveSource, maxVolume, 0f, 2f));
     }
 }
