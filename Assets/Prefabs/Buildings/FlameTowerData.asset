@@ -12,10 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1b07e74e10aa0d4181b56e2a8b836e5, type: 3}
   m_Name: FlameTowerData
   m_EditorClassIdentifier: 
-  buildingName: FlameTower1
+  buildingName: FlameTower
   buildCost: 100
-  pivotOffset: {x: 0, y: 0}
-  damage: 2
+  damage: 5
   fireRate: 3
-  range: 1.5
-  coneAngle: 70
+  range: 2.7
