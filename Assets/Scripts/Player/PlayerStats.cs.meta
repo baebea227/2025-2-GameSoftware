@@ -3,7 +3,11 @@ guid: 8c669bc82f3d8d74cb9bb6ceeb45c812
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - sr: {instanceID: 0}
+  - anim: {instanceID: 0}
+  - weapon: {instanceID: 0}
+  - DieBGM: {fileID: 8300000, guid: b3837269f919fcc44883a8876801bb67, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

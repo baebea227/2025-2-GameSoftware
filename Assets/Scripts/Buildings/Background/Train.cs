@@ -53,7 +53,7 @@ public class Train : MonoBehaviour
             trainArriveSource.pitch = 1f;
             
             // [수정] 0 에서 maxVolume 으로 페이드 인
-            StartCoroutine(FadeSound(trainArriveSource, 0f, maxVolume, 2f));
+            StartCoroutine(FadeSound(trainArriveSource, 0f, maxVolume, 1f));
         }
     }
 
