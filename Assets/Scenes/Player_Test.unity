@@ -174,10 +174,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 7752331880411644668, guid: 0a707fcb5e4777642bbadbc05ea3957b, type: 3}
-      propertyPath: hpBar
-      value: 
-      objectReference: {fileID: 7316332652319110895, guid: bda82646d2bf4f24584a0f6a6e8e7758, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
