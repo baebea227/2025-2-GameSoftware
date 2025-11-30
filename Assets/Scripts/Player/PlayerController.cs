@@ -23,6 +23,7 @@ public class PlayerController : MonoBehaviour
     private bool isFire = false;
     private Coroutine fireRoutine;
 
+
     void Awake()
     {
         rd = GetComponent<Rigidbody2D>();
