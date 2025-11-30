@@ -8890,9 +8890,9 @@ MonoBehaviour:
   - {fileID: 8322949903227868274, guid: 1a3cce5fdbdacf34f9de01ca58665a69, type: 3}
   areas:
   - center: {x: 0, y: 3.2}
-    size: {x: 17, y: 0.2}
+    size: {x: 16, y: 0.2}
   - center: {x: 0, y: -3}
-    size: {x: 17, y: 1.6}
+    size: {x: 16, y: 1.6}
   minDistance: 2.5
   maxAttempts: 4
 --- !u!4 &506815752
