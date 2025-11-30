@@ -14,6 +14,8 @@ public class Weapon : MonoBehaviour
     public Transform childTransform;
     public WeaponStat stat;
     public Animator anim;
+    public AudioSource FireAudioSource ;
+    public AudioClip FireSound;
     SpriteRenderer sr;
     private bool canShoot = true;
 
@@ -66,6 +68,7 @@ public class Weapon : MonoBehaviour
     private IEnumerator FireCoolTime()
     {
         canShoot = false;
+        FireAudioSource.PlayOneShot(FireSound);
         yield return new WaitForSeconds(stat.fireInterval);
         canShoot = true;
     }
