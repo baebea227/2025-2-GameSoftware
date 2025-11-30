@@ -30,11 +30,24 @@ public class MoneyManager : MonoBehaviour
     public void OnEnable()
     {
         FlowManager.OnStartNewGame += ResetMoney;
+        FlowManager.OnBattleEnd += ResultMoney;
     }
 
     public void OnDisable()
     {
         FlowManager.OnStartNewGame -= ResetMoney;
+        FlowManager.OnBattleEnd -= ResultMoney;
+    }
+
+    private void ResultMoney()
+    {
+        StartCoroutine(DelayAddMoney());
+    }
+
+    private IEnumerator DelayAddMoney()
+    {
+        yield return new WaitForSeconds(1f);
+        AddMoney(200);
     }
 
     private void ResetMoney()
