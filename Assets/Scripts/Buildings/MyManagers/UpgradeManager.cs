@@ -10,7 +10,6 @@ public class TowerRuntimeStats
     public int buildCost;
     public float slowFactor;
 
-    // 복사 생성자 (초기화 편의용)
     public void CopyFrom(RifleTowerData data)
     {
         damage = data.damage;
@@ -68,15 +67,12 @@ public class UpgradeManager : MonoBehaviour {
         FlowManager.OnStartNewGame -= InitializeAllStats;
     }
 
-    // 🔥 핵심: 초기화 함수 (게임 시작 / 재시작 시 호출)
     public void InitializeAllStats()
     {
-        // 1. 객체 생성 (또는 재할당)
         currentRifleStats = new TowerRuntimeStats();
         currentFlameStats = new TowerRuntimeStats();
         currentBarbedWireStats = new TowerRuntimeStats();
 
-        // 2. 원본 SO에서 값 복사해오기
         currentRifleStats.CopyFrom(rifleTowerSource);
         currentFlameStats.CopyFrom(flameTowerSource);
         currentBarbedWireStats.CopyFrom(barbedWireSource);
