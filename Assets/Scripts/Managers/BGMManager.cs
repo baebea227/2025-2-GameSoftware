@@ -63,10 +63,13 @@ public class BGMManager
         _bgmTable = new Dictionary<string, BgmInfo>
         {
             { "MainMenu", new BgmInfo("Sound/music-loop-bundle-download_2024_q4/MainSceneBGM", 0.4f) },
+            { GameSceneManager.MapSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/SampleSceneBGM", 0.4f) },
             { GameSceneManager.BattleSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/SampleSceneBGM", 0.4f) },
             { GameSceneManager.StoreSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/ShopBGM", 0.4f) },
             { GameSceneManager.UpgradeSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/ShopBGM", 0.4f) },
-            { GameSceneManager.RestSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/ShopBGM", 0.4f) }
+            { GameSceneManager.RestSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/RestSceneBGM", 0.4f) },
+            { GameSceneManager.BossSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/Dawn", 1f) },
+            { GameSceneManager.GameOverScene, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/PlayerDieBGM", 1f) },
         };
     }
 

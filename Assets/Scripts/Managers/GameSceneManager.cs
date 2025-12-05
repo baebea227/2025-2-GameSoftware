@@ -12,8 +12,8 @@ public class GameSceneManager
     public static string StoreSceneName = "ShopScene";
     public static string RestSceneName = "RestScene";
     public static string UpgradeSceneName = "UpgradeScene";
-    public static string RandomEventSceneName = "RandomEventScene";
     public static string BossSceneName = "VictoryScene";
+    public static string GameOverScene = "GameOverScene";
 
     // 페이드 관련
     private CanvasGroup _fadeCanvasGroup;

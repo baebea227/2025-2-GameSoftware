@@ -82,6 +82,7 @@ public class FlowManager
     public void CheckResult()
     {
         OnMainSceneEnd?.Invoke();
+        level++;
     }
 
     private void TryEndBattle()
@@ -96,8 +97,6 @@ public class FlowManager
 
         // 외부로 전투 종료 이벤트 발행
         OnBattleEnd?.Invoke();
-
-        level++;
     }
 
     // 👇 적이 죽을 때 호출하는 공개 정적 메서드
