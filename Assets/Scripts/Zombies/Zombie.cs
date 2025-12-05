@@ -8,12 +8,16 @@ public class Zombie : MonoBehaviour
     public ZombieStat zombieStat;
 
     [Header("보스 여부")]
+    public bool isBoss = false;
+
     [Header("SFX")]
     [SerializeField] private AudioClip hitSFX;
     [SerializeField] private AudioClip deathSFX;
-        
-    public bool isBoss = false;
-    
+
+    [Header("SFX Volume")]
+    [Range(0f, 1f)] public float hitVolume = 0.8f;
+    [Range(0f, 1f)] public float deathVolume = 1f;
+
     // 스탯
     private float health;
     private float currentHealth;
@@ -116,7 +120,6 @@ public class Zombie : MonoBehaviour
             setter.target = targetTr;
     }
 
-
     private void UpdateAnimator()
     {
         if (animator == null || aiPath == null) return;
@@ -131,7 +134,6 @@ public class Zombie : MonoBehaviour
         bool moving = vel.sqrMagnitude > 0.01f;
         animator.SetBool("IsMoving", moving);
 
-        // 일반
         if (!isBoss)
         {
             if (moving)
@@ -189,7 +191,6 @@ public class Zombie : MonoBehaviour
 
     private IEnumerator AttackRoutine()
     {
-        // 이미 죽었거나 타겟 없으면 바로 종료
         if (isDead || targetTr == null)
         {
             isAttacking = false;
@@ -199,15 +200,10 @@ public class Zombie : MonoBehaviour
         isAttacking = true;
         aiPath.canMove = false;
 
-        // 공격 
         if (!isBoss)
-        {
             animator.SetTrigger("Attack");
-        }
         else
-        {
             animator.Play("Attack_Right", 0, 0f);
-        }
 
         float hitDelay = 0.25f;
         float t = 0f;
@@ -222,7 +218,6 @@ public class Zombie : MonoBehaviour
                 yield break;
             }
 
-            // 플레이어가 너무 멀어지면 공격 캔슬
             Vector2 diff = (Vector2)targetTr.position - (Vector2)transform.position;
             if (diff.sqrMagnitude > rangeSqr)
             {
@@ -239,9 +234,7 @@ public class Zombie : MonoBehaviour
         {
             PlayerStats p = targetTr.GetComponent<PlayerStats>();
             if (p != null)
-            {
                 p.TakeDamage(damage);
-            }
         }
 
         float recover = 0.35f;
@@ -257,7 +250,6 @@ public class Zombie : MonoBehaviour
             yield return null;
         }
 
-        // 공격 종료
         isAttacking = false;
         lastAttackTime = Time.time;
         if (!isDead)
@@ -269,7 +261,7 @@ public class Zombie : MonoBehaviour
         if (isDead) return;
 
         if (hitSFX != null)
-            SoundManager.Instance.PlaySFX(hitSFX);
+            AudioSource.PlayClipAtPoint(hitSFX, transform.position, hitVolume);
 
         currentHealth -= dmg;
 
@@ -287,40 +279,40 @@ public class Zombie : MonoBehaviour
             Die();
     }
 
-        private void Die()
-        {
-            if (isDead) return;
+    private void Die()
+    {
+        if (isDead) return;
 
-            isDead = true;
-            isAttacking = false;
-            aiPath.canMove = false;
+        isDead = true;
+        isAttacking = false;
+        aiPath.canMove = false;
 
-            animator.SetBool("IsMoving", false);
+        animator.SetBool("IsMoving", false);
 
-            if (!isBoss)
-                animator.SetTrigger("Die");
-            else
-                animator.Play("Death_Right");
+        if (!isBoss)
+            animator.SetTrigger("Die");
+        else
+            animator.Play("Death_Right");
 
         if (deathSFX != null)
-            SoundManager.Instance.PlaySFX(deathSFX);
+            AudioSource.PlayClipAtPoint(deathSFX, transform.position, deathVolume);
 
         if (hpBar != null)
-                hpBar.removeHPBar();
+            hpBar.removeHPBar();
 
-            if (deathBloodDecalPrefab != null)
-            {
-                Quaternion rot = Quaternion.Euler(0, 0, Random.Range(0f, 360f));
-                Instantiate(
-                    deathBloodDecalPrefab,
-                    new Vector3(transform.position.x, transform.position.y, 0.1f),
-                    rot
-                );
-            }
-
-            Manager.Flow.EnemyDied();
-            StartCoroutine(DeathRoutine());
+        if (deathBloodDecalPrefab != null)
+        {
+            Quaternion rot = Quaternion.Euler(0, 0, Random.Range(0f, 360f));
+            Instantiate(
+                deathBloodDecalPrefab,
+                new Vector3(transform.position.x, transform.position.y, 0.1f),
+                rot
+            );
         }
+
+        Manager.Flow.EnemyDied();
+        StartCoroutine(DeathRoutine());
+    }
 
     private IEnumerator DeathRoutine()
     {
