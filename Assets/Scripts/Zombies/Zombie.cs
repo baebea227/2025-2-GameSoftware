@@ -8,8 +8,12 @@ public class Zombie : MonoBehaviour
     public ZombieStat zombieStat;
 
     [Header("보스 여부")]
+    [Header("SFX")]
+    [SerializeField] private AudioClip hitSFX;
+    [SerializeField] private AudioClip deathSFX;
+        
     public bool isBoss = false;
-
+    
     // 스탯
     private float health;
     private float currentHealth;
@@ -264,6 +268,9 @@ public class Zombie : MonoBehaviour
     {
         if (isDead) return;
 
+        if (hitSFX != null)
+            SoundManager.Instance.PlaySFX(hitSFX);
+
         currentHealth -= dmg;
 
         if (BloodFX != null)
@@ -295,7 +302,10 @@ public class Zombie : MonoBehaviour
             else
                 animator.Play("Death_Right");
 
-            if (hpBar != null)
+        if (deathSFX != null)
+            SoundManager.Instance.PlaySFX(deathSFX);
+
+        if (hpBar != null)
                 hpBar.removeHPBar();
 
             if (deathBloodDecalPrefab != null)
