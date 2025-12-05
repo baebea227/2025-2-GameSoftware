@@ -7,13 +7,13 @@ using UnityEngine.UI;
 public class GameSceneManager
 {
     // 씬 이름들 (빌드 세팅에 등록된 이름과 일치해야 함)
-    public string MapSceneName = "MapScene";
-    public string BattleSceneName = "SampleScene";
-    public string StoreSceneName = "ShopScene";
-    public string RestSceneName = "RestScene";
-    public string UpgradeSceneName = "UpgradeScene";
-    public string RandomEventSceneName = "RandomEventScene";
-    public string BossSceneName = "VictoryScene";
+    public static string MapSceneName = "MapScene";
+    public static string BattleSceneName = "SampleScene";
+    public static string StoreSceneName = "ShopScene";
+    public static string RestSceneName = "RestScene";
+    public static string UpgradeSceneName = "UpgradeScene";
+    public static string RandomEventSceneName = "RandomEventScene";
+    public static string BossSceneName = "VictoryScene";
 
     // 페이드 관련
     private CanvasGroup _fadeCanvasGroup;

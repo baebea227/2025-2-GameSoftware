@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class GameStartHandler : MonoBehaviour
 {
+    private void Awake()
+    {
+        Manager.Instance.Call();
+    }
     public void StartGame()
     {
         Manager.Flow.StartNewGame();
