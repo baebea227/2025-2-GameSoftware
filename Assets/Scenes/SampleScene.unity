@@ -8891,8 +8891,8 @@ MonoBehaviour:
   areas:
   - center: {x: 0, y: 3.2}
     size: {x: 16, y: 0.05}
-  - center: {x: 0, y: -3}
-    size: {x: 16, y: 1.6}
+  - center: {x: 0, y: -2.9}
+    size: {x: 16, y: 1.4}
   minDistance: 2.5
   maxAttempts: 4
 --- !u!4 &506815752

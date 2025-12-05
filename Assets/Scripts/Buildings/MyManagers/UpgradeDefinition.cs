@@ -1,4 +1,6 @@
-// 업그레이드할 대상 (어떤 건물을 강화할 것인가)
+// 20223085 배상혁
+
+// 업그레이드할 대상
 public enum UpgradeTarget
 {
     RifleTower,
