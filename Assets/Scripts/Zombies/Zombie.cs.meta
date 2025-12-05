@@ -3,7 +3,12 @@ guid: 97a9c2e8d6b4370439139dc7a18f0c0d
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - zombieStat: {instanceID: 0}
+  - hitSFX: {fileID: 8300000, guid: 8fe38349f37cd0c4182cc8fda5c43479, type: 3}
+  - deathSFX: {fileID: 8300000, guid: 021849de5a3f36245a6966976127ffee, type: 3}
+  - BloodFX: {instanceID: 0}
+  - deathBloodDecalPrefab: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

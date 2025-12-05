@@ -290,6 +290,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   zombieStat: {fileID: 11400000, guid: 3ff15821cdde5874a949c9a9d12cbc3c, type: 2}
+  hitSFX: {fileID: 8300000, guid: 8fe38349f37cd0c4182cc8fda5c43479, type: 3}
+  deathSFX: {fileID: 8300000, guid: 021849de5a3f36245a6966976127ffee, type: 3}
   isBoss: 0
   BloodFX: {fileID: 3105391117782150095, guid: d915ab4553f7ada4fb5461871c4fa706, type: 3}
   deathBloodDecalPrefab: {fileID: 1343785283519169456, guid: e12fa0d154c41734cacbb20c484f2a03, type: 3}
