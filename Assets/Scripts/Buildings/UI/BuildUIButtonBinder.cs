@@ -1,3 +1,5 @@
+// 20223085 배상혁
+
 using UnityEngine;
 using System;
 using UnityEngine.UI;
@@ -9,7 +11,7 @@ public class BuildUIButtonBinder : MonoBehaviour
     [Tooltip("타워 선택 패널 (전체 부모)")]
     public GameObject buildMenuPanel; 
     public GameObject buildTextPanel;
-    public GameObject buildHelpPanel; // 건설 모드 진입 시 띄울 도움말(우클릭 취소 등)
+    public GameObject buildHelpPanel;
 
     public static Action OnBattleStart;
 
@@ -37,7 +39,6 @@ public class BuildUIButtonBinder : MonoBehaviour
     
     void Start()
     {
-        // 버튼 리스너 연결
         onBattleStartButton.onClick.AddListener(OnBattleStartButtonClicked);
         rifleTowerButton.onClick.AddListener(OnRifleTowerButtonClicked);
         flameTowerButton.onClick.AddListener(OnFlameTowerButtonClicked);
@@ -51,13 +52,12 @@ public class BuildUIButtonBinder : MonoBehaviour
         flameTowerButton.interactable = false;
         barbedWireButton.interactable = false;
 
-        // 텍스트 초기화 (업그레이드 매니저에서 현재 가격 가져오기)
+        // 텍스트 초기화
         UpdatePriceTexts();
     }
 
     private void UpdatePriceTexts()
     {
-        // UpgradeManager가 초기화된 상태여야 안전함
         if (UpgradeManager.Instance != null)
         {
             rifleTowerText.text = $"{UpgradeManager.Instance.currentRifleStats.buildCost} $";
@@ -71,7 +71,6 @@ public class BuildUIButtonBinder : MonoBehaviour
         Train.OnTrainArrived += ApplyUnlockState;
         BuildManager.OnExitBuildMode += HideHelpPanel;
         
-        // 혹시 씬이 켜질 때마다 가격을 갱신하고 싶다면 여기서 호출
         UpdatePriceTexts(); 
     }
 
@@ -103,7 +102,6 @@ public class BuildUIButtonBinder : MonoBehaviour
         OnBattleStart?.Invoke();
     }
 
-    // 🔥 수정됨: EnterBuildMode에 Enum 타입(UpgradeTarget)을 함께 전달
     public void OnRifleTowerButtonClicked()
     {
         buildManager.EnterBuildMode(rifleTowerPrefab, UpgradeTarget.RifleTower);
@@ -125,7 +123,6 @@ public class BuildUIButtonBinder : MonoBehaviour
         ToggleBuildUI();
     }
 
-    // 중복되는 UI 전환 로직을 함수로 묶음
     private void ToggleBuildUI()
     {
         if(buildTextPanel != null) buildTextPanel.SetActive(false);
@@ -134,7 +131,6 @@ public class BuildUIButtonBinder : MonoBehaviour
 
     public void ShowBuildMenu()
     {
-        // transform 바로 아래 자식들만 켬
         foreach (Transform child in transform)
         {
             child.gameObject.SetActive(true);

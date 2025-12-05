@@ -1338,6 +1338,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 346784789689757148, guid: 18f62cbcf4f480e4e9428f4a8364da36, type: 3}
+      propertyPath: resultMoneyText
+      value: 
+      objectReference: {fileID: 2102356342}
     - target: {fileID: 2615051471842416713, guid: 18f62cbcf4f480e4e9428f4a8364da36, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -8890,9 +8894,9 @@ MonoBehaviour:
   - {fileID: 8322949903227868274, guid: 1a3cce5fdbdacf34f9de01ca58665a69, type: 3}
   areas:
   - center: {x: 0, y: 3.2}
-    size: {x: 16, y: 0.2}
-  - center: {x: 0, y: -3}
-    size: {x: 16, y: 1.6}
+    size: {x: 16, y: 0.05}
+  - center: {x: 0, y: -2.9}
+    size: {x: 16, y: 1.4}
   minDistance: 2.5
   maxAttempts: 4
 --- !u!4 &506815752

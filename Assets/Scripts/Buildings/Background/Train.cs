@@ -1,3 +1,5 @@
+// 20223085 배상혁
+
 using UnityEngine;
 using System;
 using System.Collections;
@@ -52,8 +54,8 @@ public class Train : MonoBehaviour
             trainArriveSource.loop = true;
             trainArriveSource.pitch = 1f;
             
-            // [수정] 0 에서 maxVolume 으로 페이드 인
-            StartCoroutine(FadeSound(trainArriveSource, 0f, maxVolume, 1f));
+            // 0 에서 maxVolume 으로 페이드 인
+            StartCoroutine(PlayArriveSoundSequence());
         }
     }
 
@@ -68,7 +70,7 @@ public class Train : MonoBehaviour
             trainDepartSource.loop = true;
             trainDepartSource.pitch = 0.5f;
             
-            // [수정] maxVolume 에서 0 으로 페이드 아웃
+            // maxVolume 에서 0 으로 페이드 아웃
             StartCoroutine(FadeSound(trainDepartSource, maxVolume, 0f, 4f));
         }
     }
@@ -144,5 +146,12 @@ public class Train : MonoBehaviour
         {
             source.Stop();
         }
+    }
+
+    IEnumerator PlayArriveSoundSequence()
+    {
+        yield return StartCoroutine(FadeSound(trainArriveSource, 0f, maxVolume, 1f));
+        yield return new WaitForSeconds(2f);
+        yield return StartCoroutine(FadeSound(trainArriveSource, maxVolume, 0f, 2f));
     }
 }
