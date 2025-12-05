@@ -1,11 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
 
 public class OpenResultPage : MonoBehaviour
 {
     [SerializeField]
     private GameObject resultRoot;
+    public TextMeshProUGUI resultMoneyText;
     private void OnEnable()
     {
         if (resultRoot != null)
@@ -25,7 +28,10 @@ public class OpenResultPage : MonoBehaviour
         yield return new WaitForSeconds(1f);
         if (resultRoot != null)
         {
+            int resultMoney = 50 + Manager.Flow.GetCurrentLevel() * 50;
+            if(resultMoneyText != null) resultMoneyText.text = resultMoney + " $";
             resultRoot.SetActive(true);
+            MoneyManager.Instance.AddMoney(resultMoney);
         }
         yield break;
     }
