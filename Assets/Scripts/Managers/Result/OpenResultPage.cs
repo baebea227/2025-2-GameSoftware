@@ -23,11 +23,19 @@ public class OpenResultPage : MonoBehaviour
         StartCoroutine(WaitAndOpen());
     }
 
+    
     private IEnumerator WaitAndOpen()
     {
         yield return new WaitForSeconds(1f);
+        // 보스 스테이지 보상창 비활성화
+        if(Manager.Flow.GetCurrentLevel() == 5)  {
+            Manager.Flow.GotoNextNode();
+            Manager.Flow.CheckResult();
+            yield break;
+        }
         if (resultRoot != null)
         {
+            // 보상 재화 적용
             int resultMoney = 50 + Manager.Flow.GetCurrentLevel() * 50;
             if(resultMoneyText != null) resultMoneyText.text = resultMoney + " $";
             resultRoot.SetActive(true);
