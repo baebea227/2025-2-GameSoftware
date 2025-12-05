@@ -1,3 +1,5 @@
+// 20223085 배상혁
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -17,10 +19,15 @@ public class BuildManager : MonoBehaviour
     // 현재 건설 중인 타워 정보
     private GameObject currentPrefab;
     private GameObject previewObject;
-    private UpgradeTarget currentBuildType; // 🔥 현재 짓고 있는 게 뭔지 기억
+    private UpgradeTarget currentBuildType;
 
     private bool isBuildMode = false;
     private Camera mainCamera;
+
+    [Header("Sounds")]
+    public AudioSource buildAudioSource;
+    public AudioClip buildSuccessSound;
+    public AudioClip buildFailSound;
 
     // 타워 복구용 데이터
     [System.Serializable]
@@ -41,19 +48,15 @@ public class BuildManager : MonoBehaviour
     void OnEnable()
     {
         GameSceneManager.OnMainSceneReady += RebuildTowers;
-        // FlowManager가 없다면 주석 처리 하세요
-        // FlowManager.OnStartNewGame += ResetTowers; 
+        FlowManager.OnStartNewGame += ResetTowers; 
     }
 
     void OnDisable() 
     {
         GameSceneManager.OnMainSceneReady -= RebuildTowers;
-        // FlowManager.OnStartNewGame -= ResetTowers;
+        FlowManager.OnStartNewGame -= ResetTowers;
     }
 
-    // ---------------------- 건설 모드 진입 ----------------------
-
-    // 🔥 변경됨: 프리팹과 함께 '어떤 타워인지(Enum)'를 받아야 함
     public void EnterBuildMode(GameObject prefab, UpgradeTarget type)
     {
         // 1. 현재 업그레이드 매니저에서 비용 가져오기
@@ -86,7 +89,7 @@ public class BuildManager : MonoBehaviour
     {
         previewObject = Instantiate(currentPrefab);
 
-        // 기능 비활성화 (스크립트, 콜라이더 등)
+        // 기능 비활성화
         foreach (var col in previewObject.GetComponentsInChildren<Collider2D>()) col.enabled = false;
         foreach (var script in previewObject.GetComponentsInChildren<MonoBehaviour>()) script.enabled = false;
 
@@ -98,8 +101,6 @@ public class BuildManager : MonoBehaviour
             sr.color = c;
         }
     }
-
-    // ---------------------- 메인 루프 ----------------------
 
     private void Update()
     {
@@ -127,6 +128,10 @@ public class BuildManager : MonoBehaviour
         {
             PlaceTower();
         }
+        else
+        {
+            if(buildAudioSource != null) buildAudioSource.PlayOneShot(buildFailSound, 0.5f);
+        }
     }
 
     private void PlaceTower()
@@ -140,27 +145,29 @@ public class BuildManager : MonoBehaviour
         // 3. 실제 생성
         GameObject newTower = Instantiate(currentPrefab, previewObject.transform.position, Quaternion.identity);
 
-        // 4. 기차에 부착 (Train 태그가 있다고 가정)
-        GameObject train = GameObject.FindWithTag("Train");
-        if (train != null)
+        // "Obstacle" 태그가 아닐 때만 -> 기차에 붙이고 & 복구 리스트에 저장
+        if (!currentPrefab.CompareTag("Obstacle"))
         {
-            newTower.transform.SetParent(train.transform);
-            
-            // 5. 복구 리스트에 저장
-            builtTowers.Add(new BuiltTowerInfo 
-            { 
-                towerPrefab = currentPrefab, 
-                posOnTrain = newTower.transform.localPosition 
-            });
+            GameObject train = GameObject.FindWithTag("Train");
+            if (train != null)
+            {
+                newTower.transform.SetParent(train.transform);
+                
+                builtTowers.Add(new BuiltTowerInfo 
+                { 
+                    towerPrefab = currentPrefab, 
+                    posOnTrain = newTower.transform.localPosition
+                });
+            }
         }
 
         Debug.Log($"{currentBuildType} 설치 완료! 비용: {cost}");
+
+        if(buildAudioSource != null) buildAudioSource.PlayOneShot(buildSuccessSound, 0.2f);
         
-        // 건설 후 모드 종료 (연속 건설을 원하면 이 줄만 지우면 됨)
+        // 건설 후 모드 종료
         ExitBuildMode();
     }
-
-    // ---------------------- 유틸리티 ----------------------
 
     private bool CanBuild()
     {
@@ -169,8 +176,8 @@ public class BuildManager : MonoBehaviour
         Vector3 pos = previewObject.transform.position;
         float checkRadius = 0.2f;
 
-        // 장애물인지 타워인지에 따라 설치 가능 땅이 다름 (필요시 로직 유지)
-        LayerMask targetLayer = (currentPrefab.CompareTag("Obstacle")) ? obstacleLayer : buildableLayer;
+        // 장애물인지 타워인지에 따라 설치 가능 땅이 다름
+        LayerMask targetLayer = currentPrefab.CompareTag("Obstacle") ? obstacleLayer : buildableLayer;
 
         bool onValidGround = Physics2D.OverlapCircle(pos, checkRadius, targetLayer);
         bool isBlocked = Physics2D.OverlapCircle(pos, checkRadius, blockedLayer);
@@ -216,8 +223,7 @@ public class BuildManager : MonoBehaviour
         OnExitBuildMode?.Invoke();
     }
 
-    // ---------------------- 씬 복구 로직 ----------------------
-
+    // 씬 복구
     private void ResetTowers()
     {
         builtTowers.Clear();

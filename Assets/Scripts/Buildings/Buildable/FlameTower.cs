@@ -1,3 +1,5 @@
+// 20223085 배상혁
+
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
@@ -15,6 +17,8 @@ public class FlameTower : Building
 
     private TowerRuntimeStats Stats => UpgradeManager.Instance.currentFlameStats;
     private float coneAngle = 80;
+
+    public AudioSource audioSource;
 
     protected override void Awake()
     {
@@ -34,6 +38,8 @@ public class FlameTower : Building
         // 불꽃 애니메이션 제어
         bool hasTarget = zombiesInRange.Count > 0;
         flameAnimator.SetBool("IsFlaming", hasTarget);
+
+        HandleAttackSound(hasTarget);
 
         // 공격 쿨다운 타이머 갱신
         if (fireCooldown > 0f)
@@ -142,5 +148,25 @@ public class FlameTower : Building
         // 불꽃 애니메이션 제어
         if (zombiesInRange.Count == 0 && flameAnimator != null)
             flameAnimator.SetBool("IsFlaming", false);
+    }
+
+    private void HandleAttackSound(bool isAttacking)
+    {
+        if (isAttacking)
+        {
+            // 공격 중인데 소리가 안 나고 있다면 재생
+            if (!audioSource.isPlaying)
+            {
+                audioSource.Play();
+            }
+        }
+        else
+        {
+            // 공격이 멈췄는데 소리가 나고 있다면 정지
+            if (audioSource.isPlaying)
+            {
+                audioSource.Stop();
+            }
+        }
     }
 }

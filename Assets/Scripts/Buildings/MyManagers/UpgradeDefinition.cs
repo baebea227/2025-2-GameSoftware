@@ -1,4 +1,6 @@
-// 업그레이드할 대상 (어떤 건물을 강화할 것인가)
+// 20223085 배상혁
+
+// 업그레이드할 대상
 public enum UpgradeTarget
 {
     RifleTower,
@@ -26,8 +28,8 @@ public class UpgradeDefinition
 {
     public UpgradeTarget target;  // 대상: 라이플, 화염, 철조망
     public UpgradeStat stat;      // 종류: 데미지, 사거리, 공속, 비용
-    public UpgradeCalculationType type;
+    public UpgradeCalculationType type; // 계산 방식: 곱연산, 합연산
     public float valueIncrease;   // 수치 (비용의 경우 감소량)
 
-    public int shopCost = 0;
+    public int shopCost = 0; // 상점에서의 업그레이드 비용
 }

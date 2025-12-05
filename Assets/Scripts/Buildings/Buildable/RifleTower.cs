@@ -1,3 +1,5 @@
+// 20223085 배상혁
+
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
@@ -18,6 +20,9 @@ public class RifleTower : Building
     private SpriteRenderer rotateGunSpriteRenderer;
 
     private TowerRuntimeStats Stats => UpgradeManager.Instance.currentRifleStats;
+
+    public AudioSource rifleSource;
+    public AudioClip attackSound;
 
     protected override void Awake()
     {
@@ -58,6 +63,9 @@ public class RifleTower : Building
                 rotateGunSpriteRenderer.sprite = unLoadedSprite;
                 
                 Attack(target);
+
+                rifleSource.PlayOneShot(attackSound, 0.05f);
+
                 fireCooldown = 1f / Stats.fireRate;
             }
         }

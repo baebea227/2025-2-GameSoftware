@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class FlowManager
 {
-    private int level = 1;
+    public int level = 1;
 
     private int remainingEnemies = 0;
     private bool waveSpawnFinished = false;
@@ -130,5 +130,10 @@ public class FlowManager
     {
         yield return new WaitForSeconds(5f);
         Manager.Scene.LoadSceneForNode(nextNode);
+    }
+
+    public int GetCurrentLevel()
+    {
+        return level;
     }
 }
