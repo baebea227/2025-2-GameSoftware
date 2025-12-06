@@ -29,6 +29,7 @@ public class Zombie : MonoBehaviour
     // 참조 
     private Animator animator;
     private Rigidbody2D rb;
+    private CapsuleCollider2D col;      
     private AIPath aiPath;
     private AIDestinationSetter setter;
     private HPBarInstance hpBar;
@@ -54,6 +55,10 @@ public class Zombie : MonoBehaviour
         aiPath = GetComponent<AIPath>();
         setter = GetComponent<AIDestinationSetter>();
         rb = GetComponent<Rigidbody2D>();
+        col = GetComponent<CapsuleCollider2D>();      
+
+        rb.simulated = true;
+        col.enabled = true;
 
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.gravityScale = 0;
@@ -99,7 +104,7 @@ public class Zombie : MonoBehaviour
         FindPlayer();
         UpdateAnimator();
         HandleAttack();
-        ApplyFlip();    // 보스 좌우
+        ApplyFlip();
     }
 
     void LateUpdate()
@@ -184,9 +189,7 @@ public class Zombie : MonoBehaviour
         float rangeSqr = attackRange * attackRange;
 
         if (distSqr <= rangeSqr && Time.time >= lastAttackTime + attackCooldown)
-        {
             StartCoroutine(AttackRoutine());
-        }
     }
 
     private IEnumerator AttackRoutine()
@@ -282,7 +285,6 @@ public class Zombie : MonoBehaviour
     private void Die()
     {
         if (isDead) return;
-
         isDead = true;
         isAttacking = false;
         aiPath.canMove = false;
@@ -310,7 +312,11 @@ public class Zombie : MonoBehaviour
             );
         }
 
+        rb.simulated = false;
+        col.enabled = false;
+
         Manager.Flow.EnemyDied();
+
         StartCoroutine(DeathRoutine());
     }
 
