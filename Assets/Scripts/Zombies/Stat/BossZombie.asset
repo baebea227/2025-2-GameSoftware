@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e39e96c8a44b1f47b863cd8d2f618c1, type: 3}
   m_Name: BossZombie
   m_EditorClassIdentifier: 
-  health: 1000
+  health: 2000
   speed: 2
   damage: 25
   detectionRange: 5
