@@ -12,9 +12,12 @@ public class PlayerStats : MonoBehaviour
     public Animator anim;
     private int playerLayer;
     private int zombieLayer;
+    private int footLayer;
+    private int bodyLayer;
     private Rigidbody2D rd;
     private PlayerController controller;
     public Weapon weapon;
+    
 
 
     void Awake()
@@ -23,6 +26,8 @@ public class PlayerStats : MonoBehaviour
         controller = GetComponent<PlayerController>();
         playerLayer = LayerMask.NameToLayer("Player");
         zombieLayer = LayerMask.NameToLayer("Enemy"); 
+        footLayer = LayerMask.NameToLayer("Foot");
+        bodyLayer = LayerMask.NameToLayer("Body");
     }
 
     /***********************************************
@@ -51,7 +56,9 @@ public class PlayerStats : MonoBehaviour
     IEnumerator invinciblity() //무적시간 동안 깜빡임 코루틴
     { 
         isDamaged = true; 
-        Physics2D.IgnoreLayerCollision(playerLayer, zombieLayer, true);// 두 레이어의 피격을 비활성화
+        Physics2D.IgnoreLayerCollision(playerLayer, zombieLayer, true);
+        Physics2D.IgnoreLayerCollision(playerLayer, bodyLayer, true);
+        Physics2D.IgnoreLayerCollision(playerLayer, footLayer, true);
         int currentTime = 0; 
         while(currentTime < blankCount) // 설정된 시간 만큼 깜빡깜빡 + 피격x
         { 
@@ -59,7 +66,10 @@ public class PlayerStats : MonoBehaviour
             yield return new WaitForSeconds(0.2f); currentTime++; 
         } 
         sr.color = new Color32(255,255,255,255); 
-        Physics2D.IgnoreLayerCollision(playerLayer, zombieLayer, false); // 두 레이어의 피격을 활성화
+        Physics2D.IgnoreLayerCollision(playerLayer, zombieLayer, false);
+        Physics2D.IgnoreLayerCollision(playerLayer, bodyLayer, false);
+        Physics2D.IgnoreLayerCollision(playerLayer, footLayer, false);
+        
         isDamaged = false; 
         yield return null; }
 
