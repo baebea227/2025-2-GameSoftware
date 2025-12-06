@@ -6,19 +6,14 @@ using Pathfinding;
 public class Zombie : MonoBehaviour
 {
     public ZombieStat zombieStat;
-
-    [Header("보스 여부")]
     public bool isBoss = false;
 
-    [Header("SFX")]
     [SerializeField] private AudioClip hitSFX;
     [SerializeField] private AudioClip deathSFX;
 
-    [Header("SFX Volume")]
     [Range(0f, 1f)] public float hitVolume = 0.8f;
     [Range(0f, 1f)] public float deathVolume = 1f;
 
-    // 스탯
     private float health;
     private float currentHealth;
     private float speed;
@@ -26,23 +21,22 @@ public class Zombie : MonoBehaviour
     private float damage;
     private float attackRange;
 
-    // 참조 
     private Animator animator;
     private Rigidbody2D rb;
-    private CapsuleCollider2D col;      
+    private CapsuleCollider2D col;
     private AIPath aiPath;
     private AIDestinationSetter setter;
     private HPBarInstance hpBar;
     private Transform targetTr;
     private Transform modelTr;
 
-    // 내부 
     private bool isDead = false;
     private bool isAttacking = false;
     private float lastAttackTime = 0f;
     private float attackCooldown = 1.0f;
 
     private Vector2 lastDir = Vector2.down;
+    private Collider2D[] childColliders;
 
     public ParticleSystem BloodFX;
     public GameObject deathBloodDecalPrefab;
@@ -55,10 +49,11 @@ public class Zombie : MonoBehaviour
         aiPath = GetComponent<AIPath>();
         setter = GetComponent<AIDestinationSetter>();
         rb = GetComponent<Rigidbody2D>();
-        col = GetComponent<CapsuleCollider2D>();      
+        col = GetComponent<CapsuleCollider2D>();
 
+        childColliders = GetComponentsInChildren<Collider2D>(true);
+        foreach (var c in childColliders) c.enabled = true;
         rb.simulated = true;
-        col.enabled = true;
 
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.gravityScale = 0;
@@ -66,11 +61,7 @@ public class Zombie : MonoBehaviour
         rb.angularDrag = 0f;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
-        if (zombieStat == null)
-        {
-            Debug.LogError("[Zombie] ZombieStat이 없습니다.");
-            return;
-        }
+        if (zombieStat == null) return;
 
         health = zombieStat.Health;
         currentHealth = health;
@@ -86,9 +77,7 @@ public class Zombie : MonoBehaviour
         isDead = false;
         isAttacking = false;
 
-        if (hpBar != null)
-            hpBar.removeHPBar();
-
+        if (hpBar != null) hpBar.removeHPBar();
         hpBar = HPBar.makeHPBar(this, health, currentHealth, new Vector2(0, 1f));
 
         GameObject p = GameObject.FindGameObjectWithTag("Player");
@@ -100,7 +89,6 @@ public class Zombie : MonoBehaviour
     void Update()
     {
         if (isDead) return;
-
         FindPlayer();
         UpdateAnimator();
         HandleAttack();
@@ -117,12 +105,9 @@ public class Zombie : MonoBehaviour
     private void FindPlayer()
     {
         if (isAttacking) return;
-
         GameObject p = GameObject.FindGameObjectWithTag("Player");
         targetTr = p != null ? p.transform : null;
-
-        if (setter != null)
-            setter.target = targetTr;
+        if (setter != null) setter.target = targetTr;
     }
 
     private void UpdateAnimator()
@@ -141,10 +126,7 @@ public class Zombie : MonoBehaviour
 
         if (!isBoss)
         {
-            if (moving)
-            {
-                lastDir = vel.normalized;
-            }
+            if (moving) lastDir = vel.normalized;
             else if (targetTr != null)
             {
                 Vector2 dir = ((Vector2)targetTr.position - (Vector2)transform.position).normalized;
@@ -203,10 +185,8 @@ public class Zombie : MonoBehaviour
         isAttacking = true;
         aiPath.canMove = false;
 
-        if (!isBoss)
-            animator.SetTrigger("Attack");
-        else
-            animator.Play("Attack_Right", 0, 0f);
+        if (!isBoss) animator.SetTrigger("Attack");
+        else animator.Play("Attack_Right", 0, 0f);
 
         float hitDelay = 0.25f;
         float t = 0f;
@@ -236,12 +216,12 @@ public class Zombie : MonoBehaviour
         if (!isDead && targetTr != null)
         {
             PlayerStats p = targetTr.GetComponent<PlayerStats>();
-            if (p != null)
-                p.TakeDamage(damage);
+            if (p != null) p.TakeDamage(damage);
         }
 
         float recover = 0.35f;
         t = 0f;
+
         while (t < recover)
         {
             if (isDead)
@@ -255,8 +235,7 @@ public class Zombie : MonoBehaviour
 
         isAttacking = false;
         lastAttackTime = Time.time;
-        if (!isDead)
-            aiPath.canMove = true;
+        if (!isDead) aiPath.canMove = true;
     }
 
     public void TakeDamage(float dmg)
@@ -275,48 +254,39 @@ public class Zombie : MonoBehaviour
             Destroy(fx.gameObject, 0.5f);
         }
 
-        if (hpBar != null)
-            hpBar.updateHPBar(currentHealth);
+        if (hpBar != null) hpBar.updateHPBar(currentHealth);
 
-        if (currentHealth <= 0)
-            Die();
+        if (currentHealth <= 0) Die();
     }
 
     private void Die()
     {
         if (isDead) return;
+
         isDead = true;
         isAttacking = false;
         aiPath.canMove = false;
 
         animator.SetBool("IsMoving", false);
 
-        if (!isBoss)
-            animator.SetTrigger("Die");
-        else
-            animator.Play("Death_Right");
+        if (!isBoss) animator.SetTrigger("Die");
+        else animator.Play("Death_Right");
 
         if (deathSFX != null)
             AudioSource.PlayClipAtPoint(deathSFX, transform.position, deathVolume);
 
-        if (hpBar != null)
-            hpBar.removeHPBar();
+        if (hpBar != null) hpBar.removeHPBar();
+
+        foreach (var c in childColliders) c.enabled = false;
+        rb.simulated = false;
 
         if (deathBloodDecalPrefab != null)
         {
             Quaternion rot = Quaternion.Euler(0, 0, Random.Range(0f, 360f));
-            Instantiate(
-                deathBloodDecalPrefab,
-                new Vector3(transform.position.x, transform.position.y, 0.1f),
-                rot
-            );
+            Instantiate(deathBloodDecalPrefab, new Vector3(transform.position.x, transform.position.y, 0.1f), rot);
         }
 
-        rb.simulated = false;
-        col.enabled = false;
-
         Manager.Flow.EnemyDied();
-
         StartCoroutine(DeathRoutine());
     }
 
@@ -329,8 +299,6 @@ public class Zombie : MonoBehaviour
     public void SetSlowed(float slowFactor)
     {
         float newSpeed = originalSpeed * Mathf.Clamp(slowFactor, 0f, 1f);
-
-        if (!isDead)
-            aiPath.maxSpeed = newSpeed;
+        if (!isDead) aiPath.maxSpeed = newSpeed;
     }
 }
