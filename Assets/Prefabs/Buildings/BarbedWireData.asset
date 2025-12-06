@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: BarbedWireData
   m_EditorClassIdentifier: 
   obstacleName: BarbedWire
-  buildCost: 50
+  buildCost: 20
   slowFactor: 0.5

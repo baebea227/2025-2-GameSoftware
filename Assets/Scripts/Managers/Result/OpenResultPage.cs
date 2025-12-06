@@ -36,7 +36,7 @@ public class OpenResultPage : MonoBehaviour
         if (resultRoot != null)
         {
             // 보상 재화 적용
-            int resultMoney = 50 + Manager.Flow.GetCurrentLevel() * 50;
+            int resultMoney = 100 + Manager.Flow.GetCurrentLevel() * 50;
             if(resultMoneyText != null) resultMoneyText.text = resultMoney + " $";
             resultRoot.SetActive(true);
             MoneyManager.Instance.AddMoney(resultMoney);

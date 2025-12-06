@@ -20,13 +20,13 @@ public class BGMManager
     private Dictionary<string, BgmInfo> _bgmTable;
     private bool _initialized = false;
 
-    // Manager¿¡¼­ ÇÑ ¹ø¸¸ È£ÃâÇØÁÖ¸é µÊ
+    // Managerï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ È£ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ ï¿½ï¿½
     public void Initialize(GameObject host)
     {
         if (_initialized)
             return;
 
-        // host(@Manager)¿¡ ºÙÀº AudioSource »ç¿ë, ¾øÀ¸¸é Ãß°¡
+        // host(@Manager)ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ AudioSource ï¿½ï¿½ï¿½, ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ß°ï¿½
         _audioSource = host.GetComponent<AudioSource>();
         if (_audioSource == null)
             _audioSource = host.AddComponent<AudioSource>();
@@ -35,18 +35,18 @@ public class BGMManager
 
         InitBgmTable();
 
-        // ¾À ÀÌº¥Æ® ±¸µ¶
+        // ï¿½ï¿½ ï¿½Ìºï¿½Æ® ï¿½ï¿½ï¿½ï¿½
         SceneManager.sceneLoaded += OnSceneLoaded;
         SceneManager.sceneUnloaded += OnSceneUnloaded;
 
-        // ÇöÀç È°¼ºÈ­µÈ ¾À ±âÁØÀ¸·Î ÇÑ ¹ø Àç»ý
+        // ï¿½ï¿½ï¿½ï¿½ È°ï¿½ï¿½È­ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½
         var activeScene = SceneManager.GetActiveScene();
         PlayBgmForScene(activeScene.name);
 
         _initialized = true;
     }
 
-    // ÇÊ¿äÇÏ¸é Manager.OnDestroy ÂÊ¿¡¼­ È£ÃâÇØ¼­ ÀÌº¥Æ® ÇØÁ¦
+    // ï¿½Ê¿ï¿½ï¿½Ï¸ï¿½ Manager.OnDestroy ï¿½Ê¿ï¿½ï¿½ï¿½ È£ï¿½ï¿½ï¿½Ø¼ï¿½ ï¿½Ìºï¿½Æ® ï¿½ï¿½ï¿½ï¿½
     public void Dispose()
     {
         if (!_initialized)
@@ -57,35 +57,35 @@ public class BGMManager
         _initialized = false;
     }
 
-    // ¾À ÀÌ¸§ - ºê±Ý °æ·Î - º¼·ý °ª Á¤ÀÇ
+    // ï¿½ï¿½ ï¿½Ì¸ï¿½ - ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ - ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     private void InitBgmTable()
     {
         _bgmTable = new Dictionary<string, BgmInfo>
         {
-            { "MainMenu", new BgmInfo("Sound/music-loop-bundle-download_2024_q4/MainSceneBGM", 0.4f) },
-            { GameSceneManager.MapSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/SampleSceneBGM", 0.4f) },
-            { GameSceneManager.BattleSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/SampleSceneBGM", 0.4f) },
-            { GameSceneManager.StoreSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/ShopBGM", 0.4f) },
-            { GameSceneManager.UpgradeSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/ShopBGM", 0.4f) },
-            { GameSceneManager.RestSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/RestSceneBGM", 0.4f) },
+            { "MainMenu", new BgmInfo("Sound/music-loop-bundle-download_2024_q4/MainSceneBGM", 0.1f) },
+            { GameSceneManager.MapSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/SampleSceneBGM", 0.1f) },
+            { GameSceneManager.BattleSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/SampleSceneBGM", 0.1f) },
+            { GameSceneManager.StoreSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/ShopBGM", 0.1f) },
+            { GameSceneManager.UpgradeSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/ShopBGM", 0.1f) },
+            { GameSceneManager.RestSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/RestSceneBGM", 0.1f) },
             { GameSceneManager.BossSceneName, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/Dawn", 1f) },
-            { GameSceneManager.GameOverScene, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/PlayerDieBGM", 1f) },
+            { GameSceneManager.GameOverScene, new BgmInfo("Sound/music-loop-bundle-download_2024_q4/PlayerDieBGM", 0.3f) },
         };
     }
 
-    // ¾À ·Îµå(½ÃÀÛ)
+    // ï¿½ï¿½ ï¿½Îµï¿½(ï¿½ï¿½ï¿½ï¿½)
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         PlayBgmForScene(scene.name);
     }
 
-    // ¾À ¾ð·Îµå(Á¾·á)
+    // ï¿½ï¿½ ï¿½ï¿½Îµï¿½(ï¿½ï¿½ï¿½ï¿½)
     private void OnSceneUnloaded(Scene scene)
     {
         StopBgm();
     }
 
-    // ¾À ÀÌ¸§¿¡ ¸Â´Â BGM Àç»ý
+    // ï¿½ï¿½ ï¿½Ì¸ï¿½ï¿½ï¿½ ï¿½Â´ï¿½ BGM ï¿½ï¿½ï¿½
     public void PlayBgmForScene(string sceneName)
     {
         if (_audioSource == null)
@@ -93,7 +93,7 @@ public class BGMManager
 
         if (!_bgmTable.TryGetValue(sceneName, out var info))
         {
-            // ¸ÅÇÎ ¾øÀ¸¸é BGM ²û
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ BGM ï¿½ï¿½
             StopBgm();
             return;
         }
@@ -102,11 +102,11 @@ public class BGMManager
 
         if (clip == null)
         {
-            Debug.LogWarning($"[BGMManager] Resources¿¡¼­ BGMÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù. path = {info.Path}");
+            Debug.LogWarning($"[BGMManager] Resourcesï¿½ï¿½ï¿½ï¿½ BGMï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. path = {info.Path}");
             return;
         }
 
-        // °°Àº Å¬¸³ÀÌ¸é ´Ù½Ã °Çµå¸± ÇÊ¿ä ¾øÀ½
+        // ï¿½ï¿½ï¿½ï¿½ Å¬ï¿½ï¿½ï¿½Ì¸ï¿½ ï¿½Ù½ï¿½ ï¿½Çµå¸± ï¿½Ê¿ï¿½ ï¿½ï¿½ï¿½ï¿½
         if (_audioSource.clip == clip && _audioSource.isPlaying)
             return;
 
@@ -115,7 +115,7 @@ public class BGMManager
         _audioSource.Play();
     }
 
-    // ¼öµ¿À¸·Î Á¤Áö½ÃÅ°°í ½ÍÀ» ¶§µµ »ç¿ë °¡´É
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å°ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     public void StopBgm()
     {
         if (_audioSource == null)
