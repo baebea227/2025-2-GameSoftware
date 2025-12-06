@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
@@ -183,6 +184,7 @@ public class HPBarInstance
         _barObject = barObject;
         _fillImage = fillImage;
         _maxHP = maxHP;
+        SceneManager.sceneLoaded += deactivateHPBar;
     }
 
     /// <summary>
@@ -194,6 +196,11 @@ public class HPBarInstance
         if (_maxHP <= 0f) return;
         float ratio = Mathf.Clamp01(currentHP / _maxHP);
         _fillImage.fillAmount = ratio;
+    }
+
+    private void deactivateHPBar(Scene s, LoadSceneMode l)
+    {
+        removeHPBar();
     }
 
     /// <summary>
