@@ -78,7 +78,9 @@ public class Zombie : MonoBehaviour
         isAttacking = false;
 
         if (hpBar != null) hpBar.removeHPBar();
-        hpBar = HPBar.makeHPBar(this, health, currentHealth, new Vector2(0, 1f));
+        Vector2 HPoffset = new Vector2(0, 1f);
+        if (isBoss) HPoffset = new Vector2(0, 2.5f);
+        hpBar = HPBar.makeHPBar(this, health, currentHealth, HPoffset);
 
         GameObject p = GameObject.FindGameObjectWithTag("Player");
         if (p != null) targetTr = p.transform;
