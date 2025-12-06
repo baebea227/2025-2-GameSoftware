@@ -15,7 +15,6 @@ public class PlayerStats : MonoBehaviour
     private Rigidbody2D rd;
     private PlayerController controller;
     public Weapon weapon;
-    public AudioClip DieBGM;
 
 
     void Awake()
@@ -75,7 +74,6 @@ public class PlayerStats : MonoBehaviour
     ***********************************************/
     private void Die()
     {
-        SoundManager.Instance.PlayBGM(DieBGM);
         Debug.Log("게임 오버");
         controller.enabled = false;
         weapon.enabled = false;
