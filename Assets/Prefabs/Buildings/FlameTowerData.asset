@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buildingName: FlameTower
   buildCost: 100
-  damage: 5
+  damage: 8
   fireRate: 3
   range: 2.7
