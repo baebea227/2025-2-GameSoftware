@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 7426027102438813991}
   - component: {fileID: 1492598306088660225}
   - component: {fileID: 1968972861172995010}
+  - component: {fileID: 4843924101057599326}
   m_Layer: 9
   m_Name: SpeedZombie
   m_TagString: Zombie
@@ -52,9 +53,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   zombieStat: {fileID: 11400000, guid: 2de09f4cf01a9b143a614ed2dd09809b, type: 2}
+  isBoss: 0
   hitSFX: {fileID: 8300000, guid: 8fe38349f37cd0c4182cc8fda5c43479, type: 3}
   deathSFX: {fileID: 8300000, guid: 021849de5a3f36245a6966976127ffee, type: 3}
-  isBoss: 0
+  hitVolume: 0.8
+  deathVolume: 1
   BloodFX: {fileID: 3105391117782150095, guid: d915ab4553f7ada4fb5461871c4fa706, type: 3}
   deathBloodDecalPrefab: {fileID: 1343785283519169456, guid: e12fa0d154c41734cacbb20c484f2a03, type: 3}
 --- !u!50 &5246934707501290250
@@ -247,6 +250,51 @@ BoxCollider2D:
   m_AutoTiling: 0
   serializedVersion: 2
   m_Size: {x: 0.5, y: 0.5}
+  m_EdgeRadius: 0
+--- !u!61 &4843924101057599326
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1803228144498633599}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.1, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.7, y: 0.1}
   m_EdgeRadius: 0
 --- !u!1 &4146507970485016410
 GameObject:
