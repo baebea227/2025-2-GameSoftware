@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RifleTowerData
   m_EditorClassIdentifier: 
   buildingName: RifleTower
-  buildCost: 75
-  damage: 20
+  buildCost: 60
+  damage: 25
   fireRate: 1
   range: 5
