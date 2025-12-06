@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spawnData:
   - enemyPrefab: {fileID: 5362699473880908764, guid: 1ccbca67e71838a44a822df08b34a10c, type: 3}
-    enemyCount: 15
-    totalSpawnTime: 5
+    enemyCount: 12
+    totalSpawnTime: 4
     latency: 1
   - enemyPrefab: {fileID: 1803228144498633599, guid: f5db5e7590545394d8b1f648eea6f95b, type: 3}
     enemyCount: 5
-    totalSpawnTime: 1
-    latency: 0
+    totalSpawnTime: 2
+    latency: 2
