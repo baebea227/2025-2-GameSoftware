@@ -23,6 +23,7 @@ public class FlowManager
     public void StartNewGame()
     {
         OnStartNewGame?.Invoke();
+        level = 1;
     }
 
     public void SpawnEnemies()
