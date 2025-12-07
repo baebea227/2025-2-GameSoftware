@@ -70,6 +70,7 @@ public class BuildUIButtonBinder : MonoBehaviour
     {
         Train.OnTrainArrived += ApplyUnlockState;
         BuildManager.OnExitBuildMode += HideHelpPanel;
+        MoneyManager.OnMoneyChanged += BlockBuyButton;
         
         UpdatePriceTexts(); 
     }
@@ -78,14 +79,27 @@ public class BuildUIButtonBinder : MonoBehaviour
     {
         Train.OnTrainArrived -= ApplyUnlockState;
         BuildManager.OnExitBuildMode -= HideHelpPanel;
+        MoneyManager.OnMoneyChanged -= BlockBuyButton;
+    }
+
+    private void BlockBuyButton()
+    {
+        var moneyManager = MoneyManager.Instance;
+        var upgradeManager = UpgradeManager.Instance;
+
+        if (moneyManager == null || upgradeManager == null) return;
+
+        rifleTowerButton.interactable = moneyManager.hasMoney(upgradeManager.currentRifleStats.buildCost);
+        flameTowerButton.interactable = moneyManager.hasMoney(upgradeManager.currentFlameStats.buildCost);
+        barbedWireButton.interactable = moneyManager.hasMoney(upgradeManager.currentBarbedWireStats.buildCost);
     }
 
     private void ApplyUnlockState()
     {
         onBattleStartButton.interactable = true;
-        rifleTowerButton.interactable = true;
-        flameTowerButton.interactable = true;
-        barbedWireButton.interactable = true;
+        rifleTowerButton.interactable = MoneyManager.Instance.hasMoney(UpgradeManager.Instance.currentRifleStats.buildCost);
+        flameTowerButton.interactable = MoneyManager.Instance.hasMoney(UpgradeManager.Instance.currentFlameStats.buildCost);
+        barbedWireButton.interactable = MoneyManager.Instance.hasMoney(UpgradeManager.Instance.currentBarbedWireStats.buildCost);
 
         ShowBuildText();
     }
